@@ -320,4 +320,13 @@
     <string name="touch_unlocked">Touch unlocked</string>
     <string name="touch_lock_note">While touch is locked, touching the screen does nothing and Bayan stays quiet. Press both volume keys together to lock or unlock. That always works, even if the screen stops responding.</string>
     <string name="touch_refused_warning">Explore by touch was refused by the phone, so touches may reach your apps; press both volume keys together to lock touch.</string>
+    <string name="gesture_double_tap">Double tap</string>
+    <string name="gesture_double_tap_hold">Double tap and hold</string>
+    <string name="gesture_two_double_hold">Two finger double tap and hold</string>
+    <string name="gesture_three_double_hold">Three finger double tap and hold</string>
+    <string name="gesture_three_tap_hold">Three finger tap and hold</string>
+    <string name="gesture_two_triple_hold">Two finger triple tap and hold</string>
+    <string name="gesture_three_triple_hold">Three finger triple tap and hold</string>
+    <string name="gesture_four_double_hold">Four finger double tap and hold</string>
+    <string name="attribution">Touch handling and item text follow SandFly and TalkBack, both Apache License 2.0. See NOTICE in the repository.</string>
 </resources>

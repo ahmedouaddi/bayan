@@ -246,4 +246,13 @@
     <string name="touch_unlocked">Écran tactile déverrouillé</string>
     <string name="touch_lock_note">Quand l\'écran tactile est verrouillé, le toucher ne fait rien et Bayan reste silencieux. Appuyez sur les deux touches de volume en même temps pour verrouiller ou déverrouiller. Cela fonctionne toujours, même si l\'écran ne répond plus.</string>
     <string name="touch_refused_warning">Le téléphone a refusé l\'exploration par le toucher, vos touches peuvent donc atteindre vos applications ; appuyez sur les deux touches de volume ensemble pour verrouiller l\'écran tactile.</string>
+    <string name="gesture_double_tap">Double appui</string>
+    <string name="gesture_double_tap_hold">Double appui maintenu</string>
+    <string name="gesture_two_double_hold">Double appui à deux doigts maintenu</string>
+    <string name="gesture_three_double_hold">Double appui à trois doigts maintenu</string>
+    <string name="gesture_three_tap_hold">Appui à trois doigts maintenu</string>
+    <string name="gesture_two_triple_hold">Triple appui à deux doigts maintenu</string>
+    <string name="gesture_three_triple_hold">Triple appui à trois doigts maintenu</string>
+    <string name="gesture_four_double_hold">Double appui à quatre doigts maintenu</string>
+    <string name="attribution">La gestion du toucher et le texte des éléments suivent SandFly et TalkBack, tous deux sous licence Apache 2.0. Voir le fichier NOTICE du dépôt.</string>
 </resources>

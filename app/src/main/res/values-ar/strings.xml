@@ -246,4 +246,13 @@
     <string name="touch_unlocked">اللمس غير مقفل</string>
     <string name="touch_lock_note">عندما يكون اللمس مقفلًا لا يفعل لمس الشاشة شيئًا ويبقى بيان صامتًا. اضغط زري الصوت معًا للقفل أو لفتح القفل. هذا يعمل دائمًا، حتى إن توقفت الشاشة عن الاستجابة.</string>
     <string name="touch_refused_warning">رفض الهاتف الاستكشاف باللمس، لذلك قد تصل اللمسات إلى تطبيقاتك؛ اضغط زري الصوت معًا لقفل اللمس.</string>
+    <string name="gesture_double_tap">نقر مزدوج</string>
+    <string name="gesture_double_tap_hold">نقر مزدوج مع الاستمرار</string>
+    <string name="gesture_two_double_hold">نقر مزدوج بإصبعين مع الاستمرار</string>
+    <string name="gesture_three_double_hold">نقر مزدوج بثلاثة أصابع مع الاستمرار</string>
+    <string name="gesture_three_tap_hold">نقر بثلاثة أصابع مع الاستمرار</string>
+    <string name="gesture_two_triple_hold">نقر ثلاثي بإصبعين مع الاستمرار</string>
+    <string name="gesture_three_triple_hold">نقر ثلاثي بثلاثة أصابع مع الاستمرار</string>
+    <string name="gesture_four_double_hold">نقر مزدوج بأربعة أصابع مع الاستمرار</string>
+    <string name="attribution">التعامل مع اللمس ونص العناصر مبنيان على SandFly وTalkBack، وكلاهما برخصة Apache 2.0. انظر ملف NOTICE في المستودع.</string>
 </resources>

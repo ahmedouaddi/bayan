@@ -72,6 +72,22 @@ public final class Gestures {
     };
 
     public static final Spec[] ALL = {
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP,
+                    R.string.gesture_double_tap, ACTIVATE),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD,
+                    R.string.gesture_double_tap_hold, LONG_PRESS),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD,
+                    R.string.gesture_two_double_hold, ACTION_MENU),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_3_FINGER_DOUBLE_TAP_AND_HOLD,
+                    R.string.gesture_three_double_hold, ACTION_MENU),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_3_FINGER_SINGLE_TAP_AND_HOLD,
+                    R.string.gesture_three_tap_hold, READ_TOP),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_2_FINGER_TRIPLE_TAP_AND_HOLD,
+                    R.string.gesture_two_triple_hold, SAY_POSITION),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_3_FINGER_TRIPLE_TAP_AND_HOLD,
+                    R.string.gesture_three_triple_hold, SAY_POSITION),
+            new Spec(android.accessibilityservice.AccessibilityService.GESTURE_4_FINGER_DOUBLE_TAP_AND_HOLD,
+                    R.string.gesture_four_double_hold, ACTION_MENU),
             new Spec(android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT,
                     R.string.gesture_one_right, NEXT_ITEM),
             new Spec(android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT,
@@ -123,6 +139,81 @@ public final class Gestures {
     };
 
     private Gestures() {}
+
+    /**
+     * The action a gesture runs when nothing is stored for it, for every id the framework can
+     * send, not only the ones in ALL. A gesture with no action used to be consumed in silence,
+     * which is how double taps did nothing at all: the framework sends GESTURE_DOUBLE_TAP
+     * (id 17) once Bayan handles double taps itself, and 17 had no entry.
+     */
+    public static String defaultActionFor(int gestureId) {
+        Spec spec = specFor(gestureId);
+        if (spec != null) return spec.defaultAction;
+        switch (gestureId) {
+            case 1: return GRAN_PREV;
+            case 2: return GRAN_NEXT;
+            case 3: return PREV_ITEM;
+            case 4: return NEXT_ITEM;
+            case 5: case 6: return SCROLL_FORWARD;
+            case 7: case 8: return SCROLL_BACK;
+            case 9: case 11: case 13: case 14: return PREV_ITEM;
+            case 10: case 12: case 15: case 16: return NEXT_ITEM;
+            default: return NEXT_ITEM;
+        }
+    }
+
+    /** What a gesture id is, in words, for the log and the diagnostic. */
+    public static String shapeName(int gestureId) {
+        if (specFor(gestureId) != null) return "a mapped gesture";
+        switch (gestureId) {
+            case 1: return "one finger swipe up";
+            case 2: return "one finger swipe down";
+            case 3: return "one finger swipe left";
+            case 4: return "one finger swipe right";
+            case 5: return "swipe left then right";
+            case 6: return "swipe right then left";
+            case 7: return "swipe up then down";
+            case 8: return "swipe down then up";
+            case 9: return "swipe left then up";
+            case 10: return "swipe left then down";
+            case 11: return "swipe right then up";
+            case 12: return "swipe right then down";
+            case 13: return "swipe up then left";
+            case 14: return "swipe up then right";
+            case 15: return "swipe down then left";
+            case 16: return "swipe down then right";
+            case 17: return "double tap";
+            case 18: return "double tap and hold";
+            case 19: return "two finger tap";
+            case 20: return "two finger double tap";
+            case 21: return "two finger triple tap";
+            case 22: return "three finger tap";
+            case 23: return "three finger double tap";
+            case 24: return "three finger triple tap";
+            case 25: return "two finger swipe up";
+            case 26: return "two finger swipe down";
+            case 27: return "two finger swipe left";
+            case 28: return "two finger swipe right";
+            case 29: return "three finger swipe up";
+            case 30: return "three finger swipe down";
+            case 31: return "three finger swipe left";
+            case 32: return "three finger swipe right";
+            case 33: return "four finger swipe up";
+            case 34: return "four finger swipe down";
+            case 35: return "four finger swipe left";
+            case 36: return "four finger swipe right";
+            case 37: return "four finger tap";
+            case 38: return "four finger double tap";
+            case 39: return "four finger triple tap";
+            case 40: return "two finger double tap and hold";
+            case 41: return "three finger double tap and hold";
+            case 42: return "four finger double tap and hold";
+            case 43: return "two finger triple tap and hold";
+            case 44: return "three finger tap and hold";
+            case 45: return "three finger triple tap and hold";
+            default: return "unknown shape " + gestureId;
+        }
+    }
 
     public static Spec specFor(int gestureId) {
         for (Spec spec : ALL) {

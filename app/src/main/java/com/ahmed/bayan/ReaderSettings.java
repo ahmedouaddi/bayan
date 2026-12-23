@@ -179,6 +179,11 @@ public final class ReaderSettings {
         return stored == null ? "" : stored;
     }
 
+    /** True when the user set this gesture to something, including to nothing. */
+    public boolean hasStoredAction(int gestureId) {
+        return sp.contains("gesture_" + gestureId);
+    }
+
     public void setActionFor(int gestureId, String action) {
         sp.edit().putString("gesture_" + gestureId, action == null ? "" : action).apply();
     }

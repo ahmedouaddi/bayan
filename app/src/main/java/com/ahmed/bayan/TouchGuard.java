@@ -31,12 +31,21 @@ public final class TouchGuard {
         void reassertTouchExploration();
     }
 
+    /** Told when the lock changes state by itself, so it can be announced. */
+    public interface LockListener {
+        void onLockChanged(boolean locked);
+    }
+
     /** Told once when the phone keeps refusing to explore by touch. */
     public interface Warn {
         void touchExplorationRefused();
     }
 
     private static volatile boolean locked = false;
+    private static volatile LockListener lockListener = null;
+    private static final Handler lockHandler = new Handler(Looper.getMainLooper());
+    /** A lock that nobody asked to keep is released by itself, so it can never trap the screen. */
+    private static final long AUTO_RELEASE_MS = 20000;
     private static volatile int reassertCount = 0;
     private static volatile boolean exploring = false;
 
@@ -113,10 +122,24 @@ public final class TouchGuard {
         return exploring;
     }
 
+    public static void setLockListener(LockListener listener) {
+        lockListener = listener;
+    }
+
+    private static final Runnable autoRelease = new Runnable() {
+        @Override public void run() {
+            if (!locked) return;
+            locked = false;
+            if (lockListener != null) lockListener.onLockChanged(false);
+        }
+    };
+
     /** Turns the touch lock on or off. Returns the new state. */
     public static boolean toggleLock(Context context) {
         locked = !locked;
-        EventLog.add(context, "touch lock " + (locked ? "on" : "off"));
+        lockHandler.removeCallbacks(autoRelease);
+        if (locked) lockHandler.postDelayed(autoRelease, AUTO_RELEASE_MS);
+        EventLog.add(context, "touch lock " + (locked ? "on, releases itself in 20 seconds" : "off"));
         return locked;
     }
 }

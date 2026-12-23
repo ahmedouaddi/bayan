@@ -1,11 +1,11 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
-  "changelog": "Touch is now owned by Bayan, the way TalkBack owns it. On Android 13 and later the service takes a TouchInteractionController and receives the raw touches itself, so a touch can no longer fall through to an app or to the launcher; the only delegation is inside Bayan's own settings screen. Touch exploration is no longer asked for in the service XML: it is asked for at runtime, checked every 1.5 seconds and asked for again whenever Android drops it, and it is dropped again when the service stops. Every gesture the framework sends is consumed instead of handed back. A finger held still starts exploring, a swipe runs its mapped action, a quick tap does nothing alone, a second tap activates, and a second tap held is a long click. Touch lock, new: both volume keys together, with its own falling and rising sounds and Touch locked or Touch unlocked, so the screen can be handed back or taken without opening Settings. Turn on Bayan is the first control on the General tab and opens Bayan's own accessibility page; Turn off Bayan is unchanged. The home screen shortcut and the accessibility shortcut button are gone. The diagnostic export gained a Touch section and an event log.",
+  "versionCode": 12,
+  "versionName": "2.1",
+  "changelog": "Touch now reads what is under the finger. Every touch resolves to an item: the app records the item's class, its text or description and its bounds, and what was spoken, or says plainly that nothing was under the finger at those coordinates. A tap reads the item under it. Item text and the choice of which item takes focus follow SandFly's AccessibilityNodeInfoUtils, which follows TalkBack, with the attribution in NOTICE and on the About tab. Gestures: the double tap, double tap and hold and the hold variants now have entries, and any gesture id without a stored action runs a default and records its raw id and the shape detected, instead of being consumed in silence; the double tap, which arrives as id 17, now activates. Touch lock: off unless asked for, only set by holding both volume keys for 600 ms, announced with its own falling and rising sounds and Touch locked or Touch unlocked, visible as the Lock touch button, and it releases itself after 20 seconds. While the chord is held the volume keys are swallowed so the system's own accessibility shortcut cannot switch the service off at the same time. The diagnostic now records who asked for the off, the destroy, and the system accessibility shortcut state and target.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.0/Bayan-2.0.apk",
-    "sha256": "96e8c5c788eee9fc4600c1f52179efd64829f23d8969b060a4f8d0e5d01b081a",
-    "size": 4798977
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.1/Bayan-2.1.apk",
+    "sha256": "a3138c0bd09b6e12a93106a1c7166440d069dff6df63378427507b5ab144229c",
+    "size": 4810869
   },
   "patches": []
 }

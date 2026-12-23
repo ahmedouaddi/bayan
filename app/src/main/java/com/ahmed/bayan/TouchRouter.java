@@ -38,6 +38,8 @@ public final class TouchRouter {
         void runGestureAction(String action);
         void activateCurrent();
         void stopSpeech();
+        void touchAt(int x, int y);
+        void logTouchAt(int x, int y, String what);
     }
 
     private static final long EXPLORE_DELAY_MS = 220;
@@ -237,12 +239,16 @@ public final class TouchRouter {
             return;
         }
 
+        int downX0 = (int) downX;
+        int downY0 = (int) downY;
         if (fingers > 1) {
+            reader.logTouchAt(downX0, downY0, fingers + " fingers" + (wasMoved ? ", moved" : ", tap"));
             multiFinger(fingers, wasMoved, dx, dy);
             requestExploration("after a multi finger gesture");
             return;
         }
         if (wasMoved) {
+            reader.logTouchAt(downX0, downY0, "swipe");
             swipe(dx, dy);
             requestExploration("after a swipe");
             return;
@@ -261,11 +267,11 @@ public final class TouchRouter {
             requestExploration("after a double tap");
             return;
         }
-        if (held < EXPLORE_DELAY_MS) {
-            awaitingSecondTap = true;
-            lastTapAt = now;
-            main.postDelayed(clearSecondTap, DOUBLE_TAP_MS);
-        }
+        // A tap reads what is under the finger, so a touch is never silent.
+        reader.touchAt(downX0, downY0);
+        awaitingSecondTap = true;
+        lastTapAt = now;
+        main.postDelayed(clearSecondTap, DOUBLE_TAP_MS);
     }
 
     /** A swipe runs the action the Gestures tab has mapped to it. */

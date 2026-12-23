@@ -246,4 +246,13 @@
     <string name="touch_unlocked">Касания разблокированы</string>
     <string name="touch_lock_note">Когда касания заблокированы, прикосновения к экрану ничего не делают и Bayan молчит. Нажмите обе клавиши громкости одновременно, чтобы заблокировать или разблокировать. Это работает всегда, даже если экран перестал отвечать.</string>
     <string name="touch_refused_warning">Телефон отклонил исследование касанием, поэтому касания могут попадать в приложения; нажмите обе клавиши громкости вместе, чтобы заблокировать касания.</string>
+    <string name="gesture_double_tap">Двойное касание</string>
+    <string name="gesture_double_tap_hold">Двойное касание с удержанием</string>
+    <string name="gesture_two_double_hold">Двойное касание двумя пальцами с удержанием</string>
+    <string name="gesture_three_double_hold">Двойное касание тремя пальцами с удержанием</string>
+    <string name="gesture_three_tap_hold">Касание тремя пальцами с удержанием</string>
+    <string name="gesture_two_triple_hold">Тройное касание двумя пальцами с удержанием</string>
+    <string name="gesture_three_triple_hold">Тройное касание тремя пальцами с удержанием</string>
+    <string name="gesture_four_double_hold">Двойное касание четырьмя пальцами с удержанием</string>
+    <string name="attribution">Работа с касаниями и текст элементов основаны на SandFly и TalkBack, оба под лицензией Apache 2.0. См. файл NOTICE в репозитории.</string>
 </resources>

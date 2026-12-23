@@ -246,4 +246,13 @@
     <string name="touch_unlocked">Pantalla táctil desbloqueada</string>
     <string name="touch_lock_note">Con la pantalla táctil bloqueada, tocar no hace nada y Bayan se queda en silencio. Pulsa las dos teclas de volumen a la vez para bloquear o desbloquear. Siempre funciona, aunque la pantalla deje de responder.</string>
     <string name="touch_refused_warning">El teléfono rechazó la exploración táctil, así que tus toques pueden llegar a tus aplicaciones; pulsa las dos teclas de volumen a la vez para bloquear la pantalla táctil.</string>
+    <string name="gesture_double_tap">Doble toque</string>
+    <string name="gesture_double_tap_hold">Doble toque mantenido</string>
+    <string name="gesture_two_double_hold">Doble toque con dos dedos mantenido</string>
+    <string name="gesture_three_double_hold">Doble toque con tres dedos mantenido</string>
+    <string name="gesture_three_tap_hold">Toque con tres dedos mantenido</string>
+    <string name="gesture_two_triple_hold">Triple toque con dos dedos mantenido</string>
+    <string name="gesture_three_triple_hold">Triple toque con tres dedos mantenido</string>
+    <string name="gesture_four_double_hold">Doble toque con cuatro dedos mantenido</string>
+    <string name="attribution">El manejo del tacto y el texto de los elementos siguen a SandFly y TalkBack, ambos con licencia Apache 2.0. Ver el archivo NOTICE del repositorio.</string>
 </resources>

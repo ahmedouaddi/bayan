@@ -344,6 +344,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addHeading(column, getString(R.string.about_heading));
         addText(column, getString(R.string.about_text), 17f, getColor(R.color.text), false);
         addText(column, getString(R.string.about_dev), 17f, getColor(R.color.text_muted), false);
+        addText(column, getString(R.string.attribution), 15f, getColor(R.color.text_muted), false);
         addText(column, getString(R.string.version_label, Updater.installedVersionName(this)),
                 17f, getColor(R.color.text_muted), false);
 

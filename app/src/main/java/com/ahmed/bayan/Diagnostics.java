@@ -304,6 +304,17 @@ public final class Diagnostics {
         sb.append("Times Bayan had to ask for touch exploration again: ")
                 .append(TouchGuard.reassertCount()).append('\n');
         sb.append("Touch lock: ").append(TouchGuard.isLocked() ? "on" : "off").append('\n');
+        try {
+            int shortcut = android.provider.Settings.Secure.getInt(context.getContentResolver(),
+                    "accessibility_shortcut_enabled", -1);
+            String target = android.provider.Settings.Secure.getString(context.getContentResolver(),
+                    "accessibility_shortcut_target_service");
+            sb.append("System accessibility shortcut enabled: ").append(shortcut).append('\n');
+            sb.append("System accessibility shortcut target: ")
+                    .append(target == null || target.length() == 0 ? "none" : target).append('\n');
+        } catch (Throwable t) {
+            sb.append("System accessibility shortcut: unreadable\n");
+        }
     }
 
     private static void events(Context context, StringBuilder sb) {

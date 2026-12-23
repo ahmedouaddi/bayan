@@ -54,6 +54,14 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     private ActionMenu menu;
     private boolean volumeUpHeld = false;
     private boolean volumeDownHeld = false;
+    private boolean chordFired = false;
+    private final Runnable chord = new Runnable() {
+        @Override public void run() {
+            if (!volumeUpHeld || !volumeDownHeld) return;
+            chordFired = true;
+            announceLock(TouchGuard.toggleLock(service));
+        }
+    };
 
     public ReaderController(AccessibilityService service) {
         this.service = service;
@@ -68,6 +76,15 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     public void start() {
         speech.start();
         earcons.start();
+        TouchGuard.setLockListener(new TouchGuard.LockListener() {
+            @Override public void onLockChanged(final boolean locked) {
+                main.post(new Runnable() {
+                    @Override public void run() {
+                        announceLock(locked);
+                    }
+                });
+            }
+        });
     }
 
     public void stop() {
@@ -679,8 +696,15 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     public boolean onGesture(int gestureId) {
         String action = settings.actionFor(gestureId);
         if (action == null || action.length() == 0) {
-            EventLog.add(service, "gesture " + gestureId + " has no action, consumed anyway");
-            return true;
+            if (settings.hasStoredAction(gestureId)) {
+                // Set to nothing on the Gestures tab: that is his choice, not a missing default.
+                EventLog.add(service, "gesture " + gestureId + " (" + Gestures.shapeName(gestureId)
+                        + ") is set to none, consumed");
+                return true;
+            }
+            action = Gestures.defaultActionFor(gestureId);
+            EventLog.add(service, "gesture " + gestureId + " (" + Gestures.shapeName(gestureId)
+                    + ") had no action, ran the default " + action);
         }
         if (TouchGuard.isLocked()) return true;
         runAction(action);
@@ -703,6 +727,41 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     @Override
     public void stopSpeech() {
         stopAll();
+    }
+
+    /**
+     * Reads whatever is under a point on the screen. Every touch comes here, so the event log
+     * always answers what the last diagnostic could not: was an item found, which one, and what
+     * was said.
+     */
+    public void touchAt(int x, int y) {
+        AccessibilityNodeInfo found = NodeAtPoint.find(service, x, y);
+        if (found == null) {
+            EventLog.add(service, "touch at " + x + "," + y + ": nothing under the finger");
+            earcons.play(Earcons.ERROR);
+            return;
+        }
+        AccessibilityNodeInfo target = NodeAtPoint.focusFromHover(found);
+        if (target == null) target = found;
+        String text = NodeAtPoint.textOf(target);
+        EventLog.add(service, "touch at " + x + "," + y + ": " + NodeAtPoint.describe(target)
+                + " spoke: " + (text.length() == 0 ? "(nothing to say)" : text));
+        current = target;
+        index = -1;
+        granularPosition = -1;
+        stale = true;
+        continuous = false;
+        paused = false;
+        focus(target);
+        earcons.play(Earcons.FOCUS);
+        announce(target);
+    }
+
+    /** Says in the log what a touch resolved to, without reading it out. */
+    public void logTouchAt(int x, int y, String what) {
+        AccessibilityNodeInfo found = NodeAtPoint.find(service, x, y);
+        EventLog.add(service, "touch at " + x + "," + y + " (" + what + "): "
+                + (found == null ? "nothing under the finger" : NodeAtPoint.describe(found)));
     }
 
     /** The lock has its own sound and its own words, so it is never a mystery. */
@@ -898,11 +957,16 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
             boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
             if (volumeUp) volumeUpHeld = down;
             if (volumeDown) volumeDownHeld = down;
-            if (down && volumeUpHeld && volumeDownHeld) {
-                announceLock(TouchGuard.toggleLock(service));
-                return true;
+            if (!volumeUpHeld && !volumeDownHeld) {
+                main.removeCallbacks(chord);
+                boolean consumed = chordFired;
+                chordFired = false;
+                return consumed;
             }
-            return false;
+            if (down && volumeUpHeld && volumeDownHeld) main.postDelayed(chord, 600);
+            // Once the chord has fired the keys are swallowed, so the system's own accessibility
+            // shortcut, which is also both volume keys held, cannot switch the service off.
+            return chordFired;
         }
 
         if (event.getAction() != KeyEvent.ACTION_DOWN) return false;

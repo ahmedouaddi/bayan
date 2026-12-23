@@ -224,6 +224,7 @@ public class BayanService extends AccessibilityService {
     public static boolean turnOff() {
         BayanService bound = instance;
         if (bound == null) return false;
+        EventLog.add(bound, "turnOff called from Bayan's own Turn off button");
         try {
             bound.disableSelf();
             return true;
@@ -261,6 +262,7 @@ public class BayanService extends AccessibilityService {
 
     @Override
     public void onDestroy() {
+        EventLog.add(this, "onDestroy: the service is being destroyed");
         connected = false;
         activeController = null;
         if (guard != null) guard.stop();
