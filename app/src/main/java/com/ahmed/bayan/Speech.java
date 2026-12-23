@@ -344,11 +344,40 @@ public final class Speech implements TextToSpeech.OnInitListener {
         return false;
     }
 
+    /**
+     * Queue modes, adapted from SandFly's SpeechControllerImpl (Apache License 2.0, itself forked
+     * from TalkBack): QUEUE_MODE_INTERRUPT stops what is queued and speaks at once,
+     * QUEUE_MODE_QUEUE speaks after it, and QUEUE_MODE_UNINTERRUPTIBLE speaks at once and is not
+     * cut off by the next thing that wants to speak. Bayan keeps its own engine handling.
+     */
+    public static final int QUEUE_MODE_INTERRUPT = 0;
+    public static final int QUEUE_MODE_QUEUE = 1;
+    public static final int QUEUE_MODE_UNINTERRUPTIBLE = 2;
+
+    /** The same phrase said again inside this window, while still speaking, is not said twice. */
+    private static final long DUPLICATE_WINDOW_MS = 350;
+
+    private String lastText = "";
+    private long lastTextAt = 0;
+    private boolean uninterruptibleSpeaking = false;
+
     public void speak(String text, boolean flush, String tag) {
+        speakWithMode(text, flush ? QUEUE_MODE_INTERRUPT : QUEUE_MODE_QUEUE, tag);
+    }
+
+    public void speakWithMode(String text, int mode, String tag) {
         if (text == null || text.length() == 0) return;
+        if (!isSpeaking()) uninterruptibleSpeaking = false;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (text.equals(lastText) && now - lastTextAt < DUPLICATE_WINDOW_MS && isSpeaking()) {
+            // SandFly drops a repeat of the phrase it is already saying (FLAG_SKIP_DUPLICATE).
+            return;
+        }
+        lastText = text;
+        lastTextAt = now;
         if (!ready || tts == null) {
             pendingText = text;
-            pendingFlush = flush;
+            pendingFlush = mode != QUEUE_MODE_QUEUE;
             pendingTag = tag;
             start();
             return;
@@ -359,9 +388,18 @@ public final class Speech implements TextToSpeech.OnInitListener {
         } catch (Throwable ignored) {}
 
         String id = (tag == null ? "u" : tag) + (++counter);
-        int mode = flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+        int queueMode;
+        if (mode == QUEUE_MODE_UNINTERRUPTIBLE) {
+            queueMode = TextToSpeech.QUEUE_FLUSH;
+            uninterruptibleSpeaking = true;
+        } else if (mode == QUEUE_MODE_INTERRUPT) {
+            // While something uninterruptible is speaking, new speech waits its turn.
+            queueMode = uninterruptibleSpeaking ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH;
+        } else {
+            queueMode = TextToSpeech.QUEUE_ADD;
+        }
         try {
-            tts.speak(text, mode, null, id);
+            tts.speak(text, queueMode, null, id);
         } catch (Throwable ignored) {}
     }
 

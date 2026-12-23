@@ -767,8 +767,10 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     /** The lock has its own sound and its own words, so it is never a mystery. */
     public void announceLock(boolean locked) {
         earcons.play(locked ? Earcons.LOCK : Earcons.UNLOCK);
-        speech.speak(service.getString(locked ? R.string.touch_locked : R.string.touch_unlocked),
-                true, null);
+        // The lock state must not be cut off by the item Bayan is about to read.
+        speech.speakWithMode(
+                service.getString(locked ? R.string.touch_locked : R.string.touch_unlocked),
+                Speech.QUEUE_MODE_UNINTERRUPTIBLE, null);
     }
 
     /** Spoken when the phone will not let Bayan hold the touch screen. */
