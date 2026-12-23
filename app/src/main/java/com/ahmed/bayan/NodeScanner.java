@@ -248,6 +248,36 @@ public final class NodeScanner {
         }
     }
 
+    /**
+     * A key that survives the window being rebuilt: class, view id, text and bounds.
+     * Adapted from SandFly's FocusActionRecord / NodePathDescription idea of describing a node
+     * by more than its identity, so it can be found again after a window is recreated.
+     */
+    public static String stableKey(AccessibilityNodeInfo node) {
+        if (node == null) return "";
+        StringBuilder sb = new StringBuilder();
+        try {
+            sb.append(node.getClassName()).append('|');
+        } catch (Throwable ignored) {}
+        try {
+            sb.append(node.getViewIdResourceName()).append('|');
+        } catch (Throwable ignored) {}
+        try {
+            CharSequence text = node.getText();
+            sb.append(text == null ? "" : text.toString()).append('|');
+        } catch (Throwable ignored) {}
+        try {
+            CharSequence description = node.getContentDescription();
+            sb.append(description == null ? "" : description.toString()).append('|');
+        } catch (Throwable ignored) {}
+        try {
+            android.graphics.Rect r = new android.graphics.Rect();
+            node.getBoundsInScreen(r);
+            sb.append(r.toShortString());
+        } catch (Throwable ignored) {}
+        return sb.toString();
+    }
+
     public static String keyOf(AccessibilityNodeInfo node) {
         if (node == null) return "";
         try {

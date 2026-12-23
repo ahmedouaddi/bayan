@@ -47,6 +47,13 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     private String lastHoverKey = "";
     private long lastHoverAt = 0;
     private String lastWindowLabel = "";
+    /**
+     * Where the reader was in each window it has visited, so coming back to a window puts him
+     * back on the item he left, not at the top. Adapted from SandFly's AccessibilityFocusActionHistory
+     * (Apache License 2.0): they keep a focus record per window for the same reason.
+     */
+    private final java.util.HashMap<String, String> rememberedFocus = new java.util.HashMap<>();
+    private String windowKey = "";
     private long lastWindowAt = 0;
     private String lastAnnouncement = "";
     private long lastAnnouncementAt = 0;
@@ -229,6 +236,11 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     }
 
     private void onWindowChanged(AccessibilityEvent event) {
+        // Remember the item he was on before this window replaces it.
+        if (current != null && windowKey.length() > 0) {
+            rememberedFocus.put(windowKey, NodeScanner.stableKey(current));
+        }
+
         stale = true;
         index = -1;
         current = null;
@@ -236,9 +248,14 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
         continuous = false;
         lastHoverKey = "";
 
-        if (!settings.announceWindows()) return;
-
         String label = describer.windowLabel(event);
+        String nextKey = windowKeyOf(event, label);
+        boolean returned = !nextKey.equals(windowKey) && rememberedFocus.containsKey(nextKey);
+        windowKey = nextKey;
+
+        if (returned) restoreFocus(nextKey);
+
+        if (!settings.announceWindows()) return;
         if (label == null || label.length() == 0) return;
 
         long now = SystemClock.uptimeMillis();
@@ -252,6 +269,35 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
     }
 
     // ---- speaking ---------------------------------------------------------------
+
+    /** Names a window by its app and title, so the same window is recognised when he returns. */
+    private String windowKeyOf(AccessibilityEvent event, String label) {
+        String pkg = "";
+        try {
+            pkg = String.valueOf(event.getPackageName());
+        } catch (Throwable ignored) {}
+        return pkg + "/" + (label == null ? "" : label);
+    }
+
+    /** Puts him back on the item he was on the last time this window was in front. */
+    private void restoreFocus(String key) {
+        String wanted = rememberedFocus.get(key);
+        if (wanted == null || wanted.length() == 0) return;
+        List<AccessibilityNodeInfo> fresh = NodeScanner.scan(service);
+        for (AccessibilityNodeInfo node : fresh) {
+            if (wanted.equals(NodeScanner.stableKey(node))) {
+                current = node;
+                index = -1;
+                granularPosition = -1;
+                stale = true;
+                focus(node);
+                EventLog.add(service, "focus: back in this window, returned to "
+                        + NodeScanner.stableKey(node));
+                announce(node);
+                return;
+            }
+        }
+    }
 
     private void announce(AccessibilityNodeInfo node) {
         String text = describer.describe(node);
