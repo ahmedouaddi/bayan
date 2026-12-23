@@ -1,11 +1,11 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "changelog": "An Off path that works: while Bayan is bound, the General tab has a Turn off Bayan button that asks the running service to disable itself through AccessibilityService.disableSelf(), then reads AccessibilityManager again and says plainly whether the state really changed. Turning on is unchanged: it stays Android's switch, opened from the app. The status line shows the true state before and after.",
+  "versionCode": 11,
+  "versionName": "2.0",
+  "changelog": "Touch is now owned by Bayan, the way TalkBack owns it. On Android 13 and later the service takes a TouchInteractionController and receives the raw touches itself, so a touch can no longer fall through to an app or to the launcher; the only delegation is inside Bayan's own settings screen. Touch exploration is no longer asked for in the service XML: it is asked for at runtime, checked every 1.5 seconds and asked for again whenever Android drops it, and it is dropped again when the service stops. Every gesture the framework sends is consumed instead of handed back. A finger held still starts exploring, a swipe runs its mapped action, a quick tap does nothing alone, a second tap activates, and a second tap held is a long click. Touch lock, new: both volume keys together, with its own falling and rising sounds and Touch locked or Touch unlocked, so the screen can be handed back or taken without opening Settings. Turn on Bayan is the first control on the General tab and opens Bayan's own accessibility page; Turn off Bayan is unchanged. The home screen shortcut and the accessibility shortcut button are gone. The diagnostic export gained a Touch section and an event log.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.7/Bayan-1.7.apk",
-    "sha256": "5866685c8bfa755bc3bcf0f5ca0627d8da01f32d824ea97b8f0d47471851c613",
-    "size": 4780129
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.0/Bayan-2.0.apk",
+    "sha256": "96e8c5c788eee9fc4600c1f52179efd64829f23d8969b060a4f8d0e5d01b081a",
+    "size": 4798977
   },
   "patches": []
 }

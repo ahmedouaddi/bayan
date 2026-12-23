@@ -41,6 +41,8 @@ public final class Diagnostics {
         resolve(context, sb);
         configXml(context, sb);
         device(sb);
+        touch(context, sb);
+        events(context, sb);
 
         return sb.toString();
     }
@@ -284,6 +286,29 @@ public final class Diagnostics {
             line(sb, "config", "failed: " + t.getClass().getSimpleName());
         }
         sb.append('\n');
+    }
+
+    private static void touch(Context context, StringBuilder sb) {
+        sb.append("\n[10] Touch\n");
+        sb.append("Android SDK: ").append(android.os.Build.VERSION.SDK_INT).append('\n');
+        boolean exploring = false;
+        try {
+            android.view.accessibility.AccessibilityManager manager =
+                    (android.view.accessibility.AccessibilityManager)
+                            context.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            exploring = manager != null && manager.isTouchExplorationEnabled();
+        } catch (Throwable ignored) {}
+        sb.append("Explore by touch, as the phone reports it now: ")
+                .append(exploring ? "on" : "off").append('\n');
+        sb.append("Who owns touch: ").append(BayanService.touchReport()).append('\n');
+        sb.append("Times Bayan had to ask for touch exploration again: ")
+                .append(TouchGuard.reassertCount()).append('\n');
+        sb.append("Touch lock: ").append(TouchGuard.isLocked() ? "on" : "off").append('\n');
+    }
+
+    private static void events(Context context, StringBuilder sb) {
+        sb.append("\n[9] What happened, newest last\n");
+        sb.append(EventLog.dump(context)).append('\n');
     }
 
     private static void device(StringBuilder sb) {

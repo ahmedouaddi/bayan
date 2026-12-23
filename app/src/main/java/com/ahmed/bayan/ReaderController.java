@@ -19,7 +19,7 @@ import java.util.List;
  * The screen reader logic itself: what happens on a hover event, on a swipe, on a
  * window change, and so on. All of it runs on the main thread.
  */
-public final class ReaderController implements Speech.Listener {
+public final class ReaderController implements Speech.Listener, TouchRouter.Reader {
 
     private static final long HOVER_DEBOUNCE_MS = 200;
     private static final long WINDOW_DEBOUNCE_MS = 1200;
@@ -52,6 +52,8 @@ public final class ReaderController implements Speech.Listener {
     private long lastAnnouncementAt = 0;
     private String lastSpoken = "";
     private ActionMenu menu;
+    private boolean volumeUpHeld = false;
+    private boolean volumeDownHeld = false;
 
     public ReaderController(AccessibilityService service) {
         this.service = service;
@@ -127,6 +129,7 @@ public final class ReaderController implements Speech.Listener {
     }
 
     private void onHover(AccessibilityEvent event) {
+        if (TouchGuard.isLocked()) return;
         AccessibilityNodeInfo source;
         try {
             source = event.getSource();
@@ -668,11 +671,51 @@ public final class ReaderController implements Speech.Listener {
 
     // ---- gestures ---------------------------------------------------------------
 
+    /**
+     * Every gesture the framework sends is consumed. TalkBack does the same
+     * (TalkBackService.handleOnGestureById ends with return true): a gesture handed back is a
+     * gesture the launcher is free to run, and a swipe up from the bottom then opens recent apps.
+     */
     public boolean onGesture(int gestureId) {
         String action = settings.actionFor(gestureId);
-        if (action == null || action.length() == 0) return false;
+        if (action == null || action.length() == 0) {
+            EventLog.add(service, "gesture " + gestureId + " has no action, consumed anyway");
+            return true;
+        }
+        if (TouchGuard.isLocked()) return true;
         runAction(action);
         return true;
+    }
+
+    // ---- the touch router's three calls -----------------------------------------
+
+    @Override
+    public void runGestureAction(String action) {
+        if (TouchGuard.isLocked()) return;
+        runAction(action);
+    }
+
+    @Override
+    public void activateCurrent() {
+        clickCurrent();
+    }
+
+    @Override
+    public void stopSpeech() {
+        stopAll();
+    }
+
+    /** The lock has its own sound and its own words, so it is never a mystery. */
+    public void announceLock(boolean locked) {
+        earcons.play(locked ? Earcons.LOCK : Earcons.UNLOCK);
+        speech.speak(service.getString(locked ? R.string.touch_locked : R.string.touch_unlocked),
+                true, null);
+    }
+
+    /** Spoken when the phone will not let Bayan hold the touch screen. */
+    public void touchExplorationRefused() {
+        earcons.play(Earcons.ERROR);
+        speech.speak(service.getString(R.string.touch_refused_warning), true, null);
     }
 
     /** Runs one named action. Gestures, the rotor and the app's buttons all come here. */
@@ -846,6 +889,22 @@ public final class ReaderController implements Speech.Listener {
 
     public boolean onKeyEvent(KeyEvent event) {
         if (event == null) return false;
+
+        // Both volume keys together lock or unlock touch. This is the way out when the screen
+        // stops responding to anything else, so it has to work before every other key.
+        boolean volumeUp = event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP;
+        boolean volumeDown = event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN;
+        if (volumeUp || volumeDown) {
+            boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            if (volumeUp) volumeUpHeld = down;
+            if (volumeDown) volumeDownHeld = down;
+            if (down && volumeUpHeld && volumeDownHeld) {
+                announceLock(TouchGuard.toggleLock(service));
+                return true;
+            }
+            return false;
+        }
+
         if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
 
         echoTypedKey(event);

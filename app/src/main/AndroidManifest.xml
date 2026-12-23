@@ -31,13 +31,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Target of the home screen shortcut: opens Bayan's page in Settings. -->
-        <activity
-            android:name=".AccessibilitySettingsActivity"
-            android:exported="true"
-            android:label="@string/shortcut_label"
-            android:theme="@android:style/Theme.NoDisplay" />
-
         <service
             android:name=".BayanService"
             android:exported="true"

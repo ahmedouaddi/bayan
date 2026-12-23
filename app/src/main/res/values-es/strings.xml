@@ -178,11 +178,6 @@
     <string name="yes">sí</string>
     <string name="no">no</string>
     <string name="phone_path">En tu teléfono: Ajustes, Apps, Bayan, tres puntos, Permitir ajustes restringidos. El interruptor aparece entonces en Accesibilidad, en Apps descargadas.</string>
-    <string name="shortcut_add">Añadir un acceso directo a la pantalla de inicio</string>
-    <string name="shortcut_asked">Confirma el acceso directo cuando el teléfono lo pida.</string>
-    <string name="shortcut_unsupported">Este teléfono no añade accesos directos desde dentro de una app.</string>
-    <string name="shortcut_label">Activar Bayan</string>
-    <string name="shortcut_label_long">Activar Bayan en los ajustes de accesibilidad</string>
 
     <!-- Added in 1.4 -->
     <string name="export_diag">Exportar el diagnóstico</string>
@@ -196,7 +191,6 @@
     <string name="tab_verbosity">Verbosidad</string>
     <string name="tab_reading">Lectura</string>
     <string name="on_off_note">Encender y apagar Bayan es el interruptor de Android, no el de la app. El botón de arriba abre la página de Bayan en los ajustes, donde está el interruptor.</string>
-    <string name="open_shortcut_settings">Abrir los ajustes de accesibilidad para un atajo</string>
     <string name="speak_message_time">Decir la hora de un mensaje o aviso</string>
     <string name="punctuation">Puntuación</string>
     <string name="punct_off">ninguna</string>
@@ -226,4 +220,30 @@
     <string name="off_requested">Android está apagando Bayan.</string>
     <string name="off_not_running">Bayan no está en marcha, no hay nada que apagar.</string>
     <string name="off_failed">Android sigue diciendo que Bayan está activo. Apágalo en los ajustes de accesibilidad.</string>
+
+    <!-- Added in 1.8 -->
+    <string name="tab_controls">Controles</string>
+    <string name="switch_heading">Encendido y apagado</string>
+    <string name="switch_label">Bayan activado</string>
+    <string name="switch_explainer">Este interruptor escribe el propio ajuste de accesibilidad de Android y deja intacto cualquier otro lector.</string>
+    <string name="switch_unavailable">El interruptor necesita un permiso que Android solo da a las apps autorizadas por adb o Shizuku. Mientras tanto, usa el botón de abajo para abrir la página de Bayan en los ajustes.</string>
+    <string name="grant_permission">Conceder el permiso del interruptor</string>
+    <string name="grant_no_shizuku">Shizuku no está en marcha. Concédelo una vez desde un ordenador con: %1$s</string>
+    <string name="grant_requested">Permite Bayan en Shizuku y vuelve a tocar Conceder el permiso.</string>
+    <string name="grant_ok">El permiso está concedido.</string>
+    <string name="grant_failed">El permiso no llegó. Comprueba que Shizuku funciona y está permitido.</string>
+    <string name="switch_on_done">Bayan está activado.</string>
+    <string name="switch_off_done">Bayan está apagado.</string>
+    <string name="switch_failed">Android no aceptó el cambio. Usa el botón de abajo para abrir la página de Bayan.</string>
+
+    <!-- Added in 2.0 -->
+    <string name="open_bayan_page">Abrir la página de accesibilidad de Bayan</string>
+
+    <!-- Touch lock, 2.0 -->
+    <string name="touch_lock_on">Bloquear la pantalla táctil</string>
+    <string name="touch_lock_off">Desbloquear la pantalla táctil</string>
+    <string name="touch_locked">Pantalla táctil bloqueada</string>
+    <string name="touch_unlocked">Pantalla táctil desbloqueada</string>
+    <string name="touch_lock_note">Con la pantalla táctil bloqueada, tocar no hace nada y Bayan se queda en silencio. Pulsa las dos teclas de volumen a la vez para bloquear o desbloquear. Siempre funciona, aunque la pantalla deje de responder.</string>
+    <string name="touch_refused_warning">El teléfono rechazó la exploración táctil, así que tus toques pueden llegar a tus aplicaciones; pulsa las dos teclas de volumen a la vez para bloquear la pantalla táctil.</string>
 </resources>

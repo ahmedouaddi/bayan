@@ -3,6 +3,5 @@
     <item android:id="@+id/tab_general" android:icon="@drawable/ic_tile" android:title="@string/tab_general" />
     <item android:id="@+id/tab_speech" android:icon="@drawable/ic_tile" android:title="@string/tab_speech" />
     <item android:id="@+id/tab_verbosity" android:icon="@drawable/ic_tile" android:title="@string/tab_verbosity" />
-    <item android:id="@+id/tab_gestures" android:icon="@drawable/ic_tile" android:title="@string/tab_gestures" />
-    <item android:id="@+id/tab_reading" android:icon="@drawable/ic_tile" android:title="@string/tab_reading" />
+    <item android:id="@+id/tab_controls" android:icon="@drawable/ic_tile" android:title="@string/tab_controls" />
 </menu>

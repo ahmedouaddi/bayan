@@ -178,11 +178,6 @@
     <string name="yes">да</string>
     <string name="no">нет</string>
     <string name="phone_path">На вашем телефоне: Настройки, Приложения, Bayan, три точки, Разрешить ограниченные настройки. После этого переключатель появится в разделе «Специальные возможности», в загруженных приложениях.</string>
-    <string name="shortcut_add">Добавить ярлык на главный экран</string>
-    <string name="shortcut_asked">Подтвердите ярлык, когда телефон попросит.</string>
-    <string name="shortcut_unsupported">Этот телефон не добавляет ярлыки из приложения.</string>
-    <string name="shortcut_label">Включить Bayan</string>
-    <string name="shortcut_label_long">Включить Bayan в специальных возможностях</string>
 
     <!-- Added in 1.4 -->
     <string name="export_diag">Выгрузить диагностику</string>
@@ -196,7 +191,6 @@
     <string name="tab_verbosity">Подробность</string>
     <string name="tab_reading">Чтение</string>
     <string name="on_off_note">Включение и выключение Bayan — это переключатель Android, а не приложения. Кнопка выше открывает страницу Bayan в настройках, где он находится.</string>
-    <string name="open_shortcut_settings">Открыть настройки доступности для ярлыка</string>
     <string name="speak_message_time">Озвучивать время сообщения или уведомления</string>
     <string name="punctuation">Пунктуация</string>
     <string name="punct_off">без</string>
@@ -226,4 +220,30 @@
     <string name="off_requested">Android выключает Bayan.</string>
     <string name="off_not_running">Bayan не запущен, выключать нечего.</string>
     <string name="off_failed">Android по-прежнему считает Bayan включённым. Выключите его в настройках доступности.</string>
+
+    <!-- Added in 1.8 -->
+    <string name="tab_controls">Управление</string>
+    <string name="switch_heading">Включение и выключение</string>
+    <string name="switch_label">Bayan включён</string>
+    <string name="switch_explainer">Этот переключатель пишет саму настройку доступности Android и не трогает другие чтецы.</string>
+    <string name="switch_unavailable">Переключателю нужно разрешение, которое Android даёт только приложениям, разрешённым через adb или Shizuku. Пока используйте кнопку ниже, чтобы открыть страницу Bayan в настройках.</string>
+    <string name="grant_permission">Выдать разрешение переключателю</string>
+    <string name="grant_no_shizuku">Shizuku не запущен. Выдайте его один раз с компьютера: %1$s</string>
+    <string name="grant_requested">Разрешите Bayan в Shizuku и снова нажмите кнопку выдачи.</string>
+    <string name="grant_ok">Разрешение выдано.</string>
+    <string name="grant_failed">Разрешение не появилось. Проверьте, что Shizuku работает и разрешён.</string>
+    <string name="switch_on_done">Bayan включён.</string>
+    <string name="switch_off_done">Bayan выключен.</string>
+    <string name="switch_failed">Android не принял изменение. Используйте кнопку ниже, чтобы открыть страницу Bayan.</string>
+
+    <!-- Added in 2.0 -->
+    <string name="open_bayan_page">Открыть страницу Bayan в доступности</string>
+
+    <!-- Touch lock, 2.0 -->
+    <string name="touch_lock_on">Заблокировать касания</string>
+    <string name="touch_lock_off">Разблокировать касания</string>
+    <string name="touch_locked">Касания заблокированы</string>
+    <string name="touch_unlocked">Касания разблокированы</string>
+    <string name="touch_lock_note">Когда касания заблокированы, прикосновения к экрану ничего не делают и Bayan молчит. Нажмите обе клавиши громкости одновременно, чтобы заблокировать или разблокировать. Это работает всегда, даже если экран перестал отвечать.</string>
+    <string name="touch_refused_warning">Телефон отклонил исследование касанием, поэтому касания могут попадать в приложения; нажмите обе клавиши громкости вместе, чтобы заблокировать касания.</string>
 </resources>

@@ -36,8 +36,10 @@ public final class Earcons {
     public static final int ERROR = 12;       // an action that could not be done
     public static final int SPEECH_START = 13;
     public static final int SPEECH_STOP = 14;
+    public static final int LOCK = 15;
+    public static final int UNLOCK = 16;
 
-    private static final int COUNT = 15;
+    private static final int COUNT = 17;
     private static final int SAMPLE_RATE = 22050;
 
     private final Context context;
@@ -84,6 +86,10 @@ public final class Earcons {
             samples[ERROR] = concat(tone(240f, 70, 0.22f), tone(180f, 90, 0.20f));
             samples[SPEECH_START] = tone(2090f, 16, 0.16f);
             samples[SPEECH_STOP] = tone(523f, 20, 0.16f);
+            // The lock has to be unmistakable: a low falling pair for locked, the same pair
+            // rising for unlocked, unlike anything a move makes.
+            samples[LOCK] = concat(tone(330f, 60, 0.30f), silence(40), tone(220f, 100, 0.30f));
+            samples[UNLOCK] = concat(tone(220f, 60, 0.28f), silence(40), tone(440f, 100, 0.28f));
 
             for (int i = 0; i < COUNT; i++) {
                 File f = new File(dir, "e" + i + ".wav");

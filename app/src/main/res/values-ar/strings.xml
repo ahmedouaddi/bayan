@@ -178,11 +178,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="phone_path">على هاتفك: الإعدادات، التطبيقات، بيان، النقاط الثلاث، السماح بالإعدادات المقيّدة. ثم يظهر المفتاح في إمكانية الوصول، تحت التطبيقات المنزّلة.</string>
-    <string name="shortcut_add">إضافة اختصار على الشاشة الرئيسية</string>
-    <string name="shortcut_asked">أكّد الاختصار عندما يسألك هاتفك.</string>
-    <string name="shortcut_unsupported">هذا الهاتف لا يضيف اختصارات من داخل التطبيق.</string>
-    <string name="shortcut_label">تشغيل بيان</string>
-    <string name="shortcut_label_long">تشغيل بيان في إعدادات إمكانية الوصول</string>
 
     <!-- Added in 1.4 -->
     <string name="export_diag">تصدير التقرير التشخيصي</string>
@@ -196,7 +191,6 @@
     <string name="tab_verbosity">مقدار الكلام</string>
     <string name="tab_reading">القراءة</string>
     <string name="on_off_note">تشغيل بيان وإيقافه مفتاح أندرويد، لا مفتاح التطبيق. الزر أعلاه يفتح صفحة بيان في الإعدادات حيث يوجد المفتاح.</string>
-    <string name="open_shortcut_settings">فتح إعدادات إمكانية الوصول لضبط اختصار</string>
     <string name="speak_message_time">قول وقت الرسالة أو التنبيه</string>
     <string name="punctuation">علامات الترقيم</string>
     <string name="punct_off">بدون</string>
@@ -226,4 +220,30 @@
     <string name="off_requested">أندرويد يوقف بيان الآن.</string>
     <string name="off_not_running">بيان لا يعمل، لذا لا يوجد ما يُوقف.</string>
     <string name="off_failed">أندرويد لا يزال يقول إن بيان يعمل. أوقفه من إعدادات إمكانية الوصول.</string>
+
+    <!-- Added in 1.8 -->
+    <string name="tab_controls">التحكم</string>
+    <string name="switch_heading">التشغيل والإيقاف</string>
+    <string name="switch_label">بيان مُشغَّل</string>
+    <string name="switch_explainer">هذا المفتاح يكتب إعداد إمكانية الوصول في أندرويد نفسه، ويترك كل قارئ آخر كما هو.</string>
+    <string name="switch_unavailable">يحتاج المفتاح إلى إذن يمنحه أندرويد فقط للتطبيقات عبر adb أو Shizuku. إلى ذلك الحين استخدم الزر أدناه لفتح صفحة بيان في الإعدادات.</string>
+    <string name="grant_permission">منح إذن المفتاح</string>
+    <string name="grant_no_shizuku">Shizuku لا يعمل. امنحه مرة واحدة من حاسوب بالأمر: %1$s</string>
+    <string name="grant_requested">اسمح لبيان في Shizuku، ثم انقر منح إذن المفتاح مرة أخرى.</string>
+    <string name="grant_ok">تم منح إذن المفتاح.</string>
+    <string name="grant_failed">لم يصل الإذن. تأكد أن Shizuku يعمل ومسموح.</string>
+    <string name="switch_on_done">بيان مُشغَّل.</string>
+    <string name="switch_off_done">بيان متوقف.</string>
+    <string name="switch_failed">لم يقبل أندرويد التغيير. استخدم الزر أدناه لفتح صفحة بيان في الإعدادات.</string>
+
+    <!-- Added in 2.0 -->
+    <string name="open_bayan_page">فتح صفحة بيان في إمكانية الوصول</string>
+
+    <!-- Touch lock, 2.0 -->
+    <string name="touch_lock_on">قفل اللمس</string>
+    <string name="touch_lock_off">فتح قفل اللمس</string>
+    <string name="touch_locked">اللمس مقفل</string>
+    <string name="touch_unlocked">اللمس غير مقفل</string>
+    <string name="touch_lock_note">عندما يكون اللمس مقفلًا لا يفعل لمس الشاشة شيئًا ويبقى بيان صامتًا. اضغط زري الصوت معًا للقفل أو لفتح القفل. هذا يعمل دائمًا، حتى إن توقفت الشاشة عن الاستجابة.</string>
+    <string name="touch_refused_warning">رفض الهاتف الاستكشاف باللمس، لذلك قد تصل اللمسات إلى تطبيقاتك؛ اضغط زري الصوت معًا لقفل اللمس.</string>
 </resources>

@@ -6,23 +6,24 @@
   first version from reading focus changes, selections, announcements and new
   windows, so it asks for all of them (typeAllMask).
 
-  accessibilityFlags: touch exploration mode (a finger on the screen is a hover),
-  the views other apps mark as not important, view ids, key events, the windows
-  on screen, the accessibility button, and multi-finger gestures. Without the
-  last one the three and four finger gestures never reach the service.
+  accessibilityFlags: the views other apps mark as not important, view ids, key
+  events, the windows on screen, and the accessibility button. Touch exploration
+  and multi-finger gestures are deliberately NOT here: they are asked for at
+  runtime in BayanService.applyServiceInfo, the way TalkBack does it, so they can
+  be dropped again when the service stops. A static request cannot be taken back.
 
   notificationTimeout 100ms: the system drops repeated events of the same type
   from the same app inside that window; 50 was dropping hovers during a drag.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeAllMask"
-    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRequestTouchExplorationMode|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagRequestAccessibilityButton|flagRequestMultiFingerGestures"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagRequestAccessibilityButton"
     android:accessibilityFeedbackType="feedbackSpoken|feedbackHaptic|feedbackAudible"
     android:canRetrieveWindowContent="true"
     android:canRequestTouchExplorationMode="true"
     android:canRequestFilterKeyEvents="true"
     android:canPerformGestures="true"
-    android:notificationTimeout="100"
+    android:notificationTimeout="0"
     android:description="@string/service_description"
     android:summary="@string/service_summary"
     android:settingsActivity="com.ahmed.bayan.MainActivity"

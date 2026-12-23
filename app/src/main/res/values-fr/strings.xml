@@ -178,11 +178,6 @@
     <string name="yes">oui</string>
     <string name="no">non</string>
     <string name="phone_path">Sur votre téléphone : Réglages, Applis, Bayan, trois points, Autoriser les paramètres restreints. L\'interrupteur apparaît alors dans Accessibilité, sous Applis téléchargées.</string>
-    <string name="shortcut_add">Ajouter un raccourci à l\'écran d\'accueil</string>
-    <string name="shortcut_asked">Confirmez le raccourci quand le téléphone le demande.</string>
-    <string name="shortcut_unsupported">Ce téléphone n\'ajoute pas de raccourci depuis une appli.</string>
-    <string name="shortcut_label">Activer Bayan</string>
-    <string name="shortcut_label_long">Activer Bayan dans les réglages d\'accessibilité</string>
 
     <!-- Added in 1.4 -->
     <string name="export_diag">Exporter le diagnostic</string>
@@ -196,7 +191,6 @@
     <string name="tab_verbosity">Verbosité</string>
     <string name="tab_reading">Lecture</string>
     <string name="on_off_note">Activer et désactiver Bayan, c\'est l\'interrupteur d\'Android, pas celui de l\'appli. Le bouton ci-dessus ouvre la page de Bayan dans les réglages, là où se trouve l\'interrupteur.</string>
-    <string name="open_shortcut_settings">Ouvrir les réglages d\'accessibilité pour un raccourci</string>
     <string name="speak_message_time">Dire l\'heure d\'un message ou d\'une notification</string>
     <string name="punctuation">Ponctuation</string>
     <string name="punct_off">aucune</string>
@@ -226,4 +220,30 @@
     <string name="off_requested">Android désactive Bayan.</string>
     <string name="off_not_running">Bayan ne tourne pas, il n\'y a rien à désactiver.</string>
     <string name="off_failed">Android indique encore que Bayan est actif. Désactivez-le dans les réglages d\'accessibilité.</string>
+
+    <!-- Added in 1.8 -->
+    <string name="tab_controls">Commandes</string>
+    <string name="switch_heading">Marche et arrêt</string>
+    <string name="switch_label">Bayan activé</string>
+    <string name="switch_explainer">Cet interrupteur écrit le réglage d\'accessibilité d\'Android lui-même et laisse tout autre lecteur intact.</string>
+    <string name="switch_unavailable">L\'interrupteur demande une autorisation qu\'Android ne donne qu\'aux applis autorisées par adb ou Shizuku. D\'ici là, utilisez le bouton ci-dessous pour ouvrir la page de Bayan dans les réglages.</string>
+    <string name="grant_permission">Accorder l\'autorisation de l\'interrupteur</string>
+    <string name="grant_no_shizuku">Shizuku ne tourne pas. Accordez-la une fois depuis un ordinateur avec : %1$s</string>
+    <string name="grant_requested">Autorisez Bayan dans Shizuku, puis touchez de nouveau Accorder l\'autorisation.</string>
+    <string name="grant_ok">L\'autorisation est accordée.</string>
+    <string name="grant_failed">L\'autorisation n\'est pas arrivée. Vérifiez que Shizuku tourne et est autorisé.</string>
+    <string name="switch_on_done">Bayan est activé.</string>
+    <string name="switch_off_done">Bayan est désactivé.</string>
+    <string name="switch_failed">Android n\'a pas pris le changement. Utilisez le bouton ci-dessous pour ouvrir la page de Bayan.</string>
+
+    <!-- Added in 2.0 -->
+    <string name="open_bayan_page">Ouvrir la page d\'accessibilité de Bayan</string>
+
+    <!-- Touch lock, 2.0 -->
+    <string name="touch_lock_on">Verrouiller l\'écran tactile</string>
+    <string name="touch_lock_off">Déverrouiller l\'écran tactile</string>
+    <string name="touch_locked">Écran tactile verrouillé</string>
+    <string name="touch_unlocked">Écran tactile déverrouillé</string>
+    <string name="touch_lock_note">Quand l\'écran tactile est verrouillé, le toucher ne fait rien et Bayan reste silencieux. Appuyez sur les deux touches de volume en même temps pour verrouiller ou déverrouiller. Cela fonctionne toujours, même si l\'écran ne répond plus.</string>
+    <string name="touch_refused_warning">Le téléphone a refusé l\'exploration par le toucher, vos touches peuvent donc atteindre vos applications ; appuyez sur les deux touches de volume ensemble pour verrouiller l\'écran tactile.</string>
 </resources>

@@ -8,8 +8,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
@@ -51,13 +49,11 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private static final int TAB_GENERAL = 0;
     private static final int TAB_SPEECH = 1;
     private static final int TAB_VERBOSITY = 2;
-    private static final int TAB_GESTURES = 3;
-    private static final int TAB_READING = 4;
-    private static final int TAB_COUNT = 5;
+    private static final int TAB_CONTROLS = 3;
+    private static final int TAB_COUNT = 4;
 
     private static final int[] TAB_LABELS = {
-            R.string.tab_general, R.string.tab_speech, R.string.tab_verbosity,
-            R.string.tab_gestures, R.string.tab_reading
+            R.string.tab_general, R.string.tab_speech, R.string.tab_verbosity, R.string.tab_controls
     };
 
     private static final String[] LANGUAGE_TAGS = {"", "en", "ar", "fr", "es", "ru"};
@@ -81,6 +77,10 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private TextView otherReaderView;
     private Button turnOnButton;
     private Button turnOffButton;
+    private Button touchLockButton;
+    private Switch switchView;
+    private TextView switchNote;
+    private boolean switchUpdating;
     private TextView diagView;
 
     // Settings tab
@@ -182,16 +182,14 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private int indexOf(int menuId) {
         if (menuId == R.id.tab_speech) return TAB_SPEECH;
         if (menuId == R.id.tab_verbosity) return TAB_VERBOSITY;
-        if (menuId == R.id.tab_gestures) return TAB_GESTURES;
-        if (menuId == R.id.tab_reading) return TAB_READING;
+        if (menuId == R.id.tab_controls) return TAB_CONTROLS;
         return TAB_GENERAL;
     }
 
     private int menuIdOf(int index) {
         if (index == TAB_SPEECH) return R.id.tab_speech;
         if (index == TAB_VERBOSITY) return R.id.tab_verbosity;
-        if (index == TAB_GESTURES) return R.id.tab_gestures;
-        if (index == TAB_READING) return R.id.tab_reading;
+        if (index == TAB_CONTROLS) return R.id.tab_controls;
         return R.id.tab_general;
     }
 
@@ -226,11 +224,8 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
             case TAB_VERBOSITY:
                 buildVerbosityTab(column);
                 break;
-            case TAB_GESTURES:
-                buildGesturesTab(column);
-                break;
-            case TAB_READING:
-                buildReadingTab(column);
+            case TAB_CONTROLS:
+                buildControlsTab(column);
                 break;
             case TAB_GENERAL:
             default:
@@ -247,11 +242,33 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addText(column, getString(R.string.app_subtitle), 18f, getColor(R.color.text_muted), false);
 
         statusView = addText(column, "", 22f, getColor(R.color.good), true);
-        turnOnButton = addButton(column, "", new View.OnClickListener() {
+        turnOnButton = addButton(column, getString(R.string.turn_on), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 openAccessibilitySettings();
             }
         });
+
+        addText(column, getString(R.string.switch_heading), 20f, getColor(R.color.text), true);
+        switchView = new Switch(this);
+        switchView.setText(R.string.switch_label);
+        switchView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+        switchView.setMinHeight(dp(64));
+        switchView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton view, boolean isChecked) {
+                if (switchUpdating) return;
+                boolean done = AccessibilityToggle.setEnabled(MainActivity.this, isChecked);
+                refreshSwitch();
+                refreshStatus();
+                String message = done
+                        ? getString(isChecked ? R.string.switch_on_done : R.string.switch_off_done)
+                        : getString(R.string.switch_failed);
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
+                speakAloud(message);
+            }
+        });
+        addView(column, switchView);
+        switchNote = addText(column, getString(R.string.switch_explainer), 16f,
+                getColor(R.color.text_muted), false);
         turnOffButton = addButton(column, getString(R.string.turn_off), new View.OnClickListener() {
             @Override public void onClick(final View v) {
                 boolean asked = BayanService.turnOff();
@@ -277,12 +294,17 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 }, 1200);
             }
         });
-        addText(column, getString(R.string.on_off_note), 16f, getColor(R.color.text_muted), false);
-        addButton(column, getString(R.string.open_shortcut_settings), new View.OnClickListener() {
+        touchLockButton = addButton(column, touchLockLabel(), new View.OnClickListener() {
             @Override public void onClick(View v) {
-                openShortcutSettings();
+                boolean locked = TouchGuard.toggleLock(MainActivity.this);
+                if (touchLockButton != null) touchLockButton.setText(touchLockLabel());
+                String text = getString(locked ? R.string.touch_locked : R.string.touch_unlocked);
+                Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show();
+                if (!BayanService.announceLock(locked)) speakAloud(text);
             }
         });
+        addText(column, getString(R.string.touch_lock_note), 16f, getColor(R.color.text_muted), false);
+        addText(column, getString(R.string.on_off_note), 16f, getColor(R.color.text_muted), false);
         otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
 
         addButton(column, getString(R.string.check_service), new View.OnClickListener() {
@@ -300,11 +322,6 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addButton(column, getString(R.string.open_app_info), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 openAppInfo();
-            }
-        });
-        addButton(column, getString(R.string.shortcut_add), new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                addShortcut();
             }
         });
 
@@ -432,7 +449,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
 
     // ---- tab: gestures ---------------------------------------------------------
 
-    private void buildGesturesTab(LinearLayout column) {
+    private void buildControlsTab(LinearLayout column) {
         addHeading(column, getString(R.string.gestures_heading));
         addText(column, getString(R.string.gesture_hint), 16f, getColor(R.color.text_muted), false);
         for (final Gestures.Spec spec : Gestures.ALL) {
@@ -454,7 +471,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addButton(column, getString(R.string.gesture_reset), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 settings.resetGestures();
-                tabViews[TAB_GESTURES] = null;
+                tabViews[TAB_CONTROLS] = null;
                 int keep = currentTab;
                 currentTab = -1;
                 selectTab(keep);
@@ -471,6 +488,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addGesture(column, R.string.g_spell_t, R.string.g_spell_d);
         addGesture(column, R.string.g_position_t, R.string.g_position_d);
         addGesture(column, R.string.g_keys_t, R.string.g_keys_d);
+        buildReadingControls(column);
     }
 
     private void pickActionFor(final Gestures.Spec spec) {
@@ -485,7 +503,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 .setItems(labels, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         settings.setActionFor(spec.id, which == 0 ? "" : actions[which - 1]);
-                        rebuildTab(TAB_GESTURES);
+                        rebuildTab(TAB_CONTROLS);
                     }
                 })
                 .show();
@@ -518,7 +536,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
 
     // ---- tab: reading controls -------------------------------------------------
 
-    private void buildReadingTab(LinearLayout column) {
+    private void buildReadingControls(LinearLayout column) {
         addHeading(column, getString(R.string.sec_reading));
         addText(column, getString(R.string.reading_hint), 16f, getColor(R.color.text_muted), false);
 
@@ -912,12 +930,21 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         });
     }
 
-    /** The accessibility settings page, where a shortcut can be bound to Bayan. */
-    private void openShortcutSettings() {
-        try {
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-        } catch (Throwable t) {
-            Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
+    /** Keeps the switch showing what the system actually says. */
+    private void refreshSwitch() {
+        if (switchView == null) return;
+        boolean permitted = AccessibilityToggle.hasPermission(this);
+        boolean on = AccessibilityToggle.isEnabled(this);
+        switchUpdating = true;
+        switchView.setChecked(on);
+        switchView.setEnabled(permitted);
+        switchUpdating = false;
+        // The switch only exists when Android has already granted the permission.
+        // Otherwise the app says nothing about it, and the button below opens
+        // Bayan's own page in Settings, which is all an ordinary app can offer.
+        switchView.setVisibility(permitted ? View.VISIBLE : View.GONE);
+        if (switchNote != null) {
+            switchNote.setVisibility(permitted ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -944,7 +971,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private void checkService() {
         boolean listed = isListed();
         boolean enabled = isBayanEnabled();
-        boolean bound = BayanService.connected;
+        boolean bound = BayanService.isBound();
         String yes = getString(R.string.yes);
         String no = getString(R.string.no);
         String hint;
@@ -1009,45 +1036,44 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         }
     }
 
-    private void addShortcut() {
-        try {
-            ShortcutManager manager = (ShortcutManager) getSystemService(SHORTCUT_SERVICE);
-            if (manager == null || !manager.isRequestPinShortcutSupported()) {
-                Toast.makeText(this, R.string.shortcut_unsupported, Toast.LENGTH_LONG).show();
+    /**
+     * Opens Bayan's own page in Settings, where its service switch lives.
+     * The component is the service, not the app, so the page lands on Bayan.
+     */
+    private void openAccessibilitySettings() {
+        android.content.ComponentName service =
+                new android.content.ComponentName(this, BayanService.class);
+
+        Intent details = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
+        details.putExtra(Intent.EXTRA_COMPONENT_NAME, service);
+
+        Intent list = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+
+        boolean detailsResolves = resolves(details);
+        boolean listResolves = resolves(list);
+        EventLog.add(this, "turn on pressed: component=" + service.flattenToString()
+                + " detailsResolves=" + detailsResolves + " listResolves=" + listResolves);
+
+        if (detailsResolves) {
+            try {
+                startActivity(details);
                 return;
+            } catch (Throwable t) {
+                EventLog.add(this, "details intent threw " + t.getClass().getSimpleName());
             }
-            ShortcutInfo shortcut = new ShortcutInfo.Builder(this, "bayan-turn-on")
-                    .setShortLabel(getString(R.string.shortcut_label))
-                    .setLongLabel(getString(R.string.shortcut_label_long))
-                    .setIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
-                    .setIntent(new Intent(this, AccessibilitySettingsActivity.class)
-                            .setAction(Intent.ACTION_VIEW))
-                    .build();
-            manager.requestPinShortcut(shortcut, null);
-            Toast.makeText(this, R.string.shortcut_asked, Toast.LENGTH_LONG).show();
+        }
+        try {
+            startActivity(list);
         } catch (Throwable t) {
-            Toast.makeText(this, R.string.shortcut_unsupported, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
         }
     }
 
-    // ---- turning it on and off -------------------------------------------------
-
-    private void openAccessibilitySettings() {
-        boolean opened = false;
+    private boolean resolves(Intent intent) {
         try {
-            // The documented deep link to one service's page. The constant is not in
-            // the public SDK, so the action string is used directly.
-            Intent intent = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
-            intent.putExtra(Intent.EXTRA_COMPONENT_NAME,
-                    new android.content.ComponentName(this, BayanService.class));
-            startActivity(intent);
-            opened = true;
-        } catch (Throwable ignored) {}
-        if (opened) return;
-        try {
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            return intent.resolveActivity(getPackageManager()) != null;
         } catch (Throwable t) {
-            Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
+            return false;
         }
     }
 
@@ -1061,6 +1087,10 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         }
     }
 
+    private String touchLockLabel() {
+        return getString(TouchGuard.isLocked() ? R.string.touch_lock_off : R.string.touch_lock_on);
+    }
+
     private void refreshStatus() {
         boolean on = isBayanEnabled();
         if (statusView != null) {
@@ -1068,8 +1098,9 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
             statusView.setTextColor(getColor(on ? R.color.good : R.color.warn));
         }
         if (turnOnButton != null) {
-            turnOnButton.setText(on ? R.string.open_settings_btn : R.string.turn_on);
+            turnOnButton.setText(on ? R.string.open_bayan_page : R.string.turn_on);
         }
+        refreshSwitch();
         if (turnOffButton != null) {
             boolean bound = BayanService.isBound();
             turnOffButton.setEnabled(bound);
@@ -1077,6 +1108,9 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         }
         if (otherReaderView != null) {
             otherReaderView.setVisibility(hasOtherScreenReader() ? View.VISIBLE : View.GONE);
+        }
+        if (touchLockButton != null) {
+            touchLockButton.setText(touchLockLabel());
         }
     }
 

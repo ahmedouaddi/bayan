@@ -195,11 +195,6 @@
     <string name="yes">yes</string>
     <string name="no">no</string>
     <string name="phone_path">On your phone: Settings, Apps, Bayan, three dots, Allow restricted settings. The switch then appears in Accessibility, under Downloaded apps.</string>
-    <string name="shortcut_add">Add a home screen shortcut</string>
-    <string name="shortcut_asked">Confirm the shortcut when your phone asks.</string>
-    <string name="shortcut_unsupported">This phone will not add shortcuts from inside an app.</string>
-    <string name="shortcut_label">Turn on Bayan</string>
-    <string name="shortcut_label_long">Turn on Bayan in accessibility settings</string>
 
     <!-- Added in 1.4 -->
     <string name="export_diag">Export the diagnostic</string>
@@ -213,7 +208,6 @@
     <string name="tab_verbosity">Verbosity</string>
     <string name="tab_reading">Reading</string>
     <string name="on_off_note">Turning Bayan on and off is Android\'s switch, not this app\'s. The button above opens Bayan\'s own page in Settings, where the switch lives.</string>
-    <string name="open_shortcut_settings">Open the accessibility settings for a shortcut</string>
     <string name="speak_message_time">Speak the time of a message or notice</string>
     <string name="punctuation">Punctuation</string>
     <string name="punct_off">none</string>
@@ -300,4 +294,30 @@
     <string name="off_requested">Android is switching Bayan off.</string>
     <string name="off_not_running">Bayan is not running, so there is nothing to switch off.</string>
     <string name="off_failed">Android still reports Bayan as on. Turn it off in the accessibility settings.</string>
+
+    <!-- Added in 1.8 -->
+    <string name="tab_controls">Controls</string>
+    <string name="switch_heading">On and off</string>
+    <string name="switch_label">Bayan on</string>
+    <string name="switch_explainer">This switch writes Android\'s own accessibility setting. It leaves every other reader exactly as it is.</string>
+    <string name="switch_unavailable">The switch needs one permission Android gives only to apps granted it by adb or Shizuku. Until then, use the button below to open Bayan\'s page in Settings.</string>
+    <string name="grant_permission">Grant the switch permission</string>
+    <string name="grant_no_shizuku">Shizuku is not running. Grant it once from a computer with: %1$s</string>
+    <string name="grant_requested">Allow Bayan in Shizuku, then tap Grant the switch permission again.</string>
+    <string name="grant_ok">The switch permission is granted.</string>
+    <string name="grant_failed">The permission did not land. Check that Shizuku is running and allowed.</string>
+    <string name="switch_on_done">Bayan is on.</string>
+    <string name="switch_off_done">Bayan is off.</string>
+    <string name="switch_failed">Android did not take the change. Use the button below to open Bayan\'s page in Settings.</string>
+
+    <!-- Added in 2.0 -->
+    <string name="open_bayan_page">Open Bayan\'s accessibility page</string>
+
+    <!-- Touch lock, 2.0 -->
+    <string name="touch_lock_on">Lock touch</string>
+    <string name="touch_lock_off">Unlock touch</string>
+    <string name="touch_locked">Touch locked</string>
+    <string name="touch_unlocked">Touch unlocked</string>
+    <string name="touch_lock_note">While touch is locked, touching the screen does nothing and Bayan stays quiet. Press both volume keys together to lock or unlock. That always works, even if the screen stops responding.</string>
+    <string name="touch_refused_warning">Explore by touch was refused by the phone, so touches may reach your apps; press both volume keys together to lock touch.</string>
 </resources>

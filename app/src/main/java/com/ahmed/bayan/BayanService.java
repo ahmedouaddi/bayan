@@ -30,19 +30,54 @@ public class BayanService extends AccessibilityService {
     private ReaderController controller;
     private AccessibilityButtonController.AccessibilityButtonCallback buttonCallback;
 
+    /** Owns the touch screen on Android 13 and later, the way TalkBack does. */
+    private TouchRouter router;
+
+    /** Puts touch exploration back when Android drops it. */
+    private TouchGuard guard;
+
     @Override
     public void onServiceConnected() {
         super.onServiceConnected();
         connected = true;
         instance = this;
         applyServiceInfo();
+        EventLog.add(this, "onServiceConnected: flags=" + flagsText()
+                + " eventTypes=" + eventTypesText() + " pid=" + android.os.Process.myPid());
         if (controller == null) controller = new ReaderController(this);
         activeController = controller;
         controller.start();
+
+        // Touch ownership first: on Android 13 and later the service takes the motion events
+        // itself and decides what each touch is, so no touch can fall through to the launcher.
+        // Below 13 the framework still explores, and every gesture is consumed in onGesture.
+        router = new TouchRouter(this, controller);
+        boolean owned = router.start();
+        // The service info depends on who owns touch, so it is applied again now that we know.
+        applyServiceInfo();
+        EventLog.add(this, "touch: " + (owned ? "owned by Bayan" : "framework path, sdk=" + android.os.Build.VERSION.SDK_INT));
+
+        guard = new TouchGuard(this, new TouchGuard.Reassert() {
+            @Override public void reassertTouchExploration() {
+                BayanService.this.reassertTouchExploration();
+            }
+        }, new TouchGuard.Warn() {
+            @Override public void touchExplorationRefused() {
+                if (controller != null) controller.touchExplorationRefused();
+            }
+        });
+        guard.start();
+
         controller.sayReady();
         registerButtonCallback();
     }
 
+    /**
+     * Asks for touch exploration at runtime, the way TalkBack does, and never from the XML.
+     * TalkBack keeps the request out of its manifest so that it can ask, stop asking, and ask
+     * again; a static request cannot be taken back, and a service that asked once and lost the
+     * state leaves every touch to the launcher.
+     */
     private void applyServiceInfo() {
         try {
             AccessibilityServiceInfo info = getServiceInfo();
@@ -51,14 +86,44 @@ public class BayanService extends AccessibilityService {
             info.feedbackType = AccessibilityServiceInfo.FEEDBACK_SPOKEN
                     | AccessibilityServiceInfo.FEEDBACK_HAPTIC
                     | AccessibilityServiceInfo.FEEDBACK_AUDIBLE;
-            info.flags = AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
-                    | AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
+            info.flags = AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
                     | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
                     | AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
                     | AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-                    | AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON;
-            info.notificationTimeout = 100;
+                    | AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON
+                    | AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                // Asked for only where Bayan can consume them: below 13 every gesture is
+                // consumed in onGesture, and on 13 and later the router handles them.
+                info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_MULTI_FINGER_GESTURES;
+            }
+            if (router != null && router.isRunning()) {
+                // Bayan handles the double tap itself once it owns the touch pipeline.
+                info.flags |= AccessibilityServiceInfo.FLAG_SERVICE_HANDLES_DOUBLE_TAP;
+            }
+            info.notificationTimeout = 0;
             setServiceInfo(info);
+        } catch (Throwable ignored) {}
+    }
+
+    /** Puts touch exploration back, without touching anything else. */
+    void reassertTouchExploration() {
+        try {
+            AccessibilityServiceInfo info = getServiceInfo();
+            if (info == null) return;
+            info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
+            setServiceInfo(info);
+        } catch (Throwable ignored) {}
+    }
+
+    /** Stops asking for touch exploration, so the phone is left as it was found. */
+    private void clearTouchExploration() {
+        try {
+            AccessibilityServiceInfo info = getServiceInfo();
+            if (info == null) return;
+            info.flags &= ~AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
+            setServiceInfo(info);
+            EventLog.add(this, "touch: stopped asking for touch exploration");
         } catch (Throwable ignored) {}
     }
 
@@ -111,6 +176,43 @@ public class BayanService extends AccessibilityService {
         if (controller != null) controller.reloadLanguage();
     }
 
+    private String flagsText() {
+        try {
+            AccessibilityServiceInfo info = getServiceInfo();
+            return info == null ? "unknown" : "0x" + Integer.toHexString(info.flags);
+        } catch (Throwable t) {
+            return "unknown";
+        }
+    }
+
+    private String eventTypesText() {
+        try {
+            AccessibilityServiceInfo info = getServiceInfo();
+            return info == null ? "unknown" : "0x" + Integer.toHexString(info.eventTypes);
+        } catch (Throwable t) {
+            return "unknown";
+        }
+    }
+
+    /** Plays the lock sound and speaks the state; false when no service is bound. */
+    public static boolean announceLock(boolean locked) {
+        ReaderController current = activeController;
+        if (current == null) return false;
+        current.announceLock(locked);
+        return true;
+    }
+
+    /** One line for the diagnostic export: who owns the touch screen, and in what state. */
+    public static String touchReport() {
+        BayanService bound = instance;
+        if (bound == null) return "service not connected, so nothing owns touch";
+        TouchRouter r = bound.router;
+        if (r == null) return "no touch router";
+        return r.isRunning()
+                ? "owned by Bayan, controller state " + r.stateText()
+                : "framework path, no controller on this Android version";
+    }
+
     public static boolean isBound() {
         return instance != null;
     }
@@ -148,6 +250,10 @@ public class BayanService extends AccessibilityService {
     public boolean onUnbind(Intent intent) {
         connected = false;
         activeController = null;
+        if (guard != null) guard.stop();
+        if (router != null) { router.stop(); router = null; }
+        clearTouchExploration();
+        EventLog.add(this, "onUnbind: the system released the service");
         if (instance == this) instance = null;
         if (controller != null) controller.stop();
         return super.onUnbind(intent);
@@ -157,6 +263,9 @@ public class BayanService extends AccessibilityService {
     public void onDestroy() {
         connected = false;
         activeController = null;
+        if (guard != null) guard.stop();
+        if (router != null) { router.stop(); router = null; }
+        clearTouchExploration();
         if (instance == this) instance = null;
         if (controller != null) controller.stop();
         super.onDestroy();
