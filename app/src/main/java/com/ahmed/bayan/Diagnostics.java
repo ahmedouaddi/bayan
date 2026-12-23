@@ -128,6 +128,24 @@ public final class Diagnostics {
             line(sb, "getInstalledAccessibilityServiceList", "failed: " + t.getClass().getSimpleName());
         }
         line(sb, "BayanService installed", String.valueOf(listed(am)));
+        // What the system itself builds from the declaration, which is what Settings shows.
+        try {
+            List<AccessibilityServiceInfo> installed = am.getInstalledAccessibilityServiceList();
+            if (installed != null) {
+                for (AccessibilityServiceInfo info : installed) {
+                    String name = component(info);
+                    if (name == null || !name.contains("BayanService")) continue;
+                    line(sb, "BayanService info id", String.valueOf(info.getId()));
+                    line(sb, "BayanService info null", "false");
+                    line(sb, "BayanService info eventTypes", "0x" + Integer.toHexString(info.eventTypes));
+                    line(sb, "BayanService info feedbackType", "0x" + Integer.toHexString(info.feedbackType));
+                    line(sb, "BayanService info flags", "0x" + Integer.toHexString(info.flags));
+                    line(sb, "BayanService info notificationTimeout", String.valueOf(info.notificationTimeout));
+                }
+            }
+        } catch (Throwable t) {
+            line(sb, "BayanService info", "failed: " + t.getClass().getSimpleName());
+        }
 
         sb.append("\n[3] Enabled accessibility services\n");
         try {
@@ -199,7 +217,7 @@ public final class Diagnostics {
             PackageManager pm = context.getPackageManager();
             ResolveInfo info = pm.resolveService(
                     new android.content.Intent("android.accessibilityservice.AccessibilityService")
-                            .setComponent(component), 0);
+                            .setComponent(component), PackageManager.GET_META_DATA);
             if (info == null || info.serviceInfo == null) {
                 line(sb, "resolveService", "did not resolve");
             } else {

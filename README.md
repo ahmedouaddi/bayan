@@ -106,6 +106,15 @@ BAYAN_KEYSTORE=/path/to/bayan-release.jks BAYAN_KEYSTORE_PASS=... \
   bash tools/build-apk.sh Bayan-1.1.apk
 ```
 
+After building, check the package:
+
+```
+ANDROID_SDK=/path/to/sdk bash tools/check-apk.sh Bayan-1.5.apk
+```
+
+It fails if the accessibility meta-data does not point at the service config,
+which is the one packaging fault that hides the service from Settings.
+
 **The signing key is kept private and is not part of this repository.** Builds
 are signed outside the repository with the same key as 1.0, so every version
 installs over the one before it.

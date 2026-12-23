@@ -51,6 +51,8 @@ public final class ReaderController implements Speech.Listener {
     private String lastAnnouncement = "";
     private long lastAnnouncementAt = 0;
     private String lastSpoken = "";
+    /** True while another spoken screen reader is switched on: Bayan keeps quiet. */
+    private boolean suppressed = false;
 
     public ReaderController(AccessibilityService service) {
         this.service = service;
@@ -63,8 +65,52 @@ public final class ReaderController implements Speech.Listener {
     }
 
     public void start() {
+        refreshSuppression();
         speech.start();
         earcons.start();
+    }
+
+    /**
+     * TalkBack and Bayan must not talk over each other. While any other spoken
+     * accessibility service is enabled, Bayan follows the screen silently and
+     * says nothing until it is the only reader left.
+     */
+    private void refreshSuppression() {
+        suppressed = false;
+        try {
+            android.view.accessibility.AccessibilityManager am =
+                    (android.view.accessibility.AccessibilityManager)
+                            service.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            if (am == null) return;
+            List<android.accessibilityservice.AccessibilityServiceInfo> list =
+                    am.getEnabledAccessibilityServiceList(
+                            android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_SPOKEN);
+            if (list == null) return;
+            String self = service.getPackageName();
+            for (android.accessibilityservice.AccessibilityServiceInfo info : list) {
+                if (info == null || info.getResolveInfo() == null) continue;
+                android.content.pm.ServiceInfo si = info.getResolveInfo().serviceInfo;
+                if (si == null) continue;
+                if (!self.equals(si.packageName)) {
+                    suppressed = true;
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public boolean isSuppressed() {
+        return suppressed;
+    }
+
+    private void say(String text, boolean flush, String tag) {
+        if (suppressed) return;
+        speech.speak(text, flush, tag);
+    }
+
+    private void sound(int kind) {
+        if (suppressed) return;
+        earcons.play(kind);
     }
 
     public void stop() {
@@ -85,7 +131,7 @@ public final class ReaderController implements Speech.Listener {
 
     /** Spoken once when the system connects the service, so it is clear it is on. */
     public void sayReady() {
-        speech.speak(service.getString(R.string.status_on), true, null);
+        say(service.getString(R.string.status_on), true, null);
     }
 
     public void onInterrupt() {
@@ -112,10 +158,10 @@ public final class ReaderController implements Speech.Listener {
                 onAccessibilityFocused(event);
                 break;
             case AccessibilityEvent.TYPE_VIEW_CLICKED:
-                earcons.play(Earcons.CLICK);
+                sound(Earcons.CLICK);
                 break;
             case AccessibilityEvent.TYPE_VIEW_LONG_CLICKED:
-                earcons.play(Earcons.LONG_CLICK);
+                sound(Earcons.LONG_CLICK);
                 break;
             case AccessibilityEvent.TYPE_ANNOUNCEMENT:
                 onAnnouncement(event);
@@ -156,7 +202,7 @@ public final class ReaderController implements Speech.Listener {
         stale = true;
 
         focus(source);
-        earcons.play(Earcons.FOCUS);
+        sound(Earcons.FOCUS);
         announce(source);
     }
 
@@ -176,7 +222,7 @@ public final class ReaderController implements Speech.Listener {
         index = -1;
         granularPosition = -1;
         stale = true;
-        earcons.play(Earcons.FOCUS);
+        sound(Earcons.FOCUS);
         announce(source);
     }
 
@@ -198,11 +244,12 @@ public final class ReaderController implements Speech.Listener {
         lastAnnouncement = text;
         lastAnnouncementAt = now;
         lastSpoken = text;
-        earcons.play(Earcons.WINDOW);
-        speech.speak(text, true, null);
+        sound(Earcons.WINDOW);
+        say(text, true, null);
     }
 
     private void onWindowChanged(AccessibilityEvent event) {
+        refreshSuppression();
         stale = true;
         index = -1;
         current = null;
@@ -221,8 +268,8 @@ public final class ReaderController implements Speech.Listener {
         lastWindowAt = now;
 
         lastSpoken = label;
-        earcons.play(Earcons.WINDOW);
-        speech.speak(label, true, null);
+        sound(Earcons.WINDOW);
+        say(label, true, null);
     }
 
     // ---- speaking ---------------------------------------------------------------
@@ -232,7 +279,7 @@ public final class ReaderController implements Speech.Listener {
         if (text == null || text.length() == 0) return;
         lastSpoken = text;
         haptics.tick();
-        speech.speak(text, true, null);
+        say(text, true, null);
     }
 
     private void focus(AccessibilityNodeInfo node) {
@@ -271,7 +318,7 @@ public final class ReaderController implements Speech.Listener {
         paused = false;
         if (stale || items.isEmpty()) ensureList();
         if (items.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
 
@@ -283,11 +330,11 @@ public final class ReaderController implements Speech.Listener {
         }
 
         if (next < 0) {
-            earcons.play(Earcons.FIRST);
+            sound(Earcons.FIRST);
             return;
         }
         if (next >= items.size()) {
-            earcons.play(Earcons.LAST);
+            sound(Earcons.LAST);
             return;
         }
 
@@ -297,15 +344,15 @@ public final class ReaderController implements Speech.Listener {
         granularPosition = -1;
         focus(current);
         if (index == 0) {
-            earcons.play(Earcons.FIRST);
+            sound(Earcons.FIRST);
         } else if (index == items.size() - 1) {
-            earcons.play(Earcons.LAST);
+            sound(Earcons.LAST);
         } else if (NodeScanner.isList(current) && (previous == null || !NodeScanner.isList(previous))) {
-            earcons.play(Earcons.LIST_ENTER);
+            sound(Earcons.LIST_ENTER);
         } else if (previous != null && NodeScanner.isList(previous) && !NodeScanner.isList(current)) {
-            earcons.play(Earcons.LIST_EXIT);
+            sound(Earcons.LIST_EXIT);
         } else {
-            earcons.play(forward ? Earcons.NEXT : Earcons.PREV);
+            sound(forward ? Earcons.NEXT : Earcons.PREV);
         }
         announce(current);
     }
@@ -340,17 +387,17 @@ public final class ReaderController implements Speech.Listener {
         if (part == null || part.length() == 0) return;
         lastSpoken = part;
         focus(current);
-        earcons.play(forward ? Earcons.STEP_NEXT : Earcons.STEP_PREV);
+        sound(forward ? Earcons.STEP_NEXT : Earcons.STEP_PREV);
         haptics.tick();
-        speech.speak(part, true, null);
+        say(part, true, null);
     }
 
     public void changeGranularity(boolean forward) {
         granularity = forward ? granularity.next() : granularity.previous();
         granularPosition = -1;
         settings.setGranularityName(granularity.name());
-        earcons.play(Earcons.STEP_NEXT);
-        speech.speak(granularityName(granularity), true, null);
+        sound(Earcons.STEP_NEXT);
+        say(granularityName(granularity), true, null);
     }
 
     private String granularityName(Granularity g) {
@@ -371,7 +418,7 @@ public final class ReaderController implements Speech.Listener {
         String kind = settings.elementKind();
         if (stale || items.isEmpty()) ensureList();
         if (items.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         int start = index < 0 ? (forward ? -1 : items.size()) : index;
@@ -385,15 +432,15 @@ public final class ReaderController implements Speech.Listener {
             }
         }
         if (found < 0) {
-            earcons.play(Earcons.ERROR);
-            speech.speak(service.getString(R.string.kind_none), true, null);
+            sound(Earcons.ERROR);
+            say(service.getString(R.string.kind_none), true, null);
             return;
         }
         index = found;
         current = items.get(index);
         granularPosition = -1;
         focus(current);
-        earcons.play(forward ? Earcons.NEXT : Earcons.PREV);
+        sound(forward ? Earcons.NEXT : Earcons.PREV);
         announce(current);
     }
 
@@ -409,8 +456,8 @@ public final class ReaderController implements Speech.Listener {
         }
         at = (at + (forward ? 1 : kinds.length - 1)) % kinds.length;
         settings.setElementKind(kinds[at]);
-        earcons.play(Earcons.STEP_NEXT);
-        speech.speak(service.getString(R.string.kind_chosen) + " "
+        sound(Earcons.STEP_NEXT);
+        say(service.getString(R.string.kind_chosen) + " "
                 + service.getString(kindNameRes(kinds[at])), true, null);
     }
 
@@ -427,8 +474,8 @@ public final class ReaderController implements Speech.Listener {
     public void copyCurrent() {
         String text = current == null ? "" : describer.primaryLabel(current);
         if (text == null || text.length() == 0) {
-            earcons.play(Earcons.ERROR);
-            speech.speak(service.getString(R.string.nothing_to_copy), true, null);
+            sound(Earcons.ERROR);
+            say(service.getString(R.string.nothing_to_copy), true, null);
             return;
         }
         try {
@@ -438,23 +485,23 @@ public final class ReaderController implements Speech.Listener {
                 clipboard.setPrimaryClip(ClipData.newPlainText(service.getString(R.string.app_name), text));
             }
         } catch (Throwable t) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
-        earcons.play(Earcons.CLICK);
-        speech.speak(service.getString(R.string.copied) + ", " + text, true, null);
+        sound(Earcons.CLICK);
+        say(service.getString(R.string.copied) + ", " + text, true, null);
     }
 
     /** Reads the current item one letter at a time. */
     public void spellCurrent() {
         if (current == null) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         String text = describer.primaryLabel(current);
         List<String> letters = Granularity.split(text, Granularity.CHARACTER);
         if (letters.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         speakPieces(letters);
@@ -463,13 +510,13 @@ public final class ReaderController implements Speech.Listener {
     /** Reads the current item one word at a time. */
     public void readWordsCurrent() {
         if (current == null) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         String text = describer.primaryLabel(current);
         List<String> words = Granularity.split(text, Granularity.WORD);
         if (words.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         speakPieces(words);
@@ -478,7 +525,7 @@ public final class ReaderController implements Speech.Listener {
     private void speakPieces(List<String> pieces) {
         continuous = false;
         speech.stop();
-        earcons.play(Earcons.SPEECH_START);
+        sound(Earcons.SPEECH_START);
         StringBuilder sb = new StringBuilder();
         for (String piece : pieces) {
             if (piece == null || piece.length() == 0) continue;
@@ -486,22 +533,22 @@ public final class ReaderController implements Speech.Listener {
             sb.append(piece);
         }
         lastSpoken = sb.toString();
-        speech.speak(sb.toString(), true, null);
+        say(sb.toString(), true, null);
     }
 
     /** Says where the cursor is on the screen. */
     public void sayPosition() {
         if (stale || items.isEmpty()) ensureList();
         if (items.isEmpty() || index < 0) {
-            earcons.play(Earcons.ERROR);
-            speech.speak(service.getString(R.string.kind_none), true, null);
+            sound(Earcons.ERROR);
+            say(service.getString(R.string.kind_none), true, null);
             return;
         }
         String position = service.getString(R.string.position_of, index + 1, items.size());
         String label = current == null ? "" : describer.primaryLabel(current);
         String text = label.length() == 0 ? position : position + ", " + label;
-        earcons.play(Earcons.STEP_NEXT);
-        speech.speak(text, true, null);
+        sound(Earcons.STEP_NEXT);
+        say(text, true, null);
     }
 
     /** Everything quiet, at once. */
@@ -519,19 +566,19 @@ public final class ReaderController implements Speech.Listener {
         speech.stop();
         if (stale || items.isEmpty()) ensureList();
         if (items.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         index = 0;
         continuous = true;
-        earcons.play(Earcons.SPEECH_START);
+        sound(Earcons.SPEECH_START);
         speakContinuous(true);
     }
 
     public void readFromCurrent() {
         if (stale || items.isEmpty()) ensureList();
         if (items.isEmpty()) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         if (index < 0) index = 0;
@@ -539,7 +586,7 @@ public final class ReaderController implements Speech.Listener {
         continuous = false;
         speech.stop();
         continuous = true;
-        earcons.play(Earcons.SPEECH_START);
+        sound(Earcons.SPEECH_START);
         speakContinuous(true);
     }
 
@@ -554,7 +601,7 @@ public final class ReaderController implements Speech.Listener {
                 continue;
             }
             lastSpoken = text;
-            speech.speak(text, flush, CONTINUOUS_TAG);
+            say(text, flush, CONTINUOUS_TAG);
             return;
         }
         continuous = false;
@@ -576,21 +623,21 @@ public final class ReaderController implements Speech.Listener {
     @Override
     public void onEngineFallback(String enginePackage) {
         // Said once, so a missing engine is not a silent reader.
-        speech.speak(service.getString(R.string.engine_missing), true, null);
+        say(service.getString(R.string.engine_missing), true, null);
     }
 
     public void togglePause() {
         if (speech.isSpeaking()) {
             continuous = false;
             speech.stop();
-            earcons.play(Earcons.SPEECH_STOP);
+            sound(Earcons.SPEECH_STOP);
             paused = true;
             return;
         }
         if (paused && lastSpoken != null && lastSpoken.length() > 0) {
             paused = false;
-            earcons.play(Earcons.SPEECH_START);
-            speech.speak(lastSpoken, true, null);
+            sound(Earcons.SPEECH_START);
+            say(lastSpoken, true, null);
         } else {
             paused = false;
         }
@@ -607,7 +654,7 @@ public final class ReaderController implements Speech.Listener {
             } catch (Throwable ignored) {}
         }
         if (target == null) {
-            earcons.play(Earcons.ERROR);
+            sound(Earcons.ERROR);
             return;
         }
         boolean changed;
@@ -618,7 +665,7 @@ public final class ReaderController implements Speech.Listener {
         } catch (Throwable t) {
             changed = false;
         }
-        earcons.play(changed ? Earcons.STEP_NEXT : (forward ? Earcons.LAST : Earcons.FIRST));
+        sound(changed ? Earcons.STEP_NEXT : (forward ? Earcons.LAST : Earcons.FIRST));
         stale = true;
     }
 
@@ -752,7 +799,7 @@ public final class ReaderController implements Speech.Listener {
         } catch (Throwable t) {
             done = false;
         }
-        earcons.play(done ? Earcons.CLICK : Earcons.ERROR);
+        sound(done ? Earcons.CLICK : Earcons.ERROR);
     }
 
     public void scrollBack() {
@@ -824,7 +871,7 @@ public final class ReaderController implements Speech.Listener {
         }
         if (word == null || word.length() == 0) return;
         lastSpoken = word;
-        speech.speak(word, true, null);
+        say(word, true, null);
     }
 
     private boolean isEditing() {
@@ -849,7 +896,7 @@ public final class ReaderController implements Speech.Listener {
         } catch (Throwable t) {
             done = false;
         }
-        earcons.play(done ? Earcons.CLICK : Earcons.ERROR);
+        sound(done ? Earcons.CLICK : Earcons.ERROR);
     }
 
     public void openSettings() {
