@@ -183,4 +183,10 @@
     <string name="shortcut_unsupported">Ce téléphone n\'ajoute pas de raccourci depuis une appli.</string>
     <string name="shortcut_label">Activer Bayan</string>
     <string name="shortcut_label_long">Activer Bayan dans les réglages d\'accessibilité</string>
+
+    <!-- Added in 1.4 -->
+    <string name="export_diag">Exporter le diagnostic</string>
+    <string name="export_diag_body">Rapport de diagnostic Bayan</string>
+    <string name="export_diag_done">Rapport prêt. Choisissez où l\'envoyer.</string>
+    <string name="export_diag_failed">Impossible d\'écrire le rapport.</string>
 </resources>

@@ -183,4 +183,10 @@
     <string name="shortcut_unsupported">هذا الهاتف لا يضيف اختصارات من داخل التطبيق.</string>
     <string name="shortcut_label">تشغيل بيان</string>
     <string name="shortcut_label_long">تشغيل بيان في إعدادات إمكانية الوصول</string>
+
+    <!-- Added in 1.4 -->
+    <string name="export_diag">تصدير التقرير التشخيصي</string>
+    <string name="export_diag_body">تقرير بيان التشخيصي</string>
+    <string name="export_diag_done">التقرير جاهز. اختر أين ترسله.</string>
+    <string name="export_diag_failed">تعذّر كتابة التقرير.</string>
 </resources>

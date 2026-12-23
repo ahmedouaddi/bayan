@@ -183,4 +183,10 @@
     <string name="shortcut_unsupported">Этот телефон не добавляет ярлыки из приложения.</string>
     <string name="shortcut_label">Включить Bayan</string>
     <string name="shortcut_label_long">Включить Bayan в специальных возможностях</string>
+
+    <!-- Added in 1.4 -->
+    <string name="export_diag">Выгрузить диагностику</string>
+    <string name="export_diag_body">Диагностический отчёт Bayan</string>
+    <string name="export_diag_done">Отчёт готов. Выберите, куда отправить.</string>
+    <string name="export_diag_failed">Не удалось записать отчёт.</string>
 </resources>

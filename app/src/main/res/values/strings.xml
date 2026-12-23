@@ -200,4 +200,10 @@
     <string name="shortcut_unsupported">This phone will not add shortcuts from inside an app.</string>
     <string name="shortcut_label">Turn on Bayan</string>
     <string name="shortcut_label_long">Turn on Bayan in accessibility settings</string>
+
+    <!-- Added in 1.4 -->
+    <string name="export_diag">Export the diagnostic</string>
+    <string name="export_diag_body">Bayan diagnostic report</string>
+    <string name="export_diag_done">Report ready. Choose where to send it.</string>
+    <string name="export_diag_failed">Could not write the report.</string>
 </resources>

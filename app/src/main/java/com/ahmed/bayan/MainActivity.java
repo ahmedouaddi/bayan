@@ -35,6 +35,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.FileProvider;
 
 import java.util.List;
 import java.util.Locale;
@@ -245,6 +246,11 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
             }
         });
         diagView = addText(column, getString(R.string.diag_idle), 17f, getColor(R.color.text), false);
+        addButton(column, getString(R.string.export_diag), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                exportDiagnostic();
+            }
+        });
         addText(column, getString(R.string.phone_path), 17f, getColor(R.color.warn), false);
         addButton(column, getString(R.string.open_app_info), new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -809,6 +815,33 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
             applyPreviewLanguage();
             preview.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bayan_diag");
         } catch (Throwable ignored) {}
+    }
+
+    /** Writes the report and hands it to the share sheet. */
+    private void exportDiagnostic() {
+        String report = Diagnostics.build(this);
+        if (diagView != null) diagView.setText(report);
+        try {
+            java.io.File file = new java.io.File(getCacheDir(), Diagnostics.FILE_NAME);
+            java.io.FileOutputStream out = new java.io.FileOutputStream(file);
+            try {
+                out.write(report.getBytes("UTF-8"));
+            } finally {
+                out.close();
+            }
+            android.net.Uri uri = FileProvider.getUriForFile(this,
+                    getPackageName() + ".files", file);
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.putExtra(Intent.EXTRA_SUBJECT, Diagnostics.FILE_NAME);
+            share.putExtra(Intent.EXTRA_TEXT, getString(R.string.export_diag_body));
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(share, getString(R.string.export_diag)));
+            speakAloud(getString(R.string.export_diag_done));
+        } catch (Throwable t) {
+            Toast.makeText(this, R.string.export_diag_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void addShortcut() {

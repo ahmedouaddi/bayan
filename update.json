@@ -1,11 +1,11 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "changelog": "Built the normal way with Gradle, AndroidX, AppCompat and the Material bottom navigation bar instead of hand-made views. Same reader, same service config, same diagnostic, deep link, updater, engine picker and earcons.",
+  "versionCode": 5,
+  "versionName": "1.4",
+  "changelog": "A diagnostic export on the Reader tab: one button writes bayan-diagnostic.txt and opens the share sheet. It records the app, its version and installer, whether Android lists the service as installed and as enabled, whether it is bound, the two accessibility switches in Settings.Secure, whether the service component resolves and whether its meta-data config opens, every attribute of that config as the phone will read it, and the phone's manufacturer, model and Android version.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.3/Bayan-1.3.apk",
-    "sha256": "34034f90bffc094e75854f37324a374d4b5aa43dd8868618c3db740ebe861433",
-    "size": 4717549
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.4/Bayan-1.4.apk",
+    "sha256": "07cd3ff5ba9187b76546d1b4480c197f707db32d2493130a3d4f3abc99254263",
+    "size": 4725485
   },
   "patches": []
 }
