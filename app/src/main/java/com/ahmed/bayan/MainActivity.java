@@ -1,8 +1,10 @@
 package com.ahmed.bayan;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
-import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
@@ -10,7 +12,6 @@ import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.Icon;
-import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -33,6 +34,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -42,7 +45,7 @@ import java.util.Locale;
  * nothing looks cut off in either direction, and Arabic lays the bar out from
  * the right.
  */
-public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
+public class MainActivity extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
     private static final int TAB_READER = 0;
     private static final int TAB_GESTURES = 1;
@@ -66,8 +69,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     private ReaderSettings settings;
     private FrameLayout host;
-    private LinearLayout tabBar;
-    private final Button[] tabs = new Button[TAB_COUNT];
+    private BottomNavigationView bottomNav;
     private final View[] tabViews = new View[TAB_COUNT];
     private int currentTab = -1;
 
@@ -118,8 +120,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         root.addView(host, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        tabBar = buildTabBar();
-        root.addView(tabBar, new LinearLayout.LayoutParams(
+        bottomNav = buildBottomNav();
+        root.addView(bottomNav, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         setContentView(root);
@@ -158,68 +160,44 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     // ---- the tab bar -----------------------------------------------------------
 
-    private LinearLayout buildTabBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setBackgroundColor(getColor(R.color.panel));
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPaddingRelative(dp(8), dp(6), dp(8), dp(6));
-
-        for (int i = 0; i < TAB_COUNT; i++) {
-            final int index = i;
-            Button button = new Button(this);
-            button.setText(TAB_LABELS[i]);
-            button.setAllCaps(false);
-            button.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-            button.setMinHeight(dp(56));
-            button.setMinWidth(0);
-            button.setPaddingRelative(dp(4), dp(8), dp(4), dp(8));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            lp.setMarginStart(dp(3));
-            lp.setMarginEnd(dp(3));
-            button.setLayoutParams(lp);
-            button.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    selectTab(index);
-                }
-            });
-            bar.addView(button);
-            tabs[i] = button;
-        }
-        return bar;
+    private BottomNavigationView buildBottomNav() {
+        BottomNavigationView nav = new BottomNavigationView(this);
+        nav.setBackgroundColor(getColor(R.color.panel));
+        nav.setItemIconTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.accent)));
+        nav.setItemTextColor(android.content.res.ColorStateList.valueOf(getColor(R.color.text_muted)));
+        nav.inflateMenu(R.menu.bottom_nav);
+        nav.setOnItemSelectedListener(new BottomNavigationView.OnItemSelectedListener() {
+            @Override public boolean onNavigationItemSelected(@NonNull android.view.MenuItem item) {
+                int index = TAB_READER;
+                int id = item.getItemId();
+                if (id == R.id.tab_gestures) index = TAB_GESTURES;
+                else if (id == R.id.tab_settings) index = TAB_SETTINGS;
+                else if (id == R.id.tab_about) index = TAB_ABOUT;
+                selectTab(index);
+                return true;
+            }
+        });
+        return nav;
     }
 
     private void selectTab(int index) {
         if (index < 0 || index >= TAB_COUNT) return;
-        boolean same = index == currentTab;
+        if (index == currentTab) return;
         currentTab = index;
         if (tabViews[index] == null) tabViews[index] = buildTab(index);
         host.removeAllViews();
         host.addView(tabViews[index], new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-
-        for (int i = 0; i < TAB_COUNT; i++) {
-            boolean on = i == index;
-            tabs[i].setTextColor(getColor(on ? R.color.accent : R.color.text_muted));
-            tabs[i].setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            tabs[i].setBackground(on ? selectedTabBackground() : null);
-            tabs[i].setSelected(on);
-            String label = getString(TAB_LABELS[i]);
-            tabs[i].setContentDescription(on
-                    ? label + ", " + getString(R.string.tab_selected) : label);
+        if (bottomNav != null) {
+            int id = R.id.tab_reader;
+            if (index == TAB_GESTURES) id = R.id.tab_gestures;
+            else if (index == TAB_SETTINGS) id = R.id.tab_settings;
+            else if (index == TAB_ABOUT) id = R.id.tab_about;
+            if (bottomNav.getSelectedItemId() != id) bottomNav.setSelectedItemId(id);
+            bottomNav.setContentDescription(getString(TAB_LABELS[index]));
         }
-        if (!same) {
-            tabs[index].announceForAccessibility(getString(TAB_LABELS[index]) + ", "
-                    + getString(R.string.tab_selected));
-        }
-    }
-
-    private GradientDrawable selectedTabBackground() {
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(getColor(R.color.panel_hi));
-        shape.setCornerRadius(dp(14));
-        return shape;
+        host.announceForAccessibility(getString(TAB_LABELS[index]) + ", "
+                + getString(R.string.tab_selected));
     }
 
     private View buildTab(int index) {
@@ -764,8 +742,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     bottom = insets.getSystemWindowInsetBottom();
                 }
                 if (host != null) host.setPadding(0, top, 0, 0);
-                if (tabBar != null) {
-                    tabBar.setPaddingRelative(dp(8), dp(6), dp(8), dp(6) + bottom);
+                if (bottomNav != null) {
+                    bottomNav.setPaddingRelative(dp(4), dp(4), dp(4), dp(4) + bottom);
                 }
                 return insets;
             }

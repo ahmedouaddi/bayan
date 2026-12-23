@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_reader" android:icon="@drawable/ic_tile" android:title="@string/tab_reader" />
+    <item android:id="@+id/tab_gestures" android:icon="@drawable/ic_tile" android:title="@string/tab_gestures" />
+    <item android:id="@+id/tab_settings" android:icon="@drawable/ic_tile" android:title="@string/tab_settings" />
+    <item android:id="@+id/tab_about" android:icon="@drawable/ic_tile" android:title="@string/tab_about" />
+</menu>

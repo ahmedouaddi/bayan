@@ -88,11 +88,16 @@ installer. Nothing is installed without the system's own confirmation.
 
 ## Build
 
-With Gradle (JDK 17, Android SDK 35):
+With Gradle (JDK 17, Android SDK 35, build-tools 35.0.0, AndroidX):
 
 ```
-gradle :app:assembleRelease
+BAYAN_KEYSTORE=/path/to/bayan-release.jks BAYAN_KEYSTORE_PASS=... \
+  ./gradlew :app:assembleRelease
 ```
+
+The build is reproducible with the committed wrapper (`gradlew`, Gradle 8.9) and
+`app/build.gradle`. AndroidX AppCompat, Material Components and Fragment are the
+only dependencies; there is no other library in the app.
 
 Without Gradle (JDK 17 + build-tools 35.0.0):
 
