@@ -189,4 +189,34 @@
     <string name="export_diag_body">Informe de diagnóstico de Bayan</string>
     <string name="export_diag_done">Informe listo. Elige dónde enviarlo.</string>
     <string name="export_diag_failed">No se pudo escribir el informe.</string>
+
+    <!-- Added in 1.6 -->
+    <string name="tab_general">General</string>
+    <string name="tab_speech">Voz</string>
+    <string name="tab_verbosity">Verbosidad</string>
+    <string name="tab_reading">Lectura</string>
+    <string name="on_off_note">Encender y apagar Bayan es el interruptor de Android, no el de la app. El botón de arriba abre la página de Bayan en los ajustes, donde está el interruptor.</string>
+    <string name="open_shortcut_settings">Abrir los ajustes de accesibilidad para un atajo</string>
+    <string name="speak_message_time">Decir la hora de un mensaje o aviso</string>
+    <string name="punctuation">Puntuación</string>
+    <string name="punct_off">ninguna</string>
+    <string name="punct_some">algo</string>
+    <string name="punct_all">toda</string>
+    <string name="gesture_hint">Toca un gesto para darle otra acción.</string>
+    <string name="gesture_add">Añadir una acción a un gesto</string>
+    <string name="gesture_pick">¿Qué gesto?</string>
+    <string name="gesture_reset">Restablecer todos los gestos</string>
+    <string name="action_pick">Acción para</string>
+    <string name="action_none">nada</string>
+    <string name="g_reading_list">Lo que hacen los gestos por defecto</string>
+    <string name="sec_reading">Moverse por el elemento actual</string>
+    <string name="reading_hint">Estos botones actúan sobre el último elemento que tocó el lector, así que sirven sobre todo con Bayan activo y la pantalla detrás de esta.</string>
+    <string name="granularity_label">Tamaño del paso</string>
+    <string name="sec_actions">Qué se puede hacer con el elemento</string>
+    <string name="service_not_running">Bayan no está en marcha. Actívalo primero.</string>
+    <string name="selected">Seleccionado</string>
+    <string name="find_hint">Texto a buscar en la pantalla</string>
+    <string name="find_go">Buscar</string>
+    <string name="find_none">Ningún elemento contiene %1$s.</string>
+    <string name="action_menu_close">Cerrar</string>
 </resources>

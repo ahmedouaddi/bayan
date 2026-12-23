@@ -107,6 +107,14 @@ public class BayanService extends AccessibilityService {
         if (controller != null) controller.reloadLanguage();
     }
 
+    /** Runs a reading action asked for from the app's own Reading controls tab. */
+    public static boolean runAction(String action) {
+        ReaderController current = activeController;
+        if (current == null) return false;
+        current.runAction(action);
+        return true;
+    }
+
     /** Called from the settings screen when the engine, the voice or the language changes. */
     public static void reloadSpeech() {
         ReaderController current = activeController;

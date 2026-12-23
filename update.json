@@ -1,11 +1,11 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "changelog": "The diagnostic now asks for the service meta-data when it resolves the component, so section 6 prints the real resource id instead of a false zero, and it prints the service info the system builds (id, event types, feedback type, flags, timeout). Bayan now stands aside completely while TalkBack or another spoken reader is enabled: it still follows the screen but says nothing and plays no sounds until it is the only reader.",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "changelog": "Five tabs: General, Speech, Verbosity, Gestures, Reading. The on/off control now shows the real state in words and opens Bayan's own page in Settings, with a second button for the accessibility settings and a plain line saying the switch belongs to Android. Every gesture can be given any action from the Gestures tab, and an action can be added to any gesture. New: a rotor that lists what can be done with the item under the cursor, find text on the screen, select the item's text, move by character, word, line or paragraph from a gesture or a button, punctuation levels, and the time spoken with messages. Bayan no longer goes quiet when another reader is on.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.5/Bayan-1.5.apk",
-    "sha256": "fbd3183ca469ffee3ad87323fc4cdafd33116cb5f1d199acff0f3206a1c2311d",
-    "size": 4726321
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.6/Bayan-1.6.apk",
+    "sha256": "3320e33edae07713dbf811dc3bbfc2ae62ef8d323577b6766ba3569583a138c8",
+    "size": 4775765
   },
   "patches": []
 }

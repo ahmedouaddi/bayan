@@ -189,4 +189,34 @@
     <string name="export_diag_body">Диагностический отчёт Bayan</string>
     <string name="export_diag_done">Отчёт готов. Выберите, куда отправить.</string>
     <string name="export_diag_failed">Не удалось записать отчёт.</string>
+
+    <!-- Added in 1.6 -->
+    <string name="tab_general">Общие</string>
+    <string name="tab_speech">Речь</string>
+    <string name="tab_verbosity">Подробность</string>
+    <string name="tab_reading">Чтение</string>
+    <string name="on_off_note">Включение и выключение Bayan — это переключатель Android, а не приложения. Кнопка выше открывает страницу Bayan в настройках, где он находится.</string>
+    <string name="open_shortcut_settings">Открыть настройки доступности для ярлыка</string>
+    <string name="speak_message_time">Озвучивать время сообщения или уведомления</string>
+    <string name="punctuation">Пунктуация</string>
+    <string name="punct_off">без</string>
+    <string name="punct_some">частично</string>
+    <string name="punct_all">вся</string>
+    <string name="gesture_hint">Коснитесь жеста, чтобы назначить другое действие.</string>
+    <string name="gesture_add">Добавить действие жесту</string>
+    <string name="gesture_pick">Какой жест?</string>
+    <string name="gesture_reset">Вернуть все жесты</string>
+    <string name="action_pick">Действие для</string>
+    <string name="action_none">ничего</string>
+    <string name="g_reading_list">Что делают жесты по умолчанию</string>
+    <string name="sec_reading">Перемещение внутри элемента</string>
+    <string name="reading_hint">Эти кнопки действуют на элемент, которого последним коснулся чтец, поэтому полезны с включённым Bayan и экраном за этим.</string>
+    <string name="granularity_label">Размер шага</string>
+    <string name="sec_actions">Что можно сделать с элементом</string>
+    <string name="service_not_running">Bayan не запущен. Сначала включите его.</string>
+    <string name="selected">Выделено</string>
+    <string name="find_hint">Текст для поиска на экране</string>
+    <string name="find_go">Найти</string>
+    <string name="find_none">Ни один элемент не содержит %1$s.</string>
+    <string name="action_menu_close">Закрыть</string>
 </resources>

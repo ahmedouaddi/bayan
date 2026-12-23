@@ -22,6 +22,8 @@ public final class ReaderSettings {
     public static final String K_WINDOWS = "announce_windows";
     public static final String K_GRANULARITY = "granularity";
     public static final String K_ELEMENT_KIND = "element_kind";  // heading, link, list, button, field
+    public static final String K_PUNCTUATION = "punctuation";     // off, some, all
+    public static final String K_MESSAGE_TIME = "speak_message_time";
 
     private final SharedPreferences sp;
 
@@ -146,6 +148,47 @@ public final class ReaderSettings {
 
     public void setElementKind(String kind) {
         sp.edit().putString(K_ELEMENT_KIND, kind == null ? NodeScanner.KIND_HEADING : kind).apply();
+    }
+
+    // ---- punctuation and message time -----------------------------------------
+
+    public String punctuation() {
+        String level = sp.getString(K_PUNCTUATION, "some");
+        return level == null ? "some" : level;
+    }
+
+    public void setPunctuation(String level) {
+        sp.edit().putString(K_PUNCTUATION, level == null ? "some" : level).apply();
+    }
+
+    public boolean speakMessageTime() {
+        return sp.getBoolean(K_MESSAGE_TIME, true);
+    }
+
+    public void setSpeakMessageTime(boolean value) {
+        sp.edit().putBoolean(K_MESSAGE_TIME, value).apply();
+    }
+
+    // ---- which action each gesture runs ---------------------------------------
+
+    /** The action a gesture runs, or "" when the gesture is not used. */
+    public String actionFor(int gestureId) {
+        Gestures.Spec spec = Gestures.specFor(gestureId);
+        String fallback = spec == null ? "" : spec.defaultAction;
+        String stored = sp.getString("gesture_" + gestureId, fallback);
+        return stored == null ? "" : stored;
+    }
+
+    public void setActionFor(int gestureId, String action) {
+        sp.edit().putString("gesture_" + gestureId, action == null ? "" : action).apply();
+    }
+
+    public void resetGestures() {
+        android.content.SharedPreferences.Editor editor = sp.edit();
+        for (Gestures.Spec spec : Gestures.ALL) {
+            editor.remove("gesture_" + spec.id);
+        }
+        editor.apply();
     }
 
     public static int clamp(int value, int low, int high) {

@@ -22,16 +22,20 @@ From 1.1 on, the app updates itself: **About → Check for updates**.
 
 ## Tabs
 
-The app has four tabs along the bottom. The background runs to the edge of the
-screen and only the buttons are inset; in Arabic the bar reads from the right.
+Five tabs along the bottom, in this order:
 
-- **Reader** — whether Bayan is on, the button that opens the accessibility
-  settings, and a small "try it" area (button, checkbox, switch, text, edit box,
-  slider) to test the reader on itself.
-- **Gestures** — the full list of gestures and keyboard keys.
-- **Settings** — speech rate and pitch, voice engine and voice, speech language,
-  navigation sounds on/off and volume, vibration, and what is spoken.
-- **About** — the version, and the update check.
+- **General** - the real on/off state in words, the button that opens Bayan's own
+  page in Settings, a second button for the accessibility settings, the home
+  screen shortcut, the service check and the diagnostic export, updates, and the
+  version. Turning Bayan on and off is Android's switch, not the app's.
+- **Speech** - voice engine, voice, rate, pitch, language, test the voice, sounds
+  and vibration.
+- **Verbosity** - item type, hints, list positions, window changes, the time of
+  messages, and the punctuation level.
+- **Gestures** - every gesture with the action it runs; tap one to change it, or
+  add an action to a gesture. The defaults are in the table below.
+- **Reading** - move by character, word, line and paragraph, spell, read word by
+  word, copy, select, say where you are, find text, and the action menu (rotor).
 
 ## Gestures
 
@@ -50,8 +54,10 @@ screen and only the buttons are inset; in Arabic the bar reads from the right.
 | 3 fingers, swipe up / down | Back / Home |
 | 3 fingers, tap twice | Copy the current item to the clipboard |
 | 3 fingers, tap three times | Say where you are on the screen |
+| Gestures tab | Give any gesture any action |
 | 4 fingers, swipe right / left | Next / previous heading, link, list, button or text field |
-| 4 fingers, tap twice | Change which of those it jumps to |
+| 4 fingers, tap twice | Actions for the current item (the rotor) |
+| 4 fingers, swipe up / down | Spell the current item / read it word by word |
 | 4 fingers, swipe up / down | Spell the current item / read it word by word |
 | 4 fingers, tap once | Recents |
 | 2 fingers, tap three times | Open the Bayan settings |

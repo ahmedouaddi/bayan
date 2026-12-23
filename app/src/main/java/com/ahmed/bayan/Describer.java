@@ -101,7 +101,7 @@ public final class Describer {
             }
         }
 
-        return join(parts);
+        return Punctuation.apply(join(parts), settings.punctuation());
     }
 
     /** What the app window or dialog that just opened should be called. */

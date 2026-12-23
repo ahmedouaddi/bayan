@@ -189,4 +189,34 @@
     <string name="export_diag_body">تقرير بيان التشخيصي</string>
     <string name="export_diag_done">التقرير جاهز. اختر أين ترسله.</string>
     <string name="export_diag_failed">تعذّر كتابة التقرير.</string>
+
+    <!-- Added in 1.6 -->
+    <string name="tab_general">عام</string>
+    <string name="tab_speech">الكلام</string>
+    <string name="tab_verbosity">مقدار الكلام</string>
+    <string name="tab_reading">القراءة</string>
+    <string name="on_off_note">تشغيل بيان وإيقافه مفتاح أندرويد، لا مفتاح التطبيق. الزر أعلاه يفتح صفحة بيان في الإعدادات حيث يوجد المفتاح.</string>
+    <string name="open_shortcut_settings">فتح إعدادات إمكانية الوصول لضبط اختصار</string>
+    <string name="speak_message_time">قول وقت الرسالة أو التنبيه</string>
+    <string name="punctuation">علامات الترقيم</string>
+    <string name="punct_off">بدون</string>
+    <string name="punct_some">بعضها</string>
+    <string name="punct_all">كلها</string>
+    <string name="gesture_hint">انقر إيماءة لتعطيها فعلاً آخر.</string>
+    <string name="gesture_add">إضافة فعل إلى إيماءة</string>
+    <string name="gesture_pick">أي إيماءة؟</string>
+    <string name="gesture_reset">إعادة كل الإيماءات</string>
+    <string name="action_pick">الفعل لـ</string>
+    <string name="action_none">لا شيء</string>
+    <string name="g_reading_list">ما تفعله الإيماءات الافتراضية</string>
+    <string name="sec_reading">التنقل داخل ما أنت عليه</string>
+    <string name="reading_hint">هذه الأزرار تعمل على العنصر الذي لمسه القارئ آخر مرة، لذا تفيد أكثر وبيان مُشغَّل والشاشة خلف هذه.</string>
+    <string name="granularity_label">حجم الخطوة</string>
+    <string name="sec_actions">ما يمكن فعله بالعنصر</string>
+    <string name="service_not_running">بيان لا يعمل. شغّله أولاً.</string>
+    <string name="selected">تم التحديد</string>
+    <string name="find_hint">نص للبحث عنه على الشاشة</string>
+    <string name="find_go">بحث</string>
+    <string name="find_none">لا يوجد عنصر يحتوي %1$s.</string>
+    <string name="action_menu_close">إغلاق</string>
 </resources>

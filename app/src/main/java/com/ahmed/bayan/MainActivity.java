@@ -48,14 +48,16 @@ import java.util.Locale;
  */
 public class MainActivity extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
-    private static final int TAB_READER = 0;
-    private static final int TAB_GESTURES = 1;
-    private static final int TAB_SETTINGS = 2;
-    private static final int TAB_ABOUT = 3;
-    private static final int TAB_COUNT = 4;
+    private static final int TAB_GENERAL = 0;
+    private static final int TAB_SPEECH = 1;
+    private static final int TAB_VERBOSITY = 2;
+    private static final int TAB_GESTURES = 3;
+    private static final int TAB_READING = 4;
+    private static final int TAB_COUNT = 5;
 
     private static final int[] TAB_LABELS = {
-            R.string.tab_reader, R.string.tab_gestures, R.string.tab_settings, R.string.tab_about
+            R.string.tab_general, R.string.tab_speech, R.string.tab_verbosity,
+            R.string.tab_gestures, R.string.tab_reading
     };
 
     private static final String[] LANGUAGE_TAGS = {"", "en", "ar", "fr", "es", "ru"};
@@ -127,7 +129,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
 
         setContentView(root);
         applyInsets(root);
-        selectTab(TAB_READER);
+        selectTab(TAB_GENERAL);
         startPreview();
     }
 
@@ -135,7 +137,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     protected void onResume() {
         super.onResume();
         refreshStatus();
-        if (currentTab == TAB_ABOUT) refreshVersion();
+        if (currentTab == TAB_GENERAL) refreshVersion();
     }
 
     @Override
@@ -167,18 +169,29 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         nav.setItemIconTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.accent)));
         nav.setItemTextColor(android.content.res.ColorStateList.valueOf(getColor(R.color.text_muted)));
         nav.inflateMenu(R.menu.bottom_nav);
-        nav.setOnItemSelectedListener(new BottomNavigationView.OnItemSelectedListener() {
+        nav.setOnItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override public boolean onNavigationItemSelected(@NonNull android.view.MenuItem item) {
-                int index = TAB_READER;
-                int id = item.getItemId();
-                if (id == R.id.tab_gestures) index = TAB_GESTURES;
-                else if (id == R.id.tab_settings) index = TAB_SETTINGS;
-                else if (id == R.id.tab_about) index = TAB_ABOUT;
-                selectTab(index);
+                selectTab(indexOf(item.getItemId()));
                 return true;
             }
         });
         return nav;
+    }
+
+    private int indexOf(int menuId) {
+        if (menuId == R.id.tab_speech) return TAB_SPEECH;
+        if (menuId == R.id.tab_verbosity) return TAB_VERBOSITY;
+        if (menuId == R.id.tab_gestures) return TAB_GESTURES;
+        if (menuId == R.id.tab_reading) return TAB_READING;
+        return TAB_GENERAL;
+    }
+
+    private int menuIdOf(int index) {
+        if (index == TAB_SPEECH) return R.id.tab_speech;
+        if (index == TAB_VERBOSITY) return R.id.tab_verbosity;
+        if (index == TAB_GESTURES) return R.id.tab_gestures;
+        if (index == TAB_READING) return R.id.tab_reading;
+        return R.id.tab_general;
     }
 
     private void selectTab(int index) {
@@ -190,12 +203,8 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         host.addView(tabViews[index], new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         if (bottomNav != null) {
-            int id = R.id.tab_reader;
-            if (index == TAB_GESTURES) id = R.id.tab_gestures;
-            else if (index == TAB_SETTINGS) id = R.id.tab_settings;
-            else if (index == TAB_ABOUT) id = R.id.tab_about;
+            int id = menuIdOf(index);
             if (bottomNav.getSelectedItemId() != id) bottomNav.setSelectedItemId(id);
-            bottomNav.setContentDescription(getString(TAB_LABELS[index]));
         }
         host.announceForAccessibility(getString(TAB_LABELS[index]) + ", "
                 + getString(R.string.tab_selected));
@@ -209,28 +218,30 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         column.setPaddingRelative(dp(20), dp(20), dp(20), dp(40));
         scroll.addView(column, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
         switch (index) {
+            case TAB_SPEECH:
+                buildSpeechTab(column);
+                break;
+            case TAB_VERBOSITY:
+                buildVerbosityTab(column);
+                break;
             case TAB_GESTURES:
                 buildGesturesTab(column);
                 break;
-            case TAB_SETTINGS:
-                buildSettingsTab(column);
+            case TAB_READING:
+                buildReadingTab(column);
                 break;
-            case TAB_ABOUT:
-                buildAboutTab(column);
-                break;
-            case TAB_READER:
+            case TAB_GENERAL:
             default:
-                buildReaderTab(column);
+                buildGeneralTab(column);
                 break;
         }
         return scroll;
     }
 
-    // ---- tab: the reader itself -------------------------------------------------
+    // ---- tab: general ----------------------------------------------------------
 
-    private void buildReaderTab(LinearLayout column) {
+    private void buildGeneralTab(LinearLayout column) {
         addText(column, getString(R.string.app_name), 34f, getColor(R.color.accent), true);
         addText(column, getString(R.string.app_subtitle), 18f, getColor(R.color.text_muted), false);
 
@@ -240,6 +251,14 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 openAccessibilitySettings();
             }
         });
+        addText(column, getString(R.string.on_off_note), 16f, getColor(R.color.text_muted), false);
+        addButton(column, getString(R.string.open_shortcut_settings), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openShortcutSettings();
+            }
+        });
+        otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
+
         addButton(column, getString(R.string.check_service), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 checkService();
@@ -262,86 +281,36 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 addShortcut();
             }
         });
-        addText(column, getString(R.string.turn_off_hint), 16f, getColor(R.color.text_muted), false);
-        otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
 
-        addHeading(column, getString(R.string.try_heading));
-        addButton(column, getString(R.string.try_button), new View.OnClickListener() {
+        addHeading(column, getString(R.string.sec_update));
+        updateStatusView = addText(column, getString(R.string.update_idle), 17f,
+                getColor(R.color.text_muted), false);
+        checkButton = addButton(column, getString(R.string.update_check), new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Toast.makeText(MainActivity.this, R.string.try_button, Toast.LENGTH_SHORT).show();
+                checkForUpdate();
             }
         });
+        downloadButton = addButton(column, getString(R.string.update_download), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                downloadUpdate();
+            }
+        });
+        downloadButton.setVisibility(View.GONE);
+        addText(column, getString(R.string.update_source), 15f, getColor(R.color.text_muted), false);
 
-        CheckBox check = new CheckBox(this);
-        check.setText(R.string.try_checkbox);
-        check.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
-        check.setGravity(Gravity.CENTER_VERTICAL);
-        check.setMinHeight(dp(56));
-        addView(column, check);
-
-        Switch sw = new Switch(this);
-        sw.setText(R.string.try_switch);
-        sw.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
-        sw.setMinHeight(dp(56));
-        addView(column, sw);
-
-        addText(column, getString(R.string.try_text), 18f, getColor(R.color.text), false);
-
-        EditText edit = new EditText(this);
-        edit.setHint(R.string.try_edit_hint);
-        edit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
-        edit.setSingleLine(true);
-        edit.setMinHeight(dp(56));
-        addView(column, edit);
-
-        addText(column, getString(R.string.try_slider), 18f, getColor(R.color.text), false);
-        SeekBar bar = new SeekBar(this);
-        bar.setMax(100);
-        bar.setProgress(40);
-        bar.setContentDescription(getString(R.string.try_slider));
-        bar.setPaddingRelative(dp(2), dp(16), dp(2), dp(16));
-        addView(column, bar);
+        addHeading(column, getString(R.string.about_heading));
+        addText(column, getString(R.string.about_text), 17f, getColor(R.color.text), false);
+        addText(column, getString(R.string.about_dev), 17f, getColor(R.color.text_muted), false);
+        addText(column, getString(R.string.version_label, Updater.installedVersionName(this)),
+                17f, getColor(R.color.text_muted), false);
 
         refreshStatus();
     }
 
-    // ---- tab: gestures -----------------------------------------------------------
+    // ---- tab: speech -----------------------------------------------------------
 
-    private void buildGesturesTab(LinearLayout column) {
-        addHeading(column, getString(R.string.gestures_heading));
-        addGesture(column, R.string.g_explore_t, R.string.g_explore_d);
-        addGesture(column, R.string.g_next_t, R.string.g_next_d);
-        addGesture(column, R.string.g_gran_t, R.string.g_gran_d);
-        addGesture(column, R.string.g_tap_t, R.string.g_tap_d);
-        addGesture(column, R.string.g_speech_t, R.string.g_speech_d);
-        addGesture(column, R.string.g_scroll_t, R.string.g_scroll_d);
-        addGesture(column, R.string.g_jump_t, R.string.g_jump_d);
-        addGesture(column, R.string.g_copy_t, R.string.g_copy_d);
-        addGesture(column, R.string.g_spell_t, R.string.g_spell_d);
-        addGesture(column, R.string.g_position_t, R.string.g_position_d);
-        addGesture(column, R.string.g_go_t, R.string.g_go_d);
-        addGesture(column, R.string.g_settings_t, R.string.g_settings_d);
-        addGesture(column, R.string.g_button_t, R.string.g_button_d);
-        addGesture(column, R.string.g_keys_t, R.string.g_keys_d);
-    }
-
-    // ---- tab: settings -----------------------------------------------------------
-
-    private void buildSettingsTab(LinearLayout column) {
-        addHeading(column, getString(R.string.settings_heading));
-
-        addText(column, getString(R.string.sec_speech), 20f, getColor(R.color.text), true);
-        addSlider(column, R.string.speech_rate, 50, 300, settings.rate(), new IntSetter() {
-            @Override public void set(int value) {
-                settings.setRate(value);
-            }
-        });
-        addSlider(column, R.string.speech_pitch, 50, 200, settings.pitch(), new IntSetter() {
-            @Override public void set(int value) {
-                settings.setPitch(value);
-            }
-        });
-
+    private void buildSpeechTab(LinearLayout column) {
+        addHeading(column, getString(R.string.sec_speech));
         engineButton = addButton(column, engineLabel(), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 pickEngine();
@@ -352,14 +321,23 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 pickVoice();
             }
         });
+        addSlider(column, R.string.speech_rate, 50, 300, settings.rate(), new IntSetter() {
+            @Override public void set(int value) {
+                settings.setRate(value);
+            }
+        });
+        addSlider(column, R.string.speech_pitch, 50, 200, settings.pitch(), new IntSetter() {
+            @Override public void set(int value) {
+                settings.setPitch(value);
+            }
+        });
         addLanguageControl(column);
         addButton(column, getString(R.string.test_voice), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 speakSample();
             }
         });
-
-        addText(column, getString(R.string.sec_sounds), 20f, getColor(R.color.text), true);
+        addHeading(column, getString(R.string.sec_sounds));
         addSwitch(column, R.string.sounds_toggle, settings.earcons(), new BooleanSetter() {
             @Override public void set(boolean value) {
                 settings.setEarcons(value);
@@ -375,8 +353,12 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 settings.setHaptics(value);
             }
         });
+    }
 
-        addText(column, getString(R.string.sec_spoken), 20f, getColor(R.color.text), true);
+    // ---- tab: verbosity --------------------------------------------------------
+
+    private void buildVerbosityTab(LinearLayout column) {
+        addHeading(column, getString(R.string.tab_verbosity));
         addSwitch(column, R.string.speak_roles, settings.speakRoles(), new BooleanSetter() {
             @Override public void set(boolean value) {
                 settings.setSpeakRoles(value);
@@ -397,7 +379,179 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 settings.setAnnounceWindows(value);
             }
         });
+        addSwitch(column, R.string.speak_message_time, settings.speakMessageTime(), new BooleanSetter() {
+            @Override public void set(boolean value) {
+                settings.setSpeakMessageTime(value);
+            }
+        });
+
+        final Button[] punctuation = new Button[1];
+        punctuation[0] = addButton(column, punctuationLabel(), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String now = settings.punctuation();
+                String next = Punctuation.OFF.equals(now) ? Punctuation.SOME
+                        : Punctuation.SOME.equals(now) ? Punctuation.ALL : Punctuation.OFF;
+                settings.setPunctuation(next);
+                punctuation[0].setText(punctuationLabel());
+            }
+        });
     }
+
+    private String punctuationLabel() {
+        String level = settings.punctuation();
+        int res = Punctuation.OFF.equals(level) ? R.string.punct_off
+                : Punctuation.ALL.equals(level) ? R.string.punct_all : R.string.punct_some;
+        return getString(R.string.punctuation) + ": " + getString(res);
+    }
+
+    // ---- tab: gestures ---------------------------------------------------------
+
+    private void buildGesturesTab(LinearLayout column) {
+        addHeading(column, getString(R.string.gestures_heading));
+        addText(column, getString(R.string.gesture_hint), 16f, getColor(R.color.text_muted), false);
+        for (final Gestures.Spec spec : Gestures.ALL) {
+            String name = getString(spec.nameRes);
+            String action = settings.actionFor(spec.id);
+            String label = name + ": " + (action.length() == 0
+                    ? getString(R.string.action_none) : Gestures.label(this, action));
+            addButton(column, label, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    pickActionFor(spec);
+                }
+            });
+        }
+        addButton(column, getString(R.string.gesture_add), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                addActionToGesture();
+            }
+        });
+        addButton(column, getString(R.string.gesture_reset), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                settings.resetGestures();
+                tabViews[TAB_GESTURES] = null;
+                int keep = currentTab;
+                currentTab = -1;
+                selectTab(keep);
+            }
+        });
+        addHeading(column, getString(R.string.g_reading_list));
+        addGesture(column, R.string.g_explore_t, R.string.g_explore_d);
+        addGesture(column, R.string.g_next_t, R.string.g_next_d);
+        addGesture(column, R.string.g_gran_t, R.string.g_gran_d);
+        addGesture(column, R.string.g_tap_t, R.string.g_tap_d);
+        addGesture(column, R.string.g_speech_t, R.string.g_speech_d);
+        addGesture(column, R.string.g_jump_t, R.string.g_jump_d);
+        addGesture(column, R.string.g_copy_t, R.string.g_copy_d);
+        addGesture(column, R.string.g_spell_t, R.string.g_spell_d);
+        addGesture(column, R.string.g_position_t, R.string.g_position_d);
+        addGesture(column, R.string.g_keys_t, R.string.g_keys_d);
+    }
+
+    private void pickActionFor(final Gestures.Spec spec) {
+        final String[] actions = Gestures.ACTIONS;
+        final String[] labels = new String[actions.length + 1];
+        labels[0] = getString(R.string.action_none);
+        for (int i = 0; i < actions.length; i++) {
+            labels[i + 1] = Gestures.label(this, actions[i]);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.action_pick) + ": " + getString(spec.nameRes))
+                .setItems(labels, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        settings.setActionFor(spec.id, which == 0 ? "" : actions[which - 1]);
+                        rebuildTab(TAB_GESTURES);
+                    }
+                })
+                .show();
+    }
+
+    private void addActionToGesture() {
+        final Gestures.Spec[] specs = Gestures.ALL;
+        String[] labels = new String[specs.length];
+        for (int i = 0; i < specs.length; i++) {
+            String action = settings.actionFor(specs[i].id);
+            labels[i] = getString(specs[i].nameRes) + ": " + (action.length() == 0
+                    ? getString(R.string.action_none) : Gestures.label(this, action));
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.gesture_pick)
+                .setItems(labels, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        pickActionFor(specs[which]);
+                    }
+                })
+                .show();
+    }
+
+    private void rebuildTab(int index) {
+        tabViews[index] = null;
+        int keep = currentTab;
+        currentTab = -1;
+        selectTab(keep == index ? index : keep);
+    }
+
+    // ---- tab: reading controls -------------------------------------------------
+
+    private void buildReadingTab(LinearLayout column) {
+        addHeading(column, getString(R.string.sec_reading));
+        addText(column, getString(R.string.reading_hint), 16f, getColor(R.color.text_muted), false);
+
+        final Button[] granularity = new Button[1];
+        granularity[0] = addButton(column, granularityLabel(), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Granularity current = Granularity.byName(settings.granularityName());
+                Granularity next = current.next();
+                settings.setGranularityName(next.name());
+                granularity[0].setText(granularityLabel());
+            }
+        });
+
+        addActionRow(column, R.string.action_char_prev, Gestures.CHAR_PREV);
+        addActionRow(column, R.string.action_char_next, Gestures.CHAR_NEXT);
+        addActionRow(column, R.string.action_word_prev, Gestures.WORD_PREV);
+        addActionRow(column, R.string.action_word_next, Gestures.WORD_NEXT);
+        addActionRow(column, R.string.action_line_prev, Gestures.LINE_PREV);
+        addActionRow(column, R.string.action_line_next, Gestures.LINE_NEXT);
+        addActionRow(column, R.string.action_para_prev, Gestures.PARA_PREV);
+        addActionRow(column, R.string.action_para_next, Gestures.PARA_NEXT);
+
+        addHeading(column, getString(R.string.sec_actions));
+        addActionRow(column, R.string.action_spell, Gestures.SPELL);
+        addActionRow(column, R.string.action_words, Gestures.WORDS);
+        addActionRow(column, R.string.action_copy, Gestures.COPY);
+        addActionRow(column, R.string.action_select_all, Gestures.SELECT_ALL);
+        addActionRow(column, R.string.action_position, Gestures.SAY_POSITION);
+        addActionRow(column, R.string.action_find, Gestures.FIND_TEXT);
+        addActionRow(column, R.string.action_menu, Gestures.ACTION_MENU);
+        addActionRow(column, R.string.action_kind_next, Gestures.KIND_NEXT);
+        addActionRow(column, R.string.action_kind_prev, Gestures.KIND_PREV);
+    }
+
+    private String granularityLabel() {
+        Granularity g = Granularity.byName(settings.granularityName());
+        int res = R.string.gran_line;
+        switch (g) {
+            case CHARACTER: res = R.string.gran_character; break;
+            case WORD: res = R.string.gran_word; break;
+            case LINE: res = R.string.gran_line; break;
+            case PARAGRAPH:
+            default: res = R.string.gran_paragraph; break;
+        }
+        return getString(R.string.granularity_label) + ": " + getString(res);
+    }
+
+    private void addActionRow(LinearLayout column, int labelRes, final String action) {
+        addButton(column, getString(labelRes), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (!BayanService.runAction(action)) {
+                    Toast.makeText(MainActivity.this, R.string.service_not_running,
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
+    // ---- voice engines ---------------------------------------------------------
 
     private String engineLabel() {
         String chosen = settings.engine();
@@ -504,38 +658,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         return getString(R.string.speech_language) + ": " + getString(LANGUAGE_NAMES[languageIndex]);
     }
 
-    // ---- tab: about and updates --------------------------------------------------
-
-    private void buildAboutTab(LinearLayout column) {
-        addHeading(column, getString(R.string.about_heading));
-        addText(column, getString(R.string.about_text), 17f, getColor(R.color.text), false);
-        addText(column, getString(R.string.about_dev), 17f, getColor(R.color.text_muted), false);
-        addText(column, getString(R.string.version_label, Updater.installedVersionName(this)),
-                17f, getColor(R.color.text_muted), false);
-
-        addText(column, getString(R.string.sec_update), 20f, getColor(R.color.text), true);
-        updateStatusView = addText(column, getString(R.string.update_idle), 17f,
-                getColor(R.color.text_muted), false);
-        checkButton = addButton(column, getString(R.string.update_check), new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                checkForUpdate();
-            }
-        });
-        downloadButton = addButton(column, getString(R.string.update_download), new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                downloadUpdate();
-            }
-        });
-        downloadButton.setVisibility(View.GONE);
-        addText(column, getString(R.string.update_source), 15f, getColor(R.color.text_muted), false);
-    }
-
-    private void refreshVersion() {
-        if (updateStatusView != null && pendingUpdate == null) {
-            updateStatusView.setText(getString(R.string.version_label,
-                    Updater.installedVersionName(this)));
-        }
-    }
+    // ---- updates ---------------------------------------------------------------
 
     private void checkForUpdate() {
         if (checkButton == null) return;
@@ -734,11 +857,18 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addView(column, bar);
     }
 
+    private void refreshVersion() {
+        if (updateStatusView != null && pendingUpdate == null) {
+            updateStatusView.setText(getString(R.string.version_label,
+                    Updater.installedVersionName(this)));
+        }
+    }
+
     private void applyInsets(View root) {
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
-                int top = 0;
-                int bottom = 0;
+                int top;
+                int bottom;
                 if (Build.VERSION.SDK_INT >= 30) {
                     android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
                     top = bars.top;
@@ -754,6 +884,15 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 return insets;
             }
         });
+    }
+
+    /** The accessibility settings page, where a shortcut can be bound to Bayan. */
+    private void openShortcutSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+        } catch (Throwable t) {
+            Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
+        }
     }
 
     // ---- does Android know about the service? -----------------------------------

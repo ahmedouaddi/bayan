@@ -189,4 +189,34 @@
     <string name="export_diag_body">Rapport de diagnostic Bayan</string>
     <string name="export_diag_done">Rapport prêt. Choisissez où l\'envoyer.</string>
     <string name="export_diag_failed">Impossible d\'écrire le rapport.</string>
+
+    <!-- Added in 1.6 -->
+    <string name="tab_general">Général</string>
+    <string name="tab_speech">Parole</string>
+    <string name="tab_verbosity">Verbosité</string>
+    <string name="tab_reading">Lecture</string>
+    <string name="on_off_note">Activer et désactiver Bayan, c\'est l\'interrupteur d\'Android, pas celui de l\'appli. Le bouton ci-dessus ouvre la page de Bayan dans les réglages, là où se trouve l\'interrupteur.</string>
+    <string name="open_shortcut_settings">Ouvrir les réglages d\'accessibilité pour un raccourci</string>
+    <string name="speak_message_time">Dire l\'heure d\'un message ou d\'une notification</string>
+    <string name="punctuation">Ponctuation</string>
+    <string name="punct_off">aucune</string>
+    <string name="punct_some">une partie</string>
+    <string name="punct_all">toutes</string>
+    <string name="gesture_hint">Touchez un geste pour lui donner une autre action.</string>
+    <string name="gesture_add">Ajouter une action à un geste</string>
+    <string name="gesture_pick">Quel geste ?</string>
+    <string name="gesture_reset">Rétablir tous les gestes</string>
+    <string name="action_pick">Action pour</string>
+    <string name="action_none">rien</string>
+    <string name="g_reading_list">Ce que font les gestes par défaut</string>
+    <string name="sec_reading">Se déplacer dans l\'élément courant</string>
+    <string name="reading_hint">Ces boutons agissent sur le dernier élément touché par le lecteur ; ils servent surtout avec Bayan actif et l\'écran derrière celui-ci.</string>
+    <string name="granularity_label">Taille du pas</string>
+    <string name="sec_actions">Ce qu\'on peut faire de l\'élément</string>
+    <string name="service_not_running">Bayan ne tourne pas. Activez-le d\'abord.</string>
+    <string name="selected">Sélectionné</string>
+    <string name="find_hint">Texte à chercher à l\'écran</string>
+    <string name="find_go">Chercher</string>
+    <string name="find_none">Aucun élément ne contient %1$s.</string>
+    <string name="action_menu_close">Fermer</string>
 </resources>
