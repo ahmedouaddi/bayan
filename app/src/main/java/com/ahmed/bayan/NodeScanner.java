@@ -188,6 +188,7 @@ public final class NodeScanner {
 
     public static boolean isList(AccessibilityNodeInfo node) {
         if (node == null) return false;
+        if (hasRole(node, com.ahmed.bayan.sandfly.Role.ROLE_LIST)) return true;
         try {
             if (node.getCollectionInfo() != null) return true;
         } catch (Throwable ignored) {}
@@ -197,6 +198,7 @@ public final class NodeScanner {
 
     public static boolean isButton(AccessibilityNodeInfo node) {
         if (node == null) return false;
+        if (hasRole(node, com.ahmed.bayan.sandfly.Role.ROLE_BUTTON)) return true;
         String cls = classNameOf(node);
         if (cls.contains("Button")) return true;
         boolean clickable = false;
@@ -208,6 +210,8 @@ public final class NodeScanner {
 
     public static boolean isField(AccessibilityNodeInfo node) {
         if (node == null) return false;
+        if (hasRole(node, com.ahmed.bayan.sandfly.Role.ROLE_EDIT_TEXT)
+                || hasRole(node, com.ahmed.bayan.sandfly.Role.ROLE_TEXT_ENTRY_KEY)) return true;
         try {
             if (node.isEditable()) return true;
         } catch (Throwable ignored) {}
@@ -253,6 +257,18 @@ public final class NodeScanner {
      * Adapted from SandFly's FocusActionRecord / NodePathDescription idea of describing a node
      * by more than its identity, so it can be found again after a window is recreated.
      */
+    /**
+     * Asks SandFly's ported Role what an item is, which is right where the class name lies: web
+     * views, Compose and custom widgets. Apache License 2.0, from SandFly's Role.
+     */
+    private static boolean hasRole(AccessibilityNodeInfo node, int role) {
+        try {
+            return com.ahmed.bayan.sandfly.Role.getRole(node) == role;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static String stableKey(AccessibilityNodeInfo node) {
         if (node == null) return "";
         StringBuilder sb = new StringBuilder();
