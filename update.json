@@ -1,11 +1,11 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "changelog": "A diagnostic export on the Reader tab: one button writes bayan-diagnostic.txt and opens the share sheet. It records the app, its version and installer, whether Android lists the service as installed and as enabled, whether it is bound, the two accessibility switches in Settings.Secure, whether the service component resolves and whether its meta-data config opens, every attribute of that config as the phone will read it, and the phone's manufacturer, model and Android version.",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "changelog": "The diagnostic now asks for the service meta-data when it resolves the component, so section 6 prints the real resource id instead of a false zero, and it prints the service info the system builds (id, event types, feedback type, flags, timeout). Bayan now stands aside completely while TalkBack or another spoken reader is enabled: it still follows the screen but says nothing and plays no sounds until it is the only reader.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.4/Bayan-1.4.apk",
-    "sha256": "07cd3ff5ba9187b76546d1b4480c197f707db32d2493130a3d4f3abc99254263",
-    "size": 4725485
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.5/Bayan-1.5.apk",
+    "sha256": "fbd3183ca469ffee3ad87323fc4cdafd33116cb5f1d199acff0f3206a1c2311d",
+    "size": 4726321
   },
   "patches": []
 }

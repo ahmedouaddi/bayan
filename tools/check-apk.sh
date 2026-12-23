@@ -21,8 +21,15 @@ if ! "$BT/aapt2" dump resources "$APK" | grep -qi "accessibility_service_config"
   exit 1
 fi
 
-if ! "$BT/aapt2" dump xmltree --file res/xml/accessibility_service_config.xml "$APK" >/dev/null 2>&1; then
-  echo "FAIL: the config resource cannot be read back from $APK"
+# Gradle renames resource files, so read the real path out of the table.
+FILE=$("$BT/aapt2" dump resources "$APK" | grep -A2 "xml/accessibility_service_config" \
+  | grep -o 'res/[^ ]*' | head -1)
+if [ -z "$FILE" ]; then
+  echo "FAIL: cannot find the config file name in $APK"
+  exit 1
+fi
+if ! "$BT/aapt2" dump xmltree --file "$FILE" "$APK" | grep -q "accessibility-service"; then
+  echo "FAIL: the config resource cannot be read back from $APK ($FILE)"
   exit 1
 fi
 
