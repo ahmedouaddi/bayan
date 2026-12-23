@@ -219,4 +219,11 @@
     <string name="find_go">Chercher</string>
     <string name="find_none">Aucun élément ne contient %1$s.</string>
     <string name="action_menu_close">Fermer</string>
+
+    <!-- Added in 1.7 -->
+    <string name="turn_off">Désactiver Bayan</string>
+    <string name="turn_off_unavailable">Désactiver Bayan (inactif)</string>
+    <string name="off_requested">Android désactive Bayan.</string>
+    <string name="off_not_running">Bayan ne tourne pas, il n\'y a rien à désactiver.</string>
+    <string name="off_failed">Android indique encore que Bayan est actif. Désactivez-le dans les réglages d\'accessibilité.</string>
 </resources>

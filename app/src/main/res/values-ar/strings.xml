@@ -219,4 +219,11 @@
     <string name="find_go">بحث</string>
     <string name="find_none">لا يوجد عنصر يحتوي %1$s.</string>
     <string name="action_menu_close">إغلاق</string>
+
+    <!-- Added in 1.7 -->
+    <string name="turn_off">إيقاف بيان</string>
+    <string name="turn_off_unavailable">إيقاف بيان (لا يعمل)</string>
+    <string name="off_requested">أندرويد يوقف بيان الآن.</string>
+    <string name="off_not_running">بيان لا يعمل، لذا لا يوجد ما يُوقف.</string>
+    <string name="off_failed">أندرويد لا يزال يقول إن بيان يعمل. أوقفه من إعدادات إمكانية الوصول.</string>
 </resources>

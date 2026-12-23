@@ -1,11 +1,11 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "changelog": "Five tabs: General, Speech, Verbosity, Gestures, Reading. The on/off control now shows the real state in words and opens Bayan's own page in Settings, with a second button for the accessibility settings and a plain line saying the switch belongs to Android. Every gesture can be given any action from the Gestures tab, and an action can be added to any gesture. New: a rotor that lists what can be done with the item under the cursor, find text on the screen, select the item's text, move by character, word, line or paragraph from a gesture or a button, punctuation levels, and the time spoken with messages. Bayan no longer goes quiet when another reader is on.",
+  "versionCode": 8,
+  "versionName": "1.7",
+  "changelog": "An Off path that works: while Bayan is bound, the General tab has a Turn off Bayan button that asks the running service to disable itself through AccessibilityService.disableSelf(), then reads AccessibilityManager again and says plainly whether the state really changed. Turning on is unchanged: it stays Android's switch, opened from the app. The status line shows the true state before and after.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.6/Bayan-1.6.apk",
-    "sha256": "3320e33edae07713dbf811dc3bbfc2ae62ef8d323577b6766ba3569583a138c8",
-    "size": 4775765
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.7/Bayan-1.7.apk",
+    "sha256": "5866685c8bfa755bc3bcf0f5ca0627d8da01f32d824ea97b8f0d47471851c613",
+    "size": 4780129
   },
   "patches": []
 }

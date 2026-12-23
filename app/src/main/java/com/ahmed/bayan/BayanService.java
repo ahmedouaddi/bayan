@@ -21,6 +21,9 @@ public class BayanService extends AccessibilityService {
     /** True while the system has this service bound; the settings screen shows it. */
     public static volatile boolean connected = false;
 
+    /** The bound instance, so the app can ask the service to switch itself off. */
+    private static volatile BayanService instance;
+
     /** The live reader, so the settings screen can apply a new engine or voice at once. */
     private static volatile ReaderController activeController;
 
@@ -31,6 +34,7 @@ public class BayanService extends AccessibilityService {
     public void onServiceConnected() {
         super.onServiceConnected();
         connected = true;
+        instance = this;
         applyServiceInfo();
         if (controller == null) controller = new ReaderController(this);
         activeController = controller;
@@ -107,6 +111,25 @@ public class BayanService extends AccessibilityService {
         if (controller != null) controller.reloadLanguage();
     }
 
+    public static boolean isBound() {
+        return instance != null;
+    }
+
+    /**
+     * Switches Bayan off. An accessibility service is allowed to disable itself;
+     * nothing in the app can switch it on again, that stays Android's switch.
+     */
+    public static boolean turnOff() {
+        BayanService bound = instance;
+        if (bound == null) return false;
+        try {
+            bound.disableSelf();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** Runs a reading action asked for from the app's own Reading controls tab. */
     public static boolean runAction(String action) {
         ReaderController current = activeController;
@@ -125,6 +148,7 @@ public class BayanService extends AccessibilityService {
     public boolean onUnbind(Intent intent) {
         connected = false;
         activeController = null;
+        if (instance == this) instance = null;
         if (controller != null) controller.stop();
         return super.onUnbind(intent);
     }
@@ -133,6 +157,7 @@ public class BayanService extends AccessibilityService {
     public void onDestroy() {
         connected = false;
         activeController = null;
+        if (instance == this) instance = null;
         if (controller != null) controller.stop();
         super.onDestroy();
     }

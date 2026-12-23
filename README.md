@@ -24,8 +24,9 @@ From 1.1 on, the app updates itself: **About → Check for updates**.
 
 Five tabs along the bottom, in this order:
 
-- **General** - the real on/off state in words, the button that opens Bayan's own
-  page in Settings, a second button for the accessibility settings, the home
+- **General** - the real on/off state in words, a **Turn off Bayan** button that
+  works while the service is bound (the service disables itself), the button that
+  opens Bayan's own page in Settings, a second button for the accessibility settings, the home
   screen shortcut, the service check and the diagnostic export, updates, and the
   version. Turning Bayan on and off is Android's switch, not the app's.
 - **Speech** - voice engine, voice, rate, pitch, language, test the voice, sounds

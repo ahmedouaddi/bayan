@@ -219,4 +219,11 @@
     <string name="find_go">Buscar</string>
     <string name="find_none">Ningún elemento contiene %1$s.</string>
     <string name="action_menu_close">Cerrar</string>
+
+    <!-- Added in 1.7 -->
+    <string name="turn_off">Apagar Bayan</string>
+    <string name="turn_off_unavailable">Apagar Bayan (no está en marcha)</string>
+    <string name="off_requested">Android está apagando Bayan.</string>
+    <string name="off_not_running">Bayan no está en marcha, no hay nada que apagar.</string>
+    <string name="off_failed">Android sigue diciendo que Bayan está activo. Apágalo en los ajustes de accesibilidad.</string>
 </resources>

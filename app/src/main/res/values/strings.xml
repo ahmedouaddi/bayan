@@ -293,4 +293,11 @@
     <string name="action_line_prev">Previous line</string>
     <string name="action_para_next">Next paragraph</string>
     <string name="action_para_prev">Previous paragraph</string>
+
+    <!-- Added in 1.7 -->
+    <string name="turn_off">Turn off Bayan</string>
+    <string name="turn_off_unavailable">Turn off Bayan (not running)</string>
+    <string name="off_requested">Android is switching Bayan off.</string>
+    <string name="off_not_running">Bayan is not running, so there is nothing to switch off.</string>
+    <string name="off_failed">Android still reports Bayan as on. Turn it off in the accessibility settings.</string>
 </resources>

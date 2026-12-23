@@ -80,6 +80,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private TextView statusView;
     private TextView otherReaderView;
     private Button turnOnButton;
+    private Button turnOffButton;
     private TextView diagView;
 
     // Settings tab
@@ -249,6 +250,31 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         turnOnButton = addButton(column, "", new View.OnClickListener() {
             @Override public void onClick(View v) {
                 openAccessibilitySettings();
+            }
+        });
+        turnOffButton = addButton(column, getString(R.string.turn_off), new View.OnClickListener() {
+            @Override public void onClick(final View v) {
+                boolean asked = BayanService.turnOff();
+                if (!asked) {
+                    Toast.makeText(MainActivity.this, R.string.off_not_running, Toast.LENGTH_LONG).show();
+                    refreshStatus();
+                    return;
+                }
+                Toast.makeText(MainActivity.this, R.string.off_requested, Toast.LENGTH_SHORT).show();
+                // Android applies it asynchronously: read the state again before claiming anything.
+                v.postDelayed(new Runnable() {
+                    @Override public void run() {
+                        refreshStatus();
+                        boolean stillOn = isBayanEnabled() || BayanService.isBound();
+                        if (stillOn && statusView != null) {
+                            statusView.setText(R.string.off_failed);
+                            statusView.setTextColor(getColor(R.color.warn));
+                            speakAloud(getString(R.string.off_failed));
+                        } else if (statusView != null) {
+                            speakAloud(getString(R.string.status_off));
+                        }
+                    }
+                }, 1200);
             }
         });
         addText(column, getString(R.string.on_off_note), 16f, getColor(R.color.text_muted), false);
@@ -1043,6 +1069,11 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         }
         if (turnOnButton != null) {
             turnOnButton.setText(on ? R.string.open_settings_btn : R.string.turn_on);
+        }
+        if (turnOffButton != null) {
+            boolean bound = BayanService.isBound();
+            turnOffButton.setEnabled(bound);
+            turnOffButton.setText(bound ? R.string.turn_off : R.string.turn_off_unavailable);
         }
         if (otherReaderView != null) {
             otherReaderView.setVisibility(hasOtherScreenReader() ? View.VISIBLE : View.GONE);

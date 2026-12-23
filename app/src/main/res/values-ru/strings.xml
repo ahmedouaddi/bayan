@@ -219,4 +219,11 @@
     <string name="find_go">Найти</string>
     <string name="find_none">Ни один элемент не содержит %1$s.</string>
     <string name="action_menu_close">Закрыть</string>
+
+    <!-- Added in 1.7 -->
+    <string name="turn_off">Выключить Bayan</string>
+    <string name="turn_off_unavailable">Выключить Bayan (не запущен)</string>
+    <string name="off_requested">Android выключает Bayan.</string>
+    <string name="off_not_running">Bayan не запущен, выключать нечего.</string>
+    <string name="off_failed">Android по-прежнему считает Bayan включённым. Выключите его в настройках доступности.</string>
 </resources>
