@@ -6,7 +6,10 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
 import android.graphics.Typeface;
+import android.graphics.drawable.Icon;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -72,6 +75,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private TextView statusView;
     private TextView otherReaderView;
     private Button turnOnButton;
+    private TextView diagView;
 
     // Settings tab
     private Button engineButton;
@@ -257,14 +261,25 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 openAccessibilitySettings();
             }
         });
-        addText(column, getString(R.string.turn_off_hint), 16f, getColor(R.color.text_muted), false);
-        otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
-        addText(column, getString(R.string.restricted_hint), 16f, getColor(R.color.text_muted), false);
+        addButton(column, getString(R.string.check_service), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                checkService();
+            }
+        });
+        diagView = addText(column, getString(R.string.diag_idle), 17f, getColor(R.color.text), false);
+        addText(column, getString(R.string.phone_path), 17f, getColor(R.color.warn), false);
         addButton(column, getString(R.string.open_app_info), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 openAppInfo();
             }
         });
+        addButton(column, getString(R.string.shortcut_add), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                addShortcut();
+            }
+        });
+        addText(column, getString(R.string.turn_off_hint), 16f, getColor(R.color.text_muted), false);
+        otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
 
         addHeading(column, getString(R.string.try_heading));
         addButton(column, getString(R.string.try_button), new View.OnClickListener() {
@@ -755,6 +770,88 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 return insets;
             }
         });
+    }
+
+    // ---- does Android know about the service? -----------------------------------
+
+    private boolean isListed() {
+        try {
+            AccessibilityManager am = (AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
+            if (am == null) return false;
+            List<AccessibilityServiceInfo> installed = am.getInstalledAccessibilityServiceList();
+            if (installed == null) return false;
+            String pkg = getPackageName();
+            String cls = BayanService.class.getName();
+            for (AccessibilityServiceInfo info : installed) {
+                if (info == null || info.getResolveInfo() == null) continue;
+                ServiceInfo si = info.getResolveInfo().serviceInfo;
+                if (si != null && pkg.equals(si.packageName) && cls.equals(si.name)) return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    /** The three facts that tell us where Android is refusing to go. */
+    private void checkService() {
+        boolean listed = isListed();
+        boolean enabled = isBayanEnabled();
+        boolean bound = BayanService.connected;
+        String yes = getString(R.string.yes);
+        String no = getString(R.string.no);
+        String hint;
+        if (!listed) {
+            hint = getString(R.string.diag_not_listed);
+        } else if (!enabled) {
+            hint = getString(R.string.diag_listed_off);
+        } else if (!bound) {
+            hint = getString(R.string.diag_enabled_not_running);
+        } else {
+            hint = getString(R.string.diag_ok);
+        }
+        String text = getString(R.string.diag_listed, listed ? yes : no)
+                + "\n" + getString(R.string.diag_enabled, enabled ? yes : no)
+                + "\n" + getString(R.string.diag_bound, bound ? yes : no)
+                + "\n" + hint;
+        if (diagView != null) {
+            diagView.setText(text);
+            diagView.setTextColor(getColor(bound ? R.color.good : R.color.warn));
+        }
+        speakAloud(text);
+    }
+
+    /** Says it out loud through the preview voice, so it works before Bayan is on. */
+    private void speakAloud(String text) {
+        if (preview == null || !previewReady) {
+            startPreview();
+            return;
+        }
+        try {
+            preview.setSpeechRate(settings.rate() / 100f);
+            preview.setPitch(settings.pitch() / 100f);
+            applyPreviewLanguage();
+            preview.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bayan_diag");
+        } catch (Throwable ignored) {}
+    }
+
+    private void addShortcut() {
+        try {
+            ShortcutManager manager = (ShortcutManager) getSystemService(SHORTCUT_SERVICE);
+            if (manager == null || !manager.isRequestPinShortcutSupported()) {
+                Toast.makeText(this, R.string.shortcut_unsupported, Toast.LENGTH_LONG).show();
+                return;
+            }
+            ShortcutInfo shortcut = new ShortcutInfo.Builder(this, "bayan-turn-on")
+                    .setShortLabel(getString(R.string.shortcut_label))
+                    .setLongLabel(getString(R.string.shortcut_label_long))
+                    .setIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
+                    .setIntent(new Intent(this, AccessibilitySettingsActivity.class)
+                            .setAction(Intent.ACTION_VIEW))
+                    .build();
+            manager.requestPinShortcut(shortcut, null);
+            Toast.makeText(this, R.string.shortcut_asked, Toast.LENGTH_LONG).show();
+        } catch (Throwable t) {
+            Toast.makeText(this, R.string.shortcut_unsupported, Toast.LENGTH_LONG).show();
+        }
     }
 
     // ---- turning it on and off -------------------------------------------------

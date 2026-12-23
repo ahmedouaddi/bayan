@@ -164,4 +164,23 @@
     <string name="update_install_failed">La instalación no terminó.</string>
     <string name="update_source">Las actualizaciones vienen de la versión pública de Bayan en GitHub.</string>
     <string name="version_label">Versión %1$s</string>
+
+    <!-- Added in 1.2 -->
+    <string name="check_service">Comprobar el servicio</string>
+    <string name="diag_idle">Toca Comprobar el servicio para ver qué dice Android sobre Bayan.</string>
+    <string name="diag_listed">Android conoce el servicio: %1$s</string>
+    <string name="diag_enabled">Activado: %1$s</string>
+    <string name="diag_bound">En marcha ahora: %1$s</string>
+    <string name="diag_not_listed">Android no conoce el servicio en absoluto. Es un problema del paquete, no de los ajustes.</string>
+    <string name="diag_listed_off">Android conoce el servicio pero no está activado. Usa el botón de arriba y luego permite los ajustes restringidos en tu teléfono.</string>
+    <string name="diag_enabled_not_running">Está activado pero Android no lo ha iniciado. Desactívalo y vuelve a activarlo.</string>
+    <string name="diag_ok">Está activado y funcionando. Desliza el dedo por la pantalla para oírlo.</string>
+    <string name="yes">sí</string>
+    <string name="no">no</string>
+    <string name="phone_path">En tu teléfono: Ajustes, Apps, Bayan, tres puntos, Permitir ajustes restringidos. El interruptor aparece entonces en Accesibilidad, en Apps descargadas.</string>
+    <string name="shortcut_add">Añadir un acceso directo a la pantalla de inicio</string>
+    <string name="shortcut_asked">Confirma el acceso directo cuando el teléfono lo pida.</string>
+    <string name="shortcut_unsupported">Este teléfono no añade accesos directos desde dentro de una app.</string>
+    <string name="shortcut_label">Activar Bayan</string>
+    <string name="shortcut_label_long">Activar Bayan en los ajustes de accesibilidad</string>
 </resources>

@@ -164,4 +164,23 @@
     <string name="update_install_failed">Установка не завершилась.</string>
     <string name="update_source">Обновления берутся из публичного выпуска Bayan на GitHub.</string>
     <string name="version_label">Версия %1$s</string>
+
+    <!-- Added in 1.2 -->
+    <string name="check_service">Проверить службу</string>
+    <string name="diag_idle">Нажмите «Проверить службу», чтобы увидеть, что Android говорит о Bayan.</string>
+    <string name="diag_listed">Android знает о службе: %1$s</string>
+    <string name="diag_enabled">Включена: %1$s</string>
+    <string name="diag_bound">Работает сейчас: %1$s</string>
+    <string name="diag_not_listed">Android вообще не знает о службе. Это проблема пакета, а не настройки.</string>
+    <string name="diag_listed_off">Android знает о службе, но она не включена. Нажмите кнопку выше, затем разрешите ограниченные настройки на телефоне.</string>
+    <string name="diag_enabled_not_running">Служба включена, но Android её не запустил. Выключите и включите снова.</string>
+    <string name="diag_ok">Служба включена и работает. Проведите пальцем по экрану, чтобы услышать её.</string>
+    <string name="yes">да</string>
+    <string name="no">нет</string>
+    <string name="phone_path">На вашем телефоне: Настройки, Приложения, Bayan, три точки, Разрешить ограниченные настройки. После этого переключатель появится в разделе «Специальные возможности», в загруженных приложениях.</string>
+    <string name="shortcut_add">Добавить ярлык на главный экран</string>
+    <string name="shortcut_asked">Подтвердите ярлык, когда телефон попросит.</string>
+    <string name="shortcut_unsupported">Этот телефон не добавляет ярлыки из приложения.</string>
+    <string name="shortcut_label">Включить Bayan</string>
+    <string name="shortcut_label_long">Включить Bayan в специальных возможностях</string>
 </resources>

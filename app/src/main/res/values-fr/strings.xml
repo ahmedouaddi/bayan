@@ -164,4 +164,23 @@
     <string name="update_install_failed">L\'installation ne s\'est pas terminée.</string>
     <string name="update_source">Les mises à jour viennent de la version publique de Bayan sur GitHub.</string>
     <string name="version_label">Version %1$s</string>
+
+    <!-- Added in 1.2 -->
+    <string name="check_service">Vérifier le service</string>
+    <string name="diag_idle">Touchez Vérifier le service pour voir ce qu\'Android dit de Bayan.</string>
+    <string name="diag_listed">Android connaît le service : %1$s</string>
+    <string name="diag_enabled">Activé : %1$s</string>
+    <string name="diag_bound">En marche : %1$s</string>
+    <string name="diag_not_listed">Android ne connaît pas le service du tout. C\'est un problème de paquet, pas de réglage.</string>
+    <string name="diag_listed_off">Android connaît le service mais il n\'est pas activé. Utilisez le bouton ci-dessus, puis autorisez les paramètres restreints sur votre téléphone.</string>
+    <string name="diag_enabled_not_running">Il est activé mais Android ne l\'a pas démarré. Désactivez-le puis réactivez-le.</string>
+    <string name="diag_ok">Il est activé et en marche. Faites glisser un doigt sur l\'écran pour l\'entendre.</string>
+    <string name="yes">oui</string>
+    <string name="no">non</string>
+    <string name="phone_path">Sur votre téléphone : Réglages, Applis, Bayan, trois points, Autoriser les paramètres restreints. L\'interrupteur apparaît alors dans Accessibilité, sous Applis téléchargées.</string>
+    <string name="shortcut_add">Ajouter un raccourci à l\'écran d\'accueil</string>
+    <string name="shortcut_asked">Confirmez le raccourci quand le téléphone le demande.</string>
+    <string name="shortcut_unsupported">Ce téléphone n\'ajoute pas de raccourci depuis une appli.</string>
+    <string name="shortcut_label">Activer Bayan</string>
+    <string name="shortcut_label_long">Activer Bayan dans les réglages d\'accessibilité</string>
 </resources>

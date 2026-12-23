@@ -181,4 +181,23 @@
     <!-- Typing feedback -->
     <string name="key_space">space</string>
     <string name="key_deleted">deleted</string>
+
+    <!-- Added in 1.2 -->
+    <string name="check_service">Check the service</string>
+    <string name="diag_idle">Tap Check the service to see what Android says about Bayan.</string>
+    <string name="diag_listed">Android knows the service: %1$s</string>
+    <string name="diag_enabled">Switched on: %1$s</string>
+    <string name="diag_bound">Running now: %1$s</string>
+    <string name="diag_not_listed">Android does not know the service at all. That is a package problem, not a setting.</string>
+    <string name="diag_listed_off">Android knows the service but it is not switched on. Use the button above, then allow restricted settings on your phone.</string>
+    <string name="diag_enabled_not_running">It is switched on but Android has not started it. Turn it off and on again.</string>
+    <string name="diag_ok">It is on and running. Swipe around the screen to hear it.</string>
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+    <string name="phone_path">On your phone: Settings, Apps, Bayan, three dots, Allow restricted settings. The switch then appears in Accessibility, under Downloaded apps.</string>
+    <string name="shortcut_add">Add a home screen shortcut</string>
+    <string name="shortcut_asked">Confirm the shortcut when your phone asks.</string>
+    <string name="shortcut_unsupported">This phone will not add shortcuts from inside an app.</string>
+    <string name="shortcut_label">Turn on Bayan</string>
+    <string name="shortcut_label_long">Turn on Bayan in accessibility settings</string>
 </resources>

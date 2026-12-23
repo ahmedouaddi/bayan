@@ -4,7 +4,7 @@
 # The signing key is NOT in this repository. Point the script at it:
 #
 #   BAYAN_KEYSTORE=/path/to/bayan-release.jks BAYAN_KEYSTORE_PASS=... \
-#     bash tools/build-apk.sh Bayan-1.1.apk
+#     bash tools/build-apk.sh Bayan-1.2.apk
 #
 # Optional: ANDROID_SDK, VERSION_CODE, VERSION_NAME, BAYAN_KEY_ALIAS.
 set -e
@@ -14,9 +14,9 @@ SDK="${ANDROID_SDK:-/usr/lib/android-sdk}"
 BT="$SDK/build-tools/35.0.0"
 JAR="$SDK/platforms/android-35/android.jar"
 OUT="$ROOT/build"
-APK="${1:-$ROOT/Bayan-1.1.apk}"
-VERSION_CODE="${VERSION_CODE:-2}"
-VERSION_NAME="${VERSION_NAME:-1.1}"
+APK="${1:-$ROOT/Bayan-1.2.apk}"
+VERSION_CODE="${VERSION_CODE:-3}"
+VERSION_NAME="${VERSION_NAME:-1.2}"
 KEYSTORE="${BAYAN_KEYSTORE:?set BAYAN_KEYSTORE to the signing keystore}"
 KEY_ALIAS="${BAYAN_KEY_ALIAS:-bayan}"
 : "${BAYAN_KEYSTORE_PASS:?set BAYAN_KEYSTORE_PASS to the keystore password}"

@@ -1,11 +1,11 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "changelog": "The reader now actually turns on and reads: it asks Android for every accessibility event, for the views other apps mark as unimportant, and for multi-finger gestures, and the Settings page opens the Bayan page directly. New: a voice engine and voice picker, a different sound for every kind of move, copy, spell, word-by-word reading, jumping from heading to heading or link to link, where-am-I, and one gesture that silences everything. Four tabs along the bottom instead of one long screen, and the app updates itself.",
+  "versionCode": 3,
+  "versionName": "1.2",
+  "changelog": "A Check the service button on the Reader tab now says, in words, whether Android knows Bayan's service at all, whether it is switched on, and whether it is running, so a phone that hides the switch can be diagnosed in one tap. The Reader tab also gives the exact path for this phone (Settings, Apps, Bayan, three dots, Allow restricted settings) and has a button that puts a Turn on Bayan shortcut on the home screen, which opens Bayan's accessibility page directly.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.1/Bayan-1.1.apk",
-    "sha256": "ca4c3692369bdc90142bd3691ab06b13c1f38db7aba3025e56c7b757851600a3",
-    "size": 111402
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v1.2/Bayan-1.2.apk",
+    "sha256": "5c5492e84d56381953c893daa065bf6537b6bc34b1fbab931ec3e8d9fa73da72",
+    "size": 119594
   },
   "patches": []
 }

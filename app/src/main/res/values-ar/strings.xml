@@ -164,4 +164,23 @@
     <string name="update_install_failed">لم يكتمل التثبيت.</string>
     <string name="update_source">تأتي التحديثات من إصدار بيان العام على GitHub.</string>
     <string name="version_label">الإصدار %1$s</string>
+
+    <!-- Added in 1.2 -->
+    <string name="check_service">فحص الخدمة</string>
+    <string name="diag_idle">انقر فحص الخدمة لترى ما يقوله أندرويد عن بيان.</string>
+    <string name="diag_listed">أندرويد يعرف الخدمة: %1$s</string>
+    <string name="diag_enabled">مُشغَّلة: %1$s</string>
+    <string name="diag_bound">تعمل الآن: %1$s</string>
+    <string name="diag_not_listed">أندرويد لا يعرف الخدمة إطلاقاً. هذه مشكلة في الحزمة وليست في الإعدادات.</string>
+    <string name="diag_listed_off">أندرويد يعرف الخدمة لكنها غير مُشغَّلة. استخدم الزر أعلاه، ثم اسمح بالإعدادات المقيّدة على هاتفك.</string>
+    <string name="diag_enabled_not_running">مُشغَّلة لكن أندرويد لم يبدأها. أوقفها ثم شغّلها مرة أخرى.</string>
+    <string name="diag_ok">مُشغَّلة وتعمل. مرّر إصبعك على الشاشة لتسمعها.</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="phone_path">على هاتفك: الإعدادات، التطبيقات، بيان، النقاط الثلاث، السماح بالإعدادات المقيّدة. ثم يظهر المفتاح في إمكانية الوصول، تحت التطبيقات المنزّلة.</string>
+    <string name="shortcut_add">إضافة اختصار على الشاشة الرئيسية</string>
+    <string name="shortcut_asked">أكّد الاختصار عندما يسألك هاتفك.</string>
+    <string name="shortcut_unsupported">هذا الهاتف لا يضيف اختصارات من داخل التطبيق.</string>
+    <string name="shortcut_label">تشغيل بيان</string>
+    <string name="shortcut_label_long">تشغيل بيان في إعدادات إمكانية الوصول</string>
 </resources>
