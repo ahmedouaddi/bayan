@@ -9,7 +9,15 @@ import android.os.SystemClock;
 import android.view.Display;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import android.accessibilityservice.AccessibilityGestureEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+
+import com.ahmed.bayan.gestures.GestureManifold;
+import com.ahmed.bayan.gestures.GestureMatcher;
+import com.ahmed.bayan.port.Performance;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Owns the touch screen while Bayan is on, on Android 13 and later.
@@ -54,6 +62,13 @@ public final class TouchRouter {
     private TouchInteractionController controller;
     private Callback callback;
     private boolean running = false;
+
+    /**
+     * SandFly's gesture detector, ported whole. It decides what a touch is; the router hands it
+     * the motion events and does what it reports. When it is null (Android 12 and older) the
+     * older detection in handleWithoutDetector still runs.
+     */
+    private GestureManifold manifold;
 
     private long downAt = 0;
     private float downX = 0;
@@ -124,6 +139,7 @@ public final class TouchRouter {
             }
             callback = new Callback();
             controller.registerCallback(service.getMainExecutor(), callback);
+            startManifold();
             running = true;
             EventLog.add(service, "touch: router took the touch pipeline, state=" + stateText());
             requestExploration("start");
@@ -136,8 +152,76 @@ public final class TouchRouter {
         }
     }
 
+    /** Builds SandFly's detector with the gestures Bayan can act on. */
+    private void startManifold() {
+        try {
+            List<String> supported = new ArrayList<>();
+            for (Gestures.Spec spec : Gestures.ALL) supported.add(String.valueOf(spec.id));
+            manifold = new GestureManifold(
+                    service,
+                    new ManifoldListener(),
+                    new ManifoldConfig(),
+                    new SilentAnalytics(),
+                    Display.DEFAULT_DISPLAY,
+                    supported);
+            manifold.setMultiFingerGesturesEnabled(true);
+            EventLog.add(service, "touch: SandFly's gesture detector started with "
+                    + supported.size() + " gestures");
+        } catch (Throwable t) {
+            manifold = null;
+            EventLog.add(service, "touch: gesture detector failed to start: "
+                    + t.getClass().getSimpleName());
+        }
+    }
+
+    /** What the detector reports. */
+    private final class ManifoldListener implements GestureManifold.Listener {
+        @Override public void onGestureStarted(int gestureId) {
+            // Nothing to do until the gesture completes.
+        }
+
+        @Override public void onGestureCompleted(AccessibilityGestureEvent event) {
+            if (event == null) return;
+            int id = event.getGestureId();
+            if (TouchGuard.isLocked()) {
+                EventLog.add(service, "gesture " + id + " (" + Gestures.shapeName(id)
+                        + ") ignored, touch lock is on");
+                return;
+            }
+            if (id == GestureManifold.GESTURE_TOUCH_EXPLORE
+                    || id == GestureManifold.GESTURE_TAP_UP_TOUCH_EXPLORE) {
+                requestExploration("tap to explore");
+                return;
+            }
+            String action = Gestures.defaultActionFor(id);
+            EventLog.add(service, "gesture " + id + " (" + Gestures.shapeName(id) + ") -> " + action);
+            if (action != null && action.length() > 0) reader.runGestureAction(action);
+            requestExploration("after a gesture");
+        }
+
+        @Override public void onGestureCancelled(int gestureId) {
+            requestExploration("after a cancelled gesture");
+        }
+    }
+
+    /** The settings SandFly's detector asks for; Bayan keeps their defaults. */
+    private static final class ManifoldConfig implements GestureManifold.GestureConfigProvider {
+        @Override public boolean isGestureAssigned(int gestureId) {
+            return true;
+        }
+    }
+
+    /** Bayan has no analytics, so the detector's events go nowhere. */
+    private static final class SilentAnalytics implements GestureMatcher.AnalyticsEventLogger {
+        @Override public void logAnalyticsEvent(
+                com.ahmed.bayan.gestures.GestureAnalyticsEvent analyticsEvent) {
+            // No analytics.
+        }
+    }
+
     public void stop() {
         running = false;
+        manifold = null;
         main.removeCallbacksAndMessages(null);
         try {
             if (controller != null && callback != null) controller.unregisterCallback(callback);
@@ -158,6 +242,25 @@ public final class TouchRouter {
 
     private void handle(MotionEvent event) {
         try {
+            if (manifold != null) {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    resetInteraction();
+                    touchStarted = true;
+                    downX = event.getX();
+                    downY = event.getY();
+                    delegated = isOwnApp();
+                    if (delegated) {
+                        try {
+                            controller.requestDelegating();
+                            EventLog.add(service, "touch: delegated inside Bayan's own screen");
+                        } catch (Throwable ignored) {}
+                        return;
+                    }
+                    if (TouchGuard.isLocked()) return;
+                }
+                manifold.onMotionEvent(Performance.EVENT_ID_UNTRACKED, event);
+                return;
+            }
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN: onDown(event); break;
                 case MotionEvent.ACTION_POINTER_DOWN:
