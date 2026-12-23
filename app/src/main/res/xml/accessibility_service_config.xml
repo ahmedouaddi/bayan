@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Bayan asks the system for.
+
+  accessibilityEventTypes: every event. A hand-written list is what stopped the
+  first version from reading focus changes, selections, announcements and new
+  windows, so it asks for all of them (typeAllMask).
+
+  accessibilityFlags: touch exploration mode (a finger on the screen is a hover),
+  the views other apps mark as not important, view ids, key events, the windows
+  on screen, the accessibility button, and multi-finger gestures. Without the
+  last one the three and four finger gestures never reach the service.
+
+  notificationTimeout 100ms: the system drops repeated events of the same type
+  from the same app inside that window; 50 was dropping hovers during a drag.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRequestTouchExplorationMode|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagRequestAccessibilityButton|flagRequestMultiFingerGestures"
+    android:accessibilityFeedbackType="feedbackSpoken|feedbackHaptic|feedbackAudible"
+    android:canRetrieveWindowContent="true"
+    android:canRequestTouchExplorationMode="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canPerformGestures="true"
+    android:notificationTimeout="100"
+    android:description="@string/service_description"
+    android:summary="@string/service_summary"
+    android:settingsActivity="com.ahmed.bayan.MainActivity"
+    android:isAccessibilityTool="true" />

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Bayan</string>
+    <string name="app_subtitle">Lecteur d’écran rapide pour Android</string>
+    <string name="status_on">Bayan est activé</string>
+    <string name="status_off">Bayan est désactivé</string>
+    <string name="turn_on">Activer Bayan</string>
+    <string name="open_settings_btn">Ouvrir les paramètres d’accessibilité</string>
+    <string name="turn_off_hint">Pour désactiver Bayan, ouvrez les paramètres d’accessibilité et désactivez Bayan. Vous pouvez aussi passer par la tuile Paramètres rapides.</string>
+    <string name="other_reader">Un autre lecteur d’écran est activé. Désactivez-le pour que les deux ne parlent pas en même temps.</string>
+    <string name="cannot_open_settings">Impossible d’ouvrir les paramètres d’accessibilité. Ouvrez Paramètres, puis Accessibilité.</string>
+
+    <string name="gestures_heading">Gestes</string>
+    <string name="g_explore_t">Explorer au toucher</string>
+    <string name="g_explore_d">Glissez un doigt sur l’écran pour entendre ce qui se trouve dessous.</string>
+    <string name="g_next_t">Suivant et précédent</string>
+    <string name="g_next_d">Balayez vers la droite pour l’élément suivant, vers la gauche pour le précédent.</string>
+    <string name="g_gran_t">Lettre, mot, ligne, paragraphe</string>
+    <string name="g_gran_d">Balayez vers le bas pour avancer d’un pas, vers le haut pour reculer. Balayer à trois doigts vers la gauche ou la droite change le pas.</string>
+    <string name="g_tap_t">Activer</string>
+    <string name="g_tap_d">Double-tapez n’importe où pour appuyer sur l’élément sélectionné. Double-tapez et maintenez pour un appui long.</string>
+    <string name="g_speech_t">Arrêter, reprendre, lire la suite</string>
+    <string name="g_speech_d">Un tapotement à deux doigts arrête ou reprend la parole. Deux tapotements à deux doigts lisent d’ici jusqu’à la fin. Un tapotement à trois doigts lit depuis le début.</string>
+    <string name="g_scroll_t">Défiler</string>
+    <string name="g_scroll_d">Balayer à deux doigts vers le haut ou le bas fait défiler l’écran. Vers la gauche ou la droite fait défiler horizontalement.</string>
+    <string name="g_go_t">Retour et accueil</string>
+    <string name="g_go_d">Balayer à trois doigts vers le haut revient en arrière. Vers le bas va à l’écran d’accueil.</string>
+    <string name="g_settings_t">Ouvrir ces paramètres</string>
+    <string name="g_settings_d">Trois tapotements à deux doigts ouvrent les paramètres de Bayan.</string>
+    <string name="g_button_t">Bouton d’accessibilité</string>
+    <string name="g_button_d">Si le bouton d’accessibilité est à l’écran, un appui dessus lit depuis le début.</string>
+
+    <string name="settings_heading">Paramètres</string>
+    <string name="sec_speech">Voix</string>
+    <string name="speech_rate">Vitesse de la voix</string>
+    <string name="speech_pitch">Hauteur de la voix</string>
+    <string name="speech_language">Langue de la voix</string>
+    <string name="test_voice">Tester la voix</string>
+    <string name="test_sentence">Voici comment Bayan parle.</string>
+    <string name="voice_not_ready">La voix démarre encore. Réessayez dans un instant.</string>
+
+    <string name="sec_sounds">Sons</string>
+    <string name="sounds_toggle">Sons de navigation</string>
+    <string name="sound_volume">Volume des sons</string>
+    <string name="vibrate_toggle">Vibrer en avançant</string>
+
+    <string name="sec_spoken">Ce qui est dit</string>
+    <string name="speak_roles">Dire le type d’élément, comme bouton ou case à cocher</string>
+    <string name="speak_hints">Dire les astuces, comme double-tapez pour activer</string>
+    <string name="speak_positions">Dire la position dans les listes, comme trois sur dix</string>
+    <string name="announce_windows">Annoncer quand l’écran change</string>
+
+    <string name="try_heading">Essayez</string>
+    <string name="try_button">Bouton de test</string>
+    <string name="try_checkbox">Case de test</string>
+    <string name="try_switch">Interrupteur de test</string>
+    <string name="try_text">Une ligne de texte à lire</string>
+    <string name="try_edit_hint">Champ de texte de test</string>
+    <string name="try_slider">Curseur de test</string>
+
+    <string name="about_heading">À propos</string>
+    <string name="about_text">Bayan 1.0 est un lecteur d’écran pour Android. Il lit à voix haute ce qui est affiché, passe d’un élément à l’autre quand vous balayez, et joue un son court au passage. Il fonctionne hors ligne. Aucun compte, aucune publicité, aucun pistage.</string>
+    <string name="about_dev">Développeur : Ahmed Ouaddi</string>
+
+    <string name="service_description">Bayan lit l’écran à voix haute. Touchez l’écran pour entendre ce qu’il y a sous votre doigt, balayez pour passer d’un élément à l’autre, et double-tapez pour ouvrir. Activez Bayan pour utiliser votre téléphone sans voir l’écran.</string>
+    <string name="service_summary">Lecteur d’écran rapide avec sons de navigation</string>
+    <string name="tile_label">Bayan</string>
+
+    <string name="role_button">bouton</string>
+    <string name="role_checkbox">case à cocher</string>
+    <string name="role_radio_button">bouton radio</string>
+    <string name="role_switch">interrupteur</string>
+    <string name="role_edit_box">champ de texte</string>
+    <string name="role_image">image</string>
+    <string name="role_slider">curseur</string>
+    <string name="role_progress_bar">barre de progression</string>
+    <string name="role_list">liste</string>
+    <string name="role_dropdown_list">liste déroulante</string>
+    <string name="role_web_view">page web</string>
+    <string name="role_tab">onglet</string>
+    <string name="role_date_picker">sélecteur de date</string>
+    <string name="role_time_picker">sélecteur d’heure</string>
+    <string name="role_rating_bar">barre de notation</string>
+    <string name="role_unlabelled">sans nom</string>
+
+    <string name="state_checked">coché</string>
+    <string name="state_not_checked">non coché</string>
+    <string name="state_selected">sélectionné</string>
+    <string name="state_disabled">désactivé</string>
+    <string name="state_heading">titre</string>
+    <string name="state_password">mot de passe</string>
+    <string name="hint_activate">double-tapez pour activer</string>
+    <string name="hint_edit">double-tapez pour modifier</string>
+    <string name="hint_long_press">double-tapez et maintenez pour plus d’options</string>
+    <string name="hint_scroll">deux doigts pour défiler</string>
+
+    <string name="position_of">%1$d sur %2$d</string>
+    <string name="position_row_col">ligne %1$d sur %2$d, colonne %3$d sur %4$d</string>
+    <string name="percent">%1$d pour cent</string>
+    <string name="dialog_word">Boîte de dialogue</string>
+    <string name="keyboard_word">Clavier</string>
+
+    <string name="gran_character">caractère</string>
+    <string name="gran_word">mot</string>
+    <string name="gran_line">ligne</string>
+    <string name="gran_paragraph">paragraphe</string>
+
+
+    <!-- Typing feedback -->
+    <string name="key_space">espace</string>
+    <string name="key_deleted">supprimé</string>
+
+    <!-- Added in 1.1 -->
+    <string name="tab_reader">Lecteur</string>
+    <string name="tab_gestures">Gestes</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="tab_about">À propos</string>
+    <string name="tab_selected">sélectionné</string>
+    <string name="restricted_hint">Si l\'interrupteur de Bayan est grisé dans les réglages, ouvrez Infos sur l\'appli, touchez les trois points, choisissez Autoriser les paramètres restreints, puis réessayez. Android fait cela aux applis installées hors magasin.</string>
+    <string name="open_app_info">Ouvrir Infos sur l\'appli</string>
+    <string name="speech_engine">Moteur vocal</string>
+    <string name="speech_voice">Voix</string>
+    <string name="engine_system">Par défaut du système</string>
+    <string name="engine_default_mark">celui qu\'Android utilise</string>
+    <string name="engine_dialog_title">Choisir le moteur vocal</string>
+    <string name="engine_missing">Le moteur vocal choisi n\'est pas sur ce téléphone. La voix du système est utilisée à la place.</string>
+    <string name="voice_default">Par défaut du moteur</string>
+    <string name="voice_none">Ce moteur n\'a aucune voix à choisir.</string>
+    <string name="voice_dialog_title">Choisir une voix</string>
+    <string name="kind_heading">titre</string>
+    <string name="kind_link">lien</string>
+    <string name="kind_list">liste</string>
+    <string name="kind_button">bouton</string>
+    <string name="kind_field">champ de texte</string>
+    <string name="kind_none">Rien de ce genre sur cet écran.</string>
+    <string name="kind_chosen">Aller à</string>
+    <string name="copied">Copié</string>
+    <string name="nothing_to_copy">Il n\'y a rien à copier ici.</string>
+    <string name="g_jump_t">Aller de titre en titre</string>
+    <string name="g_jump_d">Quatre doigts vers la droite ou la gauche vont au titre, lien, liste, bouton ou champ de texte suivant ou précédent. Deux tapes à quatre doigts changent le type visé.</string>
+    <string name="g_copy_t">Copier l\'élément courant</string>
+    <string name="g_copy_d">Deux tapes à trois doigts copient l\'élément courant dans le presse-papiers.</string>
+    <string name="g_spell_t">Épeler</string>
+    <string name="g_spell_d">Quatre doigts vers le haut lisent l\'élément lettre par lettre. Quatre doigts vers le bas le lisent mot par mot.</string>
+    <string name="g_position_t">Où suis-je</string>
+    <string name="g_position_d">Trois tapes à trois doigts disent votre position sur l\'écran et l\'élément courant.</string>
+    <string name="g_keys_t">Clavier physique</string>
+    <string name="g_keys_d">Les flèches passent d\'un élément à l\'autre et d\'un pas à l\'autre, Entrée active, Contrôle et Tab vont à l\'élément suivant du type choisi, et Contrôle et P disent où vous êtes.</string>
+    <string name="sec_update">Mises à jour</string>
+    <string name="update_idle">Bayan peut chercher une version plus récente et l\'installer pour vous.</string>
+    <string name="update_check">Chercher une mise à jour</string>
+    <string name="update_checking">Recherche d\'une mise à jour…</string>
+    <string name="update_up_to_date">Bayan est à jour (version %1$s).</string>
+    <string name="update_available">La version %1$s est prête à être téléchargée.</string>
+    <string name="update_download">Télécharger et installer</string>
+    <string name="update_downloading">Téléchargement…</string>
+    <string name="update_verifying">Vérification du téléchargement…</string>
+    <string name="update_failed">La mise à jour n\'a pas abouti : %1$s</string>
+    <string name="update_bad_file">Le téléchargement ne correspond pas au fichier du serveur. Rien n\'a été installé.</string>
+    <string name="update_install_permission">Autorisez Bayan à installer des applis, puis touchez Télécharger et installer.</string>
+    <string name="update_started">Android va vous demander de confirmer l\'installation.</string>
+    <string name="update_installed">Bayan est à jour.</string>
+    <string name="update_install_failed">L\'installation ne s\'est pas terminée.</string>
+    <string name="update_source">Les mises à jour viennent de la version publique de Bayan sur GitHub.</string>
+    <string name="version_label">Version %1$s</string>
+</resources>

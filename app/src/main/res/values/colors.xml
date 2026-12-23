@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="panel">#FF121212</color>
+    <color name="panel_hi">#FF1F1F1F</color>
+    <color name="text">#FFFFFFFF</color>
+    <color name="text_muted">#FFC7C7C7</color>
+    <color name="accent">#FFFFD54F</color>
+    <color name="good">#FF69F0AE</color>
+    <color name="warn">#FFFFAB40</color>
+    <color name="icon_background">#FF0B3B36</color>
+</resources>

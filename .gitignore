@@ -1,0 +1,11 @@
+# signing material never belongs in the repository
+*.jks
+*.keystore
+keystore.properties
+
+# build output
+build/
+.gradle/
+local.properties
+*.apk
+*.idsig

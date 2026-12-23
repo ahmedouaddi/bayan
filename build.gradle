@@ -1,0 +1,6 @@
+// Bayan - a fast screen reader for Android.
+// No third-party libraries: platform APIs only, which keeps the APK small and the
+// startup time low.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

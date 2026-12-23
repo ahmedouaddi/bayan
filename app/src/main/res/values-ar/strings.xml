@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">بيان</string>
+    <string name="app_subtitle">قارئ شاشة سريع لأندرويد</string>
+    <string name="status_on">بيان مُشغَّل</string>
+    <string name="status_off">بيان متوقف</string>
+    <string name="turn_on">تشغيل بيان</string>
+    <string name="open_settings_btn">فتح إعدادات إمكانية الوصول</string>
+    <string name="turn_off_hint">لإيقاف بيان مرة أخرى، افتح إعدادات إمكانية الوصول وأوقف بيان. يمكنك الوصول إلى الإعدادات أيضاً من بلاطة الإعدادات السريعة.</string>
+    <string name="other_reader">هناك قارئ شاشة آخر يعمل. أوقفه حتى لا يتحدث الاثنان في الوقت نفسه.</string>
+    <string name="cannot_open_settings">تعذّر فتح إعدادات إمكانية الوصول. افتح الإعدادات ثم إمكانية الوصول.</string>
+
+    <string name="gestures_heading">الإيماءات</string>
+    <string name="g_explore_t">التنقل باللمس</string>
+    <string name="g_explore_d">مرّر إصبعاً واحداً على الشاشة لتسمع ما تحته.</string>
+    <string name="g_next_t">التالي والسابق</string>
+    <string name="g_next_d">اسحب لليمين للعنصر التالي، واسحب لليسار للعنصر السابق.</string>
+    <string name="g_gran_t">حرف، كلمة، سطر، فقرة</string>
+    <string name="g_gran_d">اسحب لأسفل للتقدّم خطوة واحدة، ولأعلى للرجوع. سحب ثلاثة أصابع لليسار أو لليمين يغيّر حجم الخطوة.</string>
+    <string name="g_tap_t">التفعيل</string>
+    <string name="g_tap_d">انقر نقرة مزدوجة في أي مكان لضغط العنصر الذي أنت عليه. انقر نقرة مزدوجة واستمر للضغط المطوّل.</string>
+    <string name="g_speech_t">الإيقاف والاستئناف والمتابعة</string>
+    <string name="g_speech_d">نقرة بإصبعين توقف أو تستأنف الكلام. نقرتان بإصبعين تقرآن من هنا إلى النهاية. نقرة بثلاثة أصابع تقرأ من الأعلى.</string>
+    <string name="g_scroll_t">التمرير</string>
+    <string name="g_scroll_d">سحب إصبعين لأعلى أو لأسفل يمرّر الشاشة. سحبهما لليسار أو لليمين يمرّر أفقياً.</string>
+    <string name="g_go_t">الرجوع والشاشة الرئيسية</string>
+    <string name="g_go_d">سحب ثلاثة أصابع لأعلى يرجع للخلف. سحبها لأسفل يذهب إلى الشاشة الرئيسية.</string>
+    <string name="g_settings_t">فتح هذه الإعدادات</string>
+    <string name="g_settings_d">ثلاث نقرات بإصبعين تفتح إعدادات بيان.</string>
+    <string name="g_button_t">زر إمكانية الوصول</string>
+    <string name="g_button_d">إذا كان زر إمكانية الوصول ظاهراً على الشاشة، فإن النقر عليه يقرأ من الأعلى.</string>
+
+    <string name="settings_heading">الإعدادات</string>
+    <string name="sec_speech">الكلام</string>
+    <string name="speech_rate">سرعة الكلام</string>
+    <string name="speech_pitch">حدة الصوت</string>
+    <string name="speech_language">لغة الكلام</string>
+    <string name="test_voice">تجربة الصوت</string>
+    <string name="test_sentence">هكذا يبدو صوت بيان.</string>
+    <string name="voice_not_ready">الصوت لا يزال يستعد. حاول مرة أخرى بعد لحظة.</string>
+
+    <string name="sec_sounds">الأصوات</string>
+    <string name="sounds_toggle">أصوات التنقل</string>
+    <string name="sound_volume">مستوى الصوت</string>
+    <string name="vibrate_toggle">اهتزاز عند التنقل</string>
+
+    <string name="sec_spoken">ما يُقال</string>
+    <string name="speak_roles">قول نوع العنصر، مثل زر أو مربع اختيار</string>
+    <string name="speak_hints">قول التلميحات، مثل انقر نقرة مزدوجة للتفعيل</string>
+    <string name="speak_positions">قول الموضع في القوائم، مثل ثلاثة من عشرة</string>
+    <string name="announce_windows">الإعلان عند تغيّر الشاشة</string>
+
+    <string name="try_heading">جرّبه</string>
+    <string name="try_button">زر للاختبار</string>
+    <string name="try_checkbox">مربع اختيار للاختبار</string>
+    <string name="try_switch">مفتاح للاختبار</string>
+    <string name="try_text">سطر نص للقراءة بصوت عالٍ</string>
+    <string name="try_edit_hint">حقل كتابة للاختبار</string>
+    <string name="try_slider">شريط تمرير للاختبار</string>
+
+    <string name="about_heading">حول التطبيق</string>
+    <string name="about_text">بيان 1.0 قارئ شاشة لأندرويد. يقرأ بصوت عالٍ ما يظهر على الشاشة، وينتقل بين العناصر عند السحب، ويُصدر صوتاً قصيراً أثناء ذلك. يعمل دون إنترنت. لا توجد حسابات ولا إعلانات ولا تتبّع.</string>
+    <string name="about_dev">المطوّر: Ahmed Ouaddi</string>
+
+    <string name="service_description">يقرأ بيان الشاشة بصوت عالٍ. المس الشاشة لتسمع ما تحت إصبعك، واسحب للانتقال بين العناصر، وانقر نقرة مزدوجة للفتح. شغّل بيان لتستخدم هاتفك دون رؤية الشاشة.</string>
+    <string name="service_summary">قارئ شاشة سريع مع أصوات تنقل</string>
+    <string name="tile_label">بيان</string>
+
+    <string name="role_button">زر</string>
+    <string name="role_checkbox">مربع اختيار</string>
+    <string name="role_radio_button">زر اختيار</string>
+    <string name="role_switch">مفتاح</string>
+    <string name="role_edit_box">حقل كتابة</string>
+    <string name="role_image">صورة</string>
+    <string name="role_slider">شريط تمرير</string>
+    <string name="role_progress_bar">شريط تقدّم</string>
+    <string name="role_list">قائمة</string>
+    <string name="role_dropdown_list">قائمة منسدلة</string>
+    <string name="role_web_view">صفحة ويب</string>
+    <string name="role_tab">علامة تبويب</string>
+    <string name="role_date_picker">منتقي التاريخ</string>
+    <string name="role_time_picker">منتقي الوقت</string>
+    <string name="role_rating_bar">شريط تقييم</string>
+    <string name="role_unlabelled">بلا وصف</string>
+
+    <string name="state_checked">مُحدَّد</string>
+    <string name="state_not_checked">غير مُحدَّد</string>
+    <string name="state_selected">مُختار</string>
+    <string name="state_disabled">معطّل</string>
+    <string name="state_heading">عنوان</string>
+    <string name="state_password">كلمة مرور</string>
+    <string name="hint_activate">انقر نقرة مزدوجة للتفعيل</string>
+    <string name="hint_edit">انقر نقرة مزدوجة للكتابة</string>
+    <string name="hint_long_press">انقر نقرة مزدوجة واستمر لمزيد من الخيارات</string>
+    <string name="hint_scroll">إصبعان للتمرير</string>
+
+    <string name="position_of">%1$d من %2$d</string>
+    <string name="position_row_col">الصف %1$d من %2$d، العمود %3$d من %4$d</string>
+    <string name="percent">%1$d بالمئة</string>
+    <string name="dialog_word">مربع حوار</string>
+    <string name="keyboard_word">لوحة المفاتيح</string>
+
+    <string name="gran_character">حرف</string>
+    <string name="gran_word">كلمة</string>
+    <string name="gran_line">سطر</string>
+    <string name="gran_paragraph">فقرة</string>
+
+
+    <!-- Typing feedback -->
+    <string name="key_space">مسافة</string>
+    <string name="key_deleted">تم الحذف</string>
+
+    <!-- Added in 1.1 -->
+    <string name="tab_reader">القارئ</string>
+    <string name="tab_gestures">الإيماءات</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="tab_about">حول</string>
+    <string name="tab_selected">محدد</string>
+    <string name="restricted_hint">إذا كان مفتاح بيان باهتاً في الإعدادات، افتح معلومات التطبيق، وانقر النقاط الثلاث، واختر السماح بالإعدادات المقيّدة، ثم حاول مرة أخرى. يفعل أندرويد هذا مع التطبيقات المثبّتة من خارج المتجر.</string>
+    <string name="open_app_info">فتح معلومات التطبيق</string>
+    <string name="speech_engine">محرّك الصوت</string>
+    <string name="speech_voice">الصوت</string>
+    <string name="engine_system">الافتراضي في النظام</string>
+    <string name="engine_default_mark">الذي يستخدمه أندرويد</string>
+    <string name="engine_dialog_title">اختر محرّك الصوت</string>
+    <string name="engine_missing">محرّك الصوت الذي اخترته غير موجود على هذا الهاتف. سيُستخدم صوت النظام بدلاً منه.</string>
+    <string name="voice_default">الافتراضي في المحرّك</string>
+    <string name="voice_none">لا يوجد في هذا المحرّك أصوات للاختيار.</string>
+    <string name="voice_dialog_title">اختر صوتاً</string>
+    <string name="kind_heading">عنوان</string>
+    <string name="kind_link">رابط</string>
+    <string name="kind_list">قائمة</string>
+    <string name="kind_button">زر</string>
+    <string name="kind_field">حقل نص</string>
+    <string name="kind_none">لا يوجد شيء من هذا النوع على هذه الشاشة.</string>
+    <string name="kind_chosen">الانتقال إلى</string>
+    <string name="copied">تم النسخ</string>
+    <string name="nothing_to_copy">لا يوجد شيء لنسخه هنا.</string>
+    <string name="g_jump_t">الانتقال من عنوان إلى عنوان</string>
+    <string name="g_jump_d">سحب أربعة أصابع لليمين أو لليسار ينقلك إلى العنوان أو الرابط أو القائمة أو الزر أو حقل النص التالي أو السابق. نقرتان بأربعة أصابع تغيّران نوع العنصر الذي تنتقل إليه.</string>
+    <string name="g_copy_t">نسخ ما أنت عليه</string>
+    <string name="g_copy_d">نقرتان بثلاثة أصابع تنسخان العنصر الحالي إلى الحافظة.</string>
+    <string name="g_spell_t">تهجئته</string>
+    <string name="g_spell_d">سحب أربعة أصابع لأعلى يقرأ العنصر الحالي حرفاً حرفاً. سحبها لأسفل يقرأه كلمة كلمة.</string>
+    <string name="g_position_t">أين أنا</string>
+    <string name="g_position_d">ثلاث نقرات بثلاثة أصابع تقول موضعك على الشاشة وما أنت عليه.</string>
+    <string name="g_keys_t">لوحة المفاتيح</string>
+    <string name="g_keys_d">أسهم لوحة المفاتيح تنقل بين العناصر وبين الخطوات، وEnter يفعّل، وControl مع Tab ينتقلان إلى العنصر التالي من النوع المختار، وControl مع P يقول موضعك.</string>
+    <string name="sec_update">التحديثات</string>
+    <string name="update_idle">يستطيع بيان البحث عن إصدار أحدث وتثبيته لك.</string>
+    <string name="update_check">البحث عن تحديث</string>
+    <string name="update_checking">يجري البحث عن تحديث…</string>
+    <string name="update_up_to_date">بيان محدَّث (الإصدار %1$s).</string>
+    <string name="update_available">الإصدار %1$s جاهز للتنزيل.</string>
+    <string name="update_download">تنزيل وتثبيت</string>
+    <string name="update_downloading">جارٍ التنزيل…</string>
+    <string name="update_verifying">التحقق من التنزيل…</string>
+    <string name="update_failed">لم يكتمل التحديث: %1$s</string>
+    <string name="update_bad_file">التنزيل لا يطابق الملف على الخادم. لم يُثبَّت شيء.</string>
+    <string name="update_install_permission">اسمح لبيان بتثبيت التطبيقات، ثم انقر تنزيل وتثبيت مرة أخرى.</string>
+    <string name="update_started">سيطلب منك أندرويد تأكيد التثبيت.</string>
+    <string name="update_installed">تم تحديث بيان.</string>
+    <string name="update_install_failed">لم يكتمل التثبيت.</string>
+    <string name="update_source">تأتي التحديثات من إصدار بيان العام على GitHub.</string>
+    <string name="version_label">الإصدار %1$s</string>
+</resources>

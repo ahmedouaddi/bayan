@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App -->
+    <string name="app_name">Bayan</string>
+    <string name="app_subtitle">Fast screen reader for Android</string>
+    <string name="status_on">Bayan is turned on</string>
+    <string name="status_off">Bayan is off</string>
+    <string name="turn_on">Turn on Bayan</string>
+    <string name="open_settings_btn">Open accessibility settings</string>
+    <string name="turn_off_hint">To turn Bayan off again, open Accessibility settings and switch Bayan off. You can also reach the settings from the Quick Settings tile.</string>
+    <string name="other_reader">Another screen reader is on. Turn it off, so the two do not speak over each other.</string>
+    <string name="cannot_open_settings">Could not open accessibility settings. Open Settings, then Accessibility.</string>
+    <string name="restricted_hint">If the Bayan switch is greyed out in Settings, open App info, tap the three dots, choose Allow restricted settings, then try again. Android does this to apps installed outside a store.</string>
+    <string name="open_app_info">Open App info</string>
+
+    <!-- Tabs -->
+    <string name="tab_reader">Reader</string>
+    <string name="tab_gestures">Gestures</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_about">About</string>
+    <string name="tab_selected">selected</string>
+
+    <!-- Gestures -->
+    <string name="gestures_heading">Gestures</string>
+    <string name="g_explore_t">Explore by touch</string>
+    <string name="g_explore_d">Drag one finger around the screen to hear what is under it.</string>
+    <string name="g_next_t">Next and previous</string>
+    <string name="g_next_d">Swipe right for the next item, swipe left for the previous one.</string>
+    <string name="g_gran_t">Letter, word, line, paragraph</string>
+    <string name="g_gran_d">Swipe down to go forward one step and swipe up to go back. Three fingers swiped left or right change the step.</string>
+    <string name="g_tap_t">Activate</string>
+    <string name="g_tap_d">Double tap anywhere to press the item you are on. Double tap and hold for a long press.</string>
+    <string name="g_speech_t">Stop, resume, read on</string>
+    <string name="g_speech_d">Two fingers tapped once stop every sound at once. Two fingers tapped again read the last item again. Two fingers tapped twice read from here to the end. Three fingers tapped once read from the top.</string>
+    <string name="g_scroll_t">Scroll</string>
+    <string name="g_scroll_d">Two fingers swiped up or down scroll the screen. Two fingers swiped left or right scroll sideways.</string>
+    <string name="g_jump_t">Jump from heading to heading</string>
+    <string name="g_jump_d">Four fingers swiped right or left go to the next or previous heading, link, list, button or text field. Four fingers tapped twice change which of those it jumps to.</string>
+    <string name="g_copy_t">Copy what you are on</string>
+    <string name="g_copy_d">Three fingers tapped twice copy the current item to the clipboard.</string>
+    <string name="g_spell_t">Spell it out</string>
+    <string name="g_spell_d">Four fingers swiped up read the current item letter by letter. Four fingers swiped down read it word by word.</string>
+    <string name="g_position_t">Where am I</string>
+    <string name="g_position_d">Three fingers tapped three times say your position on the screen and what you are on.</string>
+    <string name="g_go_t">Back and home</string>
+    <string name="g_go_d">Three fingers swiped up go back. Three fingers swiped down go to the home screen. Four fingers tapped once open the recent apps.</string>
+    <string name="g_settings_t">Open these settings</string>
+    <string name="g_settings_d">Two fingers tapped three times open the Bayan settings.</string>
+    <string name="g_button_t">Accessibility button</string>
+    <string name="g_button_d">If the accessibility button is on your screen, tapping it reads from the top.</string>
+    <string name="g_keys_t">Hardware keyboard</string>
+    <string name="g_keys_d">The arrow keys move from item to item and between steps, Enter activates, Control and Tab jump to the next item of the chosen kind, and Control and P say where you are.</string>
+
+    <!-- Settings -->
+    <string name="settings_heading">Settings</string>
+    <string name="sec_speech">Speech</string>
+    <string name="speech_rate">Speech rate</string>
+    <string name="speech_pitch">Voice pitch</string>
+    <string name="speech_language">Speech language</string>
+    <string name="speech_engine">Voice engine</string>
+    <string name="speech_voice">Voice</string>
+    <string name="engine_system">System default</string>
+    <string name="engine_default_mark">the one Android uses</string>
+    <string name="engine_dialog_title">Choose the voice engine</string>
+    <string name="engine_missing">The voice engine you chose is not on this phone. Using the system voice instead.</string>
+    <string name="voice_default">Engine default</string>
+    <string name="voice_none">This engine has no voices to choose from.</string>
+    <string name="voice_dialog_title">Choose a voice</string>
+    <string name="language_system" translatable="false">System language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_russian" translatable="false">Русский</string>
+    <string name="test_voice">Test the voice</string>
+    <string name="test_sentence">This is how Bayan sounds.</string>
+    <string name="voice_not_ready">The voice is still starting. Try again in a moment.</string>
+
+    <string name="sec_sounds">Sounds</string>
+    <string name="sounds_toggle">Navigation sounds</string>
+    <string name="sound_volume">Sound volume</string>
+    <string name="vibrate_toggle">Vibrate when moving</string>
+
+    <string name="sec_spoken">What is spoken</string>
+    <string name="speak_roles">Speak the item type, like button or checkbox</string>
+    <string name="speak_hints">Speak hints, like double tap to activate</string>
+    <string name="speak_positions">Speak position in lists, like three of ten</string>
+    <string name="announce_windows">Announce when the screen changes</string>
+
+    <!-- Try it -->
+    <string name="try_heading">Try it</string>
+    <string name="try_button">Test button</string>
+    <string name="try_checkbox">Test checkbox</string>
+    <string name="try_switch">Test switch</string>
+    <string name="try_text">A line of text to read aloud</string>
+    <string name="try_edit_hint">Test edit box</string>
+    <string name="try_slider">Test slider</string>
+
+    <!-- Kinds of item -->
+    <string name="kind_heading">heading</string>
+    <string name="kind_link">link</string>
+    <string name="kind_list">list</string>
+    <string name="kind_button">button</string>
+    <string name="kind_field">text field</string>
+    <string name="kind_none">Nothing like that on this screen.</string>
+    <string name="kind_chosen">Jumping to</string>
+    <string name="copied">Copied</string>
+    <string name="nothing_to_copy">There is nothing to copy here.</string>
+
+    <!-- About and updates -->
+    <string name="about_heading">About</string>
+    <string name="about_text">Bayan is a screen reader for Android. It reads aloud what is on the screen, moves from item to item when you swipe, and plays a short sound for every kind of move. It works offline. There are no accounts, no ads and no tracking.</string>
+    <string name="about_dev">Developer: Ahmed Ouaddi</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="sec_update">Updates</string>
+    <string name="update_idle">Bayan can check for a newer version and install it for you.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">Bayan is up to date (version %1$s).</string>
+    <string name="update_available">Version %1$s is ready to download.</string>
+    <string name="update_download">Download and install</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_verifying">Checking the download…</string>
+    <string name="update_failed">The update did not go through: %1$s</string>
+    <string name="update_bad_file">The download did not match the file on the server. Nothing was installed.</string>
+    <string name="update_install_permission">Allow Bayan to install apps, then tap Download and install again.</string>
+    <string name="update_started">Android will ask you to confirm the install.</string>
+    <string name="update_installed">Bayan is updated.</string>
+    <string name="update_install_failed">The install did not finish.</string>
+    <string name="update_source">Updates come from the public Bayan release on GitHub.</string>
+
+    <!-- Accessibility service -->
+    <string name="service_description">Bayan reads the screen out loud. Touch the screen to hear what is under your finger, swipe to move from item to item, and double tap to open. Turn Bayan on to use your phone without seeing the screen.</string>
+    <string name="service_summary">Fast screen reader with navigation sounds</string>
+    <string name="tile_label">Bayan</string>
+
+    <!-- Spoken roles -->
+    <string name="role_button">button</string>
+    <string name="role_checkbox">checkbox</string>
+    <string name="role_radio_button">radio button</string>
+    <string name="role_switch">switch</string>
+    <string name="role_edit_box">edit box</string>
+    <string name="role_image">image</string>
+    <string name="role_slider">slider</string>
+    <string name="role_progress_bar">progress bar</string>
+    <string name="role_list">list</string>
+    <string name="role_dropdown_list">drop-down list</string>
+    <string name="role_web_view">web page</string>
+    <string name="role_tab">tab</string>
+    <string name="role_date_picker">date picker</string>
+    <string name="role_time_picker">time picker</string>
+    <string name="role_rating_bar">rating bar</string>
+    <string name="role_unlabelled">unlabelled</string>
+
+    <!-- Spoken states and hints -->
+    <string name="state_checked">checked</string>
+    <string name="state_not_checked">not checked</string>
+    <string name="state_selected">selected</string>
+    <string name="state_disabled">disabled</string>
+    <string name="state_heading">heading</string>
+    <string name="state_password">password</string>
+    <string name="hint_activate">double tap to activate</string>
+    <string name="hint_edit">double tap to edit</string>
+    <string name="hint_long_press">double tap and hold for more options</string>
+    <string name="hint_scroll">two fingers to scroll</string>
+
+    <!-- Numbers and windows -->
+    <string name="position_of">%1$d of %2$d</string>
+    <string name="position_row_col">row %1$d of %2$d, column %3$d of %4$d</string>
+    <string name="percent">%1$d percent</string>
+    <string name="dialog_word">Dialog</string>
+    <string name="keyboard_word">Keyboard</string>
+
+    <!-- Granularity -->
+    <string name="gran_character">character</string>
+    <string name="gran_word">word</string>
+    <string name="gran_line">line</string>
+    <string name="gran_paragraph">paragraph</string>
+
+    <!-- Typing feedback -->
+    <string name="key_space">space</string>
+    <string name="key_deleted">deleted</string>
+</resources>

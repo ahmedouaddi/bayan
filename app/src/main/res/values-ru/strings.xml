@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Bayan</string>
+    <string name="app_subtitle">Быстрый экранный чтец для Android</string>
+    <string name="status_on">Bayan включён</string>
+    <string name="status_off">Bayan выключен</string>
+    <string name="turn_on">Включить Bayan</string>
+    <string name="open_settings_btn">Открыть настройки специальных возможностей</string>
+    <string name="turn_off_hint">Чтобы выключить Bayan, откройте настройки специальных возможностей и выключите Bayan. Туда же можно попасть через плитку быстрых настроек.</string>
+    <string name="other_reader">Включён другой экранный чтец. Выключите его, чтобы они не говорили одновременно.</string>
+    <string name="cannot_open_settings">Не удалось открыть настройки специальных возможностей. Откройте «Настройки», затем «Специальные возможности».</string>
+
+    <string name="gestures_heading">Жесты</string>
+    <string name="g_explore_t">Исследование касанием</string>
+    <string name="g_explore_d">Проведите одним пальцем по экрану, чтобы услышать то, что под ним.</string>
+    <string name="g_next_t">Следующий и предыдущий</string>
+    <string name="g_next_d">Смахните вправо — следующий элемент, влево — предыдущий.</string>
+    <string name="g_gran_t">Буква, слово, строка, абзац</string>
+    <string name="g_gran_d">Смахните вниз — на шаг вперёд, вверх — назад. Смахивание тремя пальцами влево или вправо меняет шаг.</string>
+    <string name="g_tap_t">Активировать</string>
+    <string name="g_tap_d">Двойное касание в любом месте нажимает выбранный элемент. Двойное касание с удержанием — долгое нажатие.</string>
+    <string name="g_speech_t">Стоп, продолжить, читать дальше</string>
+    <string name="g_speech_d">Одно касание двумя пальцами останавливает или возобновляет речь. Два касания двумя пальцами читают отсюда до конца. Одно касание тремя пальцами читает с самого начала.</string>
+    <string name="g_scroll_t">Прокрутка</string>
+    <string name="g_scroll_d">Смахивание двумя пальцами вверх или вниз прокручивает экран. Влево или вправо — по горизонтали.</string>
+    <string name="g_go_t">Назад и домой</string>
+    <string name="g_go_d">Смахивание тремя пальцами вверх — назад. Вниз — на главный экран.</string>
+    <string name="g_settings_t">Открыть эти настройки</string>
+    <string name="g_settings_d">Три касания двумя пальцами открывают настройки Bayan.</string>
+    <string name="g_button_t">Кнопка спец. возможностей</string>
+    <string name="g_button_d">Если на экране есть кнопка специальных возможностей, нажатие на неё читает с начала.</string>
+
+    <string name="settings_heading">Настройки</string>
+    <string name="sec_speech">Речь</string>
+    <string name="speech_rate">Скорость речи</string>
+    <string name="speech_pitch">Высота голоса</string>
+    <string name="speech_language">Язык речи</string>
+    <string name="test_voice">Проверить голос</string>
+    <string name="test_sentence">Так звучит Bayan.</string>
+    <string name="voice_not_ready">Голос ещё запускается. Попробуйте чуть позже.</string>
+
+    <string name="sec_sounds">Звуки</string>
+    <string name="sounds_toggle">Звуки навигации</string>
+    <string name="sound_volume">Громкость звуков</string>
+    <string name="vibrate_toggle">Вибрация при переходе</string>
+
+    <string name="sec_spoken">Что произносится</string>
+    <string name="speak_roles">Называть тип элемента: кнопка, флажок и т. д.</string>
+    <string name="speak_hints">Произносить подсказки, например «двойное касание для активации»</string>
+    <string name="speak_positions">Называть позицию в списках, например «три из десяти»</string>
+    <string name="announce_windows">Сообщать, когда меняется экран</string>
+
+    <string name="try_heading">Попробуйте</string>
+    <string name="try_button">Тестовая кнопка</string>
+    <string name="try_checkbox">Тестовый флажок</string>
+    <string name="try_switch">Тестовый переключатель</string>
+    <string name="try_text">Строка текста для чтения</string>
+    <string name="try_edit_hint">Тестовое поле ввода</string>
+    <string name="try_slider">Тестовый ползунок</string>
+
+    <string name="about_heading">О программе</string>
+    <string name="about_text">Bayan 1.0 — экранный чтец для Android. Он читает вслух то, что на экране, переходит от элемента к элементу при смахивании и подаёт короткий звук. Работает без интернета. Ни учётных записей, ни рекламы, ни слежки.</string>
+    <string name="about_dev">Разработчик: Ahmed Ouaddi</string>
+
+    <string name="service_description">Bayan читает экран вслух. Коснитесь экрана, чтобы услышать, что под пальцем, смахните, чтобы перейти к следующему элементу, двойное касание — открыть. Включите Bayan, чтобы пользоваться телефоном не видя экрана.</string>
+    <string name="service_summary">Быстрый экранный чтец со звуками навигации</string>
+    <string name="tile_label">Bayan</string>
+
+    <string name="role_button">кнопка</string>
+    <string name="role_checkbox">флажок</string>
+    <string name="role_radio_button">переключатель</string>
+    <string name="role_switch">переключатель</string>
+    <string name="role_edit_box">поле ввода</string>
+    <string name="role_image">изображение</string>
+    <string name="role_slider">ползунок</string>
+    <string name="role_progress_bar">индикатор выполнения</string>
+    <string name="role_list">список</string>
+    <string name="role_dropdown_list">раскрывающийся список</string>
+    <string name="role_web_view">веб-страница</string>
+    <string name="role_tab">вкладка</string>
+    <string name="role_date_picker">выбор даты</string>
+    <string name="role_time_picker">выбор времени</string>
+    <string name="role_rating_bar">шкала оценки</string>
+    <string name="role_unlabelled">без названия</string>
+
+    <string name="state_checked">отмечен</string>
+    <string name="state_not_checked">не отмечен</string>
+    <string name="state_selected">выбран</string>
+    <string name="state_disabled">недоступен</string>
+    <string name="state_heading">заголовок</string>
+    <string name="state_password">пароль</string>
+    <string name="hint_activate">двойное касание для активации</string>
+    <string name="hint_edit">двойное касание для ввода</string>
+    <string name="hint_long_press">двойное касание с удержанием для других действий</string>
+    <string name="hint_scroll">два пальца для прокрутки</string>
+
+    <string name="position_of">%1$d из %2$d</string>
+    <string name="position_row_col">строка %1$d из %2$d, столбец %3$d из %4$d</string>
+    <string name="percent">%1$d процентов</string>
+    <string name="dialog_word">Диалог</string>
+    <string name="keyboard_word">Клавиатура</string>
+
+    <string name="gran_character">символ</string>
+    <string name="gran_word">слово</string>
+    <string name="gran_line">строка</string>
+    <string name="gran_paragraph">абзац</string>
+
+
+    <!-- Typing feedback -->
+    <string name="key_space">пробел</string>
+    <string name="key_deleted">удалено</string>
+
+    <!-- Added in 1.1 -->
+    <string name="tab_reader">Чтение</string>
+    <string name="tab_gestures">Жесты</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="tab_about">О программе</string>
+    <string name="tab_selected">выбрано</string>
+    <string name="restricted_hint">Если переключатель Bayan в настройках серый, откройте «О приложении», нажмите три точки, выберите «Разрешить ограниченные настройки» и попробуйте снова. Так Android поступает с приложениями, установленными не из магазина.</string>
+    <string name="open_app_info">Открыть сведения о приложении</string>
+    <string name="speech_engine">Речевой движок</string>
+    <string name="speech_voice">Голос</string>
+    <string name="engine_system">Системный по умолчанию</string>
+    <string name="engine_default_mark">тот, что использует Android</string>
+    <string name="engine_dialog_title">Выберите речевой движок</string>
+    <string name="engine_missing">Выбранного речевого движка нет на этом телефоне. Используется системный голос.</string>
+    <string name="voice_default">По умолчанию в движке</string>
+    <string name="voice_none">В этом движке нет голосов для выбора.</string>
+    <string name="voice_dialog_title">Выберите голос</string>
+    <string name="kind_heading">заголовок</string>
+    <string name="kind_link">ссылка</string>
+    <string name="kind_list">список</string>
+    <string name="kind_button">кнопка</string>
+    <string name="kind_field">поле ввода</string>
+    <string name="kind_none">На этом экране такого нет.</string>
+    <string name="kind_chosen">Переход к</string>
+    <string name="copied">Скопировано</string>
+    <string name="nothing_to_copy">Здесь нечего копировать.</string>
+    <string name="g_jump_t">Переход от заголовка к заголовку</string>
+    <string name="g_jump_d">Четыре пальца вправо или влево переводят к следующему или предыдущему заголовку, ссылке, списку, кнопке или полю ввода. Два касания четырьмя пальцами меняют тип перехода.</string>
+    <string name="g_copy_t">Скопировать текущий элемент</string>
+    <string name="g_copy_d">Два касания тремя пальцами копируют текущий элемент в буфер обмена.</string>
+    <string name="g_spell_t">Произнести по буквам</string>
+    <string name="g_spell_d">Четыре пальца вверх читают текущий элемент по буквам. Четыре пальца вниз читают его по словам.</string>
+    <string name="g_position_t">Где я</string>
+    <string name="g_position_d">Три касания тремя пальцами сообщают ваше место на экране и текущий элемент.</string>
+    <string name="g_keys_t">Аппаратная клавиатура</string>
+    <string name="g_keys_d">Стрелки переходят между элементами и шагами, Enter нажимает, Control и Tab ведут к следующему элементу выбранного типа, Control и P сообщают, где вы.</string>
+    <string name="sec_update">Обновления</string>
+    <string name="update_idle">Bayan может проверить новую версию и установить её за вас.</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверка обновлений…</string>
+    <string name="update_up_to_date">Bayan обновлён (версия %1$s).</string>
+    <string name="update_available">Версия %1$s готова к загрузке.</string>
+    <string name="update_download">Скачать и установить</string>
+    <string name="update_downloading">Загрузка…</string>
+    <string name="update_verifying">Проверка загрузки…</string>
+    <string name="update_failed">Обновление не удалось: %1$s</string>
+    <string name="update_bad_file">Загруженный файл не совпадает с файлом на сервере. Ничего не установлено.</string>
+    <string name="update_install_permission">Разрешите Bayan устанавливать приложения и нажмите «Скачать и установить» ещё раз.</string>
+    <string name="update_started">Android попросит подтвердить установку.</string>
+    <string name="update_installed">Bayan обновлён.</string>
+    <string name="update_install_failed">Установка не завершилась.</string>
+    <string name="update_source">Обновления берутся из публичного выпуска Bayan на GitHub.</string>
+    <string name="version_label">Версия %1$s</string>
+</resources>
