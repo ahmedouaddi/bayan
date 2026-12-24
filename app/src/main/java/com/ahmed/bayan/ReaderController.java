@@ -748,7 +748,8 @@ public final class ReaderController implements Speech.Listener, TouchRouter.Read
                         + ") is set to none, consumed");
                 return true;
             }
-            action = Gestures.defaultActionFor(gestureId);
+            action = com.ahmed.bayan.gestures.GestureDefaults.actionFor(gestureId);
+            if (action == null) action = Gestures.defaultActionFor(gestureId);
             EventLog.add(service, "gesture " + gestureId + " (" + Gestures.shapeName(gestureId)
                     + ") had no action, ran the default " + action);
         }

@@ -193,7 +193,8 @@ public final class TouchRouter {
                 requestExploration("tap to explore");
                 return;
             }
-            String action = Gestures.defaultActionFor(id);
+            String action = com.ahmed.bayan.gestures.GestureDefaults.actionFor(id);
+            if (action == null) action = Gestures.defaultActionFor(id);
             EventLog.add(service, "gesture " + id + " (" + Gestures.shapeName(id) + ") -> " + action);
             if (action != null && action.length() > 0) reader.runGestureAction(action);
             requestExploration("after a gesture");
