@@ -1,11 +1,11 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
-  "changelog": "The settings are now six tabs across the top of the screen, in a bar that scrolls sideways so the names stay readable at any text size, instead of one long screen with a bar at the bottom. General holds only what is needed to use the reader: the on and off switch, the state line, Turn on Bayan, Turn off Bayan, touch lock and the notes about the system switch. Speech, Verbosity and Gestures keep what they had. Reading is now its own tab, so the reading controls are no longer at the bottom of the Gestures list. About and updates is a new tab, and it holds the service check, the diagnostic export, the app info button, the update check and download, the version and the attribution. Every tab is named for the screen reader when it is selected.",
+  "versionCode": 16,
+  "versionName": "2.5",
+  "changelog": "Bayan no longer asks Android for the floating accessibility button, and that request was the reason Android hid Bayan's own on/off switch and left only its shortcut. Android now lists Bayan the way it lists TalkBack: a switch to turn Bayan on or off, and a separate switch for the shortcut if you want one. Turning the shortcut off no longer turns Bayan off. The switch in the app reads the real state from Android every time the screen appears; turning it on opens Bayan's own page in Android settings, where the switch is, because only Android is allowed to start a reader; turning it off happens in the app at once.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.4/Bayan-2.4.apk",
-    "sha256": "b4a01509d1dd4ad3c08724aac48e7b623f3529104c5a5f1d9a3fabe2507c9316",
-    "size": 4856677
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.5/Bayan-2.5.apk",
+    "sha256": "baefa08348c5c5464e91920495557f4aa85a4b92aaee7453f14c9421e726e9c3",
+    "size": 4853313
   },
   "patches": []
 }

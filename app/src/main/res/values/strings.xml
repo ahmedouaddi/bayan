@@ -299,13 +299,7 @@
     <string name="tab_controls">Controls</string>
     <string name="switch_heading">On and off</string>
     <string name="switch_label">Bayan</string>
-    <string name="switch_explainer">This switch writes Android\'s own accessibility setting. It leaves every other reader exactly as it is.</string>
-    <string name="switch_unavailable">The switch needs one permission Android gives only to apps granted it by adb or Shizuku. Until then, use the button below to open Bayan\'s page in Settings.</string>
-    <string name="grant_permission">Grant the switch permission</string>
-    <string name="grant_no_shizuku">Shizuku is not running. Grant it once from a computer with: %1$s</string>
-    <string name="grant_requested">Allow Bayan in Shizuku, then tap Grant the switch permission again.</string>
-    <string name="grant_ok">The switch permission is granted.</string>
-    <string name="grant_failed">The permission did not land. Check that Shizuku is running and allowed.</string>
+    <string name="switch_explainer">This is Bayan\'s own switch. Turning it on opens Bayan\'s page in Android settings, because only Android is allowed to start a reader; the switch there is Bayan\'s. Turning it off happens here, at once, and leaves every other reader alone.</string>
     <string name="switch_on_done">Bayan is on.</string>
     <string name="switch_off_done">Bayan is off.</string>
     <string name="switch_failed">Android did not take the change. Use the button below to open Bayan\'s page in Settings.</string>

@@ -7,17 +7,24 @@
   windows, so it asks for all of them (typeAllMask).
 
   accessibilityFlags: the views other apps mark as not important, view ids, key
-  events, the windows on screen, and the accessibility button. Touch exploration
+  events and the windows on screen. Touch exploration
   and multi-finger gestures are deliberately NOT here: they are asked for at
   runtime in BayanService.applyServiceInfo, the way TalkBack does it, so they can
   be dropped again when the service stops. A static request cannot be taken back.
+
+  flagRequestAccessibilityButton is deliberately NOT requested, and must never come
+  back. From Android 11, a service that asks for the accessibility button is drawn
+  in Settings with no on/off switch at all: AccessibilityUtil.getAccessibilityServiceFragmentType
+  returns INVISIBLE_TOGGLE, InvisibleToggleAccessibilityServicePreferenceFragment hides
+  the switch, and the only way left to turn the service on is its shortcut. TalkBack
+  does not ask for the button, which is why TalkBack keeps both switches.
 
   notificationTimeout 100ms: the system drops repeated events of the same type
   from the same app inside that window; 50 was dropping hovers during a drag.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeAllMask"
-    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagRequestAccessibilityButton"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows"
     android:accessibilityFeedbackType="feedbackSpoken|feedbackHaptic|feedbackAudible"
     android:canRetrieveWindowContent="true"
     android:canRequestTouchExplorationMode="true"

@@ -972,8 +972,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
             switchView.setStateDescription(state);
         } catch (Throwable ignored) {}
         if (switchNote != null) {
-            switchNote.setText(getString(AccessibilityToggle.hasPermission(this)
-                    ? R.string.switch_explainer : R.string.switch_unavailable));
+            switchNote.setText(R.string.switch_explainer);
             switchNote.setVisibility(View.VISIBLE);
         }
     }
@@ -1067,43 +1066,34 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     }
 
     /**
-     * Opens Bayan's own page in Settings, where its service switch lives.
-     * The component is the service, not the app, so the page lands on Bayan.
+     * Opens Bayan's own page in Settings, where the service's switch lives.
+     *
+     * The component goes in as a STRING. Android's Settings reads this extra with
+     * getStringExtra, so a ComponentName object reads back as absent, Settings takes its
+     * "no component name" path, and the page that opens is the whole accessibility list
+     * instead of Bayan's own switch. That is why the switch felt like it did nothing.
      */
     private void openAccessibilitySettings() {
         android.content.ComponentName service =
                 new android.content.ComponentName(this, BayanService.class);
+        String flat = service.flattenToString();
 
         Intent details = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
-        details.putExtra(Intent.EXTRA_COMPONENT_NAME, service);
-
-        Intent list = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
-
-        boolean detailsResolves = resolves(details);
-        boolean listResolves = resolves(list);
-        EventLog.add(this, "turn on pressed: component=" + service.flattenToString()
-                + " detailsResolves=" + detailsResolves + " listResolves=" + listResolves);
-
-        if (detailsResolves) {
-            try {
-                startActivity(details);
-                return;
-            } catch (Throwable t) {
-                EventLog.add(this, "details intent threw " + t.getClass().getSimpleName());
-            }
-        }
+        details.putExtra(Intent.EXTRA_COMPONENT_NAME, flat);
         try {
-            startActivity(list);
+            startActivity(details);
+            EventLog.add(this, "turn on: opened Bayan's own page, component=" + flat);
+            return;
         } catch (Throwable t) {
+            EventLog.add(this, "turn on: details page failed, " + t.getClass().getSimpleName());
+        }
+
+        try {
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            EventLog.add(this, "turn on: details page unavailable, opened the accessibility list");
+        } catch (Throwable t) {
+            EventLog.add(this, "turn on: settings list failed, " + t.getClass().getSimpleName());
             Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private boolean resolves(Intent intent) {
-        try {
-            return intent.resolveActivity(getPackageManager()) != null;
-        } catch (Throwable t) {
-            return false;
         }
     }
 

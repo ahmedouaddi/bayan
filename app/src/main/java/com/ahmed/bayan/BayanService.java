@@ -1,6 +1,5 @@
 package com.ahmed.bayan;
 
-import android.accessibilityservice.AccessibilityButtonController;
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
@@ -28,7 +27,6 @@ public class BayanService extends AccessibilityService {
     private static volatile ReaderController activeController;
 
     private ReaderController controller;
-    private AccessibilityButtonController.AccessibilityButtonCallback buttonCallback;
 
     /** Owns the touch screen on Android 13 and later, the way TalkBack does. */
     private TouchRouter router;
@@ -69,7 +67,6 @@ public class BayanService extends AccessibilityService {
         guard.start();
 
         controller.sayReady();
-        registerButtonCallback();
     }
 
     /**
@@ -90,7 +87,6 @@ public class BayanService extends AccessibilityService {
                     | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
                     | AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
                     | AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-                    | AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON
                     | AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
             if (android.os.Build.VERSION.SDK_INT >= 30) {
                 // Asked for only where Bayan can consume them: below 13 every gesture is
@@ -124,22 +120,6 @@ public class BayanService extends AccessibilityService {
             info.flags &= ~AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
             setServiceInfo(info);
             EventLog.add(this, "touch: stopped asking for touch exploration");
-        } catch (Throwable ignored) {}
-    }
-
-    private void registerButtonCallback() {
-        if (buttonCallback != null) return;
-        try {
-            buttonCallback = new AccessibilityButtonController.AccessibilityButtonCallback() {
-                @Override
-                public void onClicked(AccessibilityButtonController controller) {
-                    if (BayanService.this.controller != null) {
-                        BayanService.this.controller.readFromTop();
-                    }
-                }
-            };
-            AccessibilityButtonController bc = getAccessibilityButtonController();
-            if (bc != null) bc.registerAccessibilityButtonCallback(buttonCallback);
         } catch (Throwable ignored) {}
     }
 
