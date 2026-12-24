@@ -1,11 +1,11 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
-  "changelog": "The on and off switch he asked for, first thing on the General tab. It shows whether Bayan is on right now, read from Android every time the screen appears and again after he comes back from Settings, so it never shows a stale answer. Switching it on takes him straight to Bayan's own page in Settings, which is the exact screen for this service rather than the general accessibility list, and the app says so before it goes there. Switching it off is done from inside the app. The switch announces its state both to the screen reader and out loud. It is no longer hidden when the app lacks the setting permission: it was hidden before, which is why he saw no switch at all.",
+  "versionCode": 15,
+  "versionName": "2.4",
+  "changelog": "The settings are now six tabs across the top of the screen, in a bar that scrolls sideways so the names stay readable at any text size, instead of one long screen with a bar at the bottom. General holds only what is needed to use the reader: the on and off switch, the state line, Turn on Bayan, Turn off Bayan, touch lock and the notes about the system switch. Speech, Verbosity and Gestures keep what they had. Reading is now its own tab, so the reading controls are no longer at the bottom of the Gestures list. About and updates is a new tab, and it holds the service check, the diagnostic export, the app info button, the update check and download, the version and the attribution. Every tab is named for the screen reader when it is selected.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.3/Bayan-2.3.apk",
-    "sha256": "01a23d878f9e2d30d43cb9c2c96f89f6e97e36d374686637e92bb8f2b070d7bc",
-    "size": 4856545
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.4/Bayan-2.4.apk",
+    "sha256": "b4a01509d1dd4ad3c08724aac48e7b623f3529104c5a5f1d9a3fabe2507c9316",
+    "size": 4856677
   },
   "patches": []
 }

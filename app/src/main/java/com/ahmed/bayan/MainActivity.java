@@ -4,7 +4,7 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.tabs.TabLayout;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
@@ -50,10 +50,13 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     private static final int TAB_SPEECH = 1;
     private static final int TAB_VERBOSITY = 2;
     private static final int TAB_CONTROLS = 3;
-    private static final int TAB_COUNT = 4;
+    private static final int TAB_READING = 4;
+    private static final int TAB_ABOUT = 5;
+    private static final int TAB_COUNT = 6;
 
     private static final int[] TAB_LABELS = {
-            R.string.tab_general, R.string.tab_speech, R.string.tab_verbosity, R.string.tab_controls
+            R.string.tab_general, R.string.tab_speech, R.string.tab_verbosity,
+            R.string.tab_controls, R.string.tab_reading, R.string.tab_about
     };
 
     private static final String[] LANGUAGE_TAGS = {"", "en", "ar", "fr", "es", "ru"};
@@ -68,7 +71,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
 
     private ReaderSettings settings;
     private FrameLayout host;
-    private BottomNavigationView bottomNav;
+    private TabLayout tabBar;
     private final View[] tabViews = new View[TAB_COUNT];
     private int currentTab = -1;
 
@@ -120,13 +123,15 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(getColor(R.color.bg));
 
+        // The tabs come first, above the screen they switch, and they scroll sideways so the
+        // names stay readable at any text size.
+        tabBar = buildTabBar();
+        root.addView(tabBar, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
         host = new FrameLayout(this);
         root.addView(host, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        bottomNav = buildBottomNav();
-        root.addView(bottomNav, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         setContentView(root);
         applyInsets(root);
@@ -165,33 +170,32 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
 
     // ---- the tab bar -----------------------------------------------------------
 
-    private BottomNavigationView buildBottomNav() {
-        BottomNavigationView nav = new BottomNavigationView(this);
-        nav.setBackgroundColor(getColor(R.color.panel));
-        nav.setItemIconTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.accent)));
-        nav.setItemTextColor(android.content.res.ColorStateList.valueOf(getColor(R.color.text_muted)));
-        nav.inflateMenu(R.menu.bottom_nav);
-        nav.setOnItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
-            @Override public boolean onNavigationItemSelected(@NonNull android.view.MenuItem item) {
-                selectTab(indexOf(item.getItemId()));
-                return true;
+    private TabLayout buildTabBar() {
+        TabLayout bar = new TabLayout(this);
+        bar.setBackgroundColor(getColor(R.color.panel));
+        bar.setTabTextColors(getColor(R.color.text_muted), getColor(R.color.accent));
+        bar.setSelectedTabIndicatorColor(getColor(R.color.accent));
+        bar.setTabMode(TabLayout.MODE_SCROLLABLE);
+        bar.setTabGravity(TabLayout.GRAVITY_FILL);
+        for (int i = 0; i < TAB_COUNT; i++) {
+            TabLayout.Tab tab = bar.newTab().setText(TAB_LABELS[i]);
+            tab.setContentDescription(getString(TAB_LABELS[i]));
+            bar.addTab(tab);
+        }
+        bar.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override public void onTabSelected(TabLayout.Tab tab) {
+                selectTab(tab.getPosition());
+            }
+
+            @Override public void onTabUnselected(TabLayout.Tab tab) {
+                // Nothing to do.
+            }
+
+            @Override public void onTabReselected(TabLayout.Tab tab) {
+                // Nothing to do.
             }
         });
-        return nav;
-    }
-
-    private int indexOf(int menuId) {
-        if (menuId == R.id.tab_speech) return TAB_SPEECH;
-        if (menuId == R.id.tab_verbosity) return TAB_VERBOSITY;
-        if (menuId == R.id.tab_controls) return TAB_CONTROLS;
-        return TAB_GENERAL;
-    }
-
-    private int menuIdOf(int index) {
-        if (index == TAB_SPEECH) return R.id.tab_speech;
-        if (index == TAB_VERBOSITY) return R.id.tab_verbosity;
-        if (index == TAB_CONTROLS) return R.id.tab_controls;
-        return R.id.tab_general;
+        return bar;
     }
 
     private void selectTab(int index) {
@@ -202,9 +206,9 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         host.removeAllViews();
         host.addView(tabViews[index], new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        if (bottomNav != null) {
-            int id = menuIdOf(index);
-            if (bottomNav.getSelectedItemId() != id) bottomNav.setSelectedItemId(id);
+        if (tabBar != null) {
+            TabLayout.Tab tab = tabBar.getTabAt(index);
+            if (tab != null && !tab.isSelected()) tab.select();
         }
         host.announceForAccessibility(getString(TAB_LABELS[index]) + ", "
                 + getString(R.string.tab_selected));
@@ -227,6 +231,12 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 break;
             case TAB_CONTROLS:
                 buildControlsTab(column);
+                break;
+            case TAB_READING:
+                buildReadingTab(column);
+                break;
+            case TAB_ABOUT:
+                buildAboutTab(column);
                 break;
             case TAB_GENERAL:
             default:
@@ -307,6 +317,12 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addText(column, getString(R.string.on_off_note), 16f, getColor(R.color.text_muted), false);
         otherReaderView = addText(column, getString(R.string.other_reader), 17f, getColor(R.color.warn), true);
 
+        refreshStatus();
+    }
+
+    /** Diagnostics, updates and about: everything that is not needed to use the reader. */
+    private void buildAboutTab(LinearLayout column) {
+        addHeading(column, getString(R.string.tab_about));
         addButton(column, getString(R.string.check_service), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 checkService();
@@ -349,6 +365,11 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                 17f, getColor(R.color.text_muted), false);
 
         refreshStatus();
+    }
+
+    /** The reading controls, which used to sit at the bottom of the Gestures tab. */
+    private void buildReadingTab(LinearLayout column) {
+        buildReadingControls(column);
     }
 
     // ---- tab: speech -----------------------------------------------------------
@@ -489,7 +510,6 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addGesture(column, R.string.g_spell_t, R.string.g_spell_d);
         addGesture(column, R.string.g_position_t, R.string.g_position_d);
         addGesture(column, R.string.g_keys_t, R.string.g_keys_d);
-        buildReadingControls(column);
     }
 
     private void pickActionFor(final Gestures.Spec spec) {
@@ -923,8 +943,11 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
                     bottom = insets.getSystemWindowInsetBottom();
                 }
                 if (host != null) host.setPadding(0, top, 0, 0);
-                if (bottomNav != null) {
-                    bottomNav.setPaddingRelative(dp(4), dp(4), dp(4), dp(4) + bottom);
+                if (tabBar != null) {
+                    tabBar.setPaddingRelative(dp(4), dp(4) + top, dp(4), dp(4));
+                }
+                if (host != null) {
+                    host.setPaddingRelative(0, 0, 0, bottom);
                 }
                 return insets;
             }
