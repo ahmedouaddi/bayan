@@ -224,7 +224,7 @@
     <!-- Added in 1.8 -->
     <string name="tab_controls">Управление</string>
     <string name="switch_heading">Включение и выключение</string>
-    <string name="switch_label">Bayan включён</string>
+    <string name="switch_label">Bayan</string>
     <string name="switch_explainer">Этот переключатель пишет саму настройку доступности Android и не трогает другие чтецы.</string>
     <string name="switch_unavailable">Переключателю нужно разрешение, которое Android даёт только приложениям, разрешённым через adb или Shizuku. Пока используйте кнопку ниже, чтобы открыть страницу Bayan в настройках.</string>
     <string name="grant_permission">Выдать разрешение переключателю</string>
@@ -255,4 +255,7 @@
     <string name="gesture_three_triple_hold">Тройное касание тремя пальцами с удержанием</string>
     <string name="gesture_four_double_hold">Двойное касание четырьмя пальцами с удержанием</string>
     <string name="attribution">Работа с касаниями и текст элементов основаны на SandFly и TalkBack, оба под лицензией Apache 2.0. См. файл NOTICE в репозитории.</string>
+    <string name="switch_state_on">Bayan включён</string>
+    <string name="switch_state_off">Bayan выключен</string>
+    <string name="switch_open_page">Включите Bayan на открывшейся странице и вернитесь.</string>
 </resources>

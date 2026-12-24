@@ -298,7 +298,7 @@
     <!-- Added in 1.8 -->
     <string name="tab_controls">Controls</string>
     <string name="switch_heading">On and off</string>
-    <string name="switch_label">Bayan on</string>
+    <string name="switch_label">Bayan</string>
     <string name="switch_explainer">This switch writes Android\'s own accessibility setting. It leaves every other reader exactly as it is.</string>
     <string name="switch_unavailable">The switch needs one permission Android gives only to apps granted it by adb or Shizuku. Until then, use the button below to open Bayan\'s page in Settings.</string>
     <string name="grant_permission">Grant the switch permission</string>
@@ -329,4 +329,7 @@
     <string name="gesture_three_triple_hold">Three finger triple tap and hold</string>
     <string name="gesture_four_double_hold">Four finger double tap and hold</string>
     <string name="attribution">Touch handling and item text follow SandFly and TalkBack, both Apache License 2.0. See NOTICE in the repository.</string>
+    <string name="switch_state_on">Bayan is on</string>
+    <string name="switch_state_off">Bayan is off</string>
+    <string name="switch_open_page">Turn Bayan on in the page that opens, then come back.</string>
 </resources>

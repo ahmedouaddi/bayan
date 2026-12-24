@@ -224,7 +224,7 @@
     <!-- Added in 1.8 -->
     <string name="tab_controls">التحكم</string>
     <string name="switch_heading">التشغيل والإيقاف</string>
-    <string name="switch_label">بيان مُشغَّل</string>
+    <string name="switch_label">بيان</string>
     <string name="switch_explainer">هذا المفتاح يكتب إعداد إمكانية الوصول في أندرويد نفسه، ويترك كل قارئ آخر كما هو.</string>
     <string name="switch_unavailable">يحتاج المفتاح إلى إذن يمنحه أندرويد فقط للتطبيقات عبر adb أو Shizuku. إلى ذلك الحين استخدم الزر أدناه لفتح صفحة بيان في الإعدادات.</string>
     <string name="grant_permission">منح إذن المفتاح</string>
@@ -255,4 +255,7 @@
     <string name="gesture_three_triple_hold">نقر ثلاثي بثلاثة أصابع مع الاستمرار</string>
     <string name="gesture_four_double_hold">نقر مزدوج بأربعة أصابع مع الاستمرار</string>
     <string name="attribution">التعامل مع اللمس ونص العناصر مبنيان على SandFly وTalkBack، وكلاهما برخصة Apache 2.0. انظر ملف NOTICE في المستودع.</string>
+    <string name="switch_state_on">بيان يعمل</string>
+    <string name="switch_state_off">بيان متوقف</string>
+    <string name="switch_open_page">شغّل بيان في الصفحة التي ستُفتح ثم ارجع.</string>
 </resources>

@@ -1,11 +1,11 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
-  "changelog": "SandFly's gesture detector and its gesture-to-action table now decide every touch on Android 13 and later: the reader hands the raw motion events to their GestureManifold, and each gesture runs the action their table assigns by default, so a double tap activates, a two finger swipe scrolls, three finger swipes change the reading granularity, four finger swipes move between windows and containers, and the two part swipes do what SandFly does with them (left then right scrolls back, right then left scrolls forward, up then left is Home, down then left is Back, up then right opens the menu). Every gesture that runs is written to the event log with its raw id and the shape detected. Speech gained SandFly's queue modes, interruption rule and repeat dedupe: the lock announcement can no longer be cut off, and the same phrase is no longer said twice in a row. Focus remembers the item he was on in each window and returns to it when that window comes back. What an item is comes from SandFly's Role rather than its class name, so the button, field and list jumps work on web views and Compose screens. Touch lock is off unless both volume keys are held for 600 ms, announces itself with its own sounds, shows on the General tab, and releases itself after 20 seconds. Apache 2.0 attribution for SandFly, Backtalk and TalkBack is in NOTICE and on the About tab.",
+  "versionCode": 14,
+  "versionName": "2.3",
+  "changelog": "The on and off switch he asked for, first thing on the General tab. It shows whether Bayan is on right now, read from Android every time the screen appears and again after he comes back from Settings, so it never shows a stale answer. Switching it on takes him straight to Bayan's own page in Settings, which is the exact screen for this service rather than the general accessibility list, and the app says so before it goes there. Switching it off is done from inside the app. The switch announces its state both to the screen reader and out loud. It is no longer hidden when the app lacks the setting permission: it was hidden before, which is why he saw no switch at all.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.2/Bayan-2.2.apk",
-    "sha256": "7c86ab8c169933bc19b0195e01e6db5bd875830df109313cbc9dfd951cc05b96",
-    "size": 4854493
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.3/Bayan-2.3.apk",
+    "sha256": "01a23d878f9e2d30d43cb9c2c96f89f6e97e36d374686637e92bb8f2b070d7bc",
+    "size": 4856545
   },
   "patches": []
 }

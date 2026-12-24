@@ -224,7 +224,7 @@
     <!-- Added in 1.8 -->
     <string name="tab_controls">Controles</string>
     <string name="switch_heading">Encendido y apagado</string>
-    <string name="switch_label">Bayan activado</string>
+    <string name="switch_label">Bayan</string>
     <string name="switch_explainer">Este interruptor escribe el propio ajuste de accesibilidad de Android y deja intacto cualquier otro lector.</string>
     <string name="switch_unavailable">El interruptor necesita un permiso que Android solo da a las apps autorizadas por adb o Shizuku. Mientras tanto, usa el botón de abajo para abrir la página de Bayan en los ajustes.</string>
     <string name="grant_permission">Conceder el permiso del interruptor</string>
@@ -255,4 +255,7 @@
     <string name="gesture_three_triple_hold">Triple toque con tres dedos mantenido</string>
     <string name="gesture_four_double_hold">Doble toque con cuatro dedos mantenido</string>
     <string name="attribution">El manejo del tacto y el texto de los elementos siguen a SandFly y TalkBack, ambos con licencia Apache 2.0. Ver el archivo NOTICE del repositorio.</string>
+    <string name="switch_state_on">Bayan está activado</string>
+    <string name="switch_state_off">Bayan está desactivado</string>
+    <string name="switch_open_page">Activa Bayan en la página que se abre y vuelve.</string>
 </resources>

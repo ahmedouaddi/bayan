@@ -137,6 +137,7 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     @Override
     protected void onResume() {
         super.onResume();
+        refreshSwitch();
         refreshStatus();
         if (currentTab == TAB_GENERAL) refreshVersion();
     }
@@ -241,6 +242,23 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         addText(column, getString(R.string.app_name), 34f, getColor(R.color.accent), true);
         addText(column, getString(R.string.app_subtitle), 18f, getColor(R.color.text_muted), false);
 
+        // The switch comes first, because turning Bayan on and off is the only thing that
+        // matters before anything else works. It always shows the real state, read from
+        // Android each time this screen appears.
+        switchView = new Switch(this);
+        switchView.setText(R.string.switch_label);
+        switchView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f);
+        switchView.setMinHeight(dp(72));
+        switchView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton view, boolean isChecked) {
+                if (switchUpdating) return;
+                onSwitchToggled(isChecked);
+            }
+        });
+        addView(column, switchView);
+        switchNote = addText(column, getString(R.string.switch_explainer), 16f,
+                getColor(R.color.text_muted), false);
+
         statusView = addText(column, "", 22f, getColor(R.color.good), true);
         turnOnButton = addButton(column, getString(R.string.turn_on), new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -249,24 +267,6 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         });
 
         addText(column, getString(R.string.switch_heading), 20f, getColor(R.color.text), true);
-        switchView = new Switch(this);
-        switchView.setText(R.string.switch_label);
-        switchView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        switchView.setMinHeight(dp(64));
-        switchView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton view, boolean isChecked) {
-                if (switchUpdating) return;
-                boolean done = AccessibilityToggle.setEnabled(MainActivity.this, isChecked);
-                refreshSwitch();
-                refreshStatus();
-                String message = done
-                        ? getString(isChecked ? R.string.switch_on_done : R.string.switch_off_done)
-                        : getString(R.string.switch_failed);
-                Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
-                speakAloud(message);
-            }
-        });
-        addView(column, switchView);
         switchNote = addText(column, getString(R.string.switch_explainer), 16f,
                 getColor(R.color.text_muted), false);
         turnOffButton = addButton(column, getString(R.string.turn_off), new View.OnClickListener() {
@@ -932,20 +932,26 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
     }
 
     /** Keeps the switch showing what the system actually says. */
+    /**
+     * Reads the state from Android every time and shows it. The switch is never hidden: it is
+     * the one control he asked for, and when the app cannot write the setting itself the switch
+     * still works, by opening Bayan's own page in Settings.
+     */
     private void refreshSwitch() {
         if (switchView == null) return;
-        boolean permitted = AccessibilityToggle.hasPermission(this);
         boolean on = AccessibilityToggle.isEnabled(this);
         switchUpdating = true;
         switchView.setChecked(on);
-        switchView.setEnabled(permitted);
         switchUpdating = false;
-        // The switch only exists when Android has already granted the permission.
-        // Otherwise the app says nothing about it, and the button below opens
-        // Bayan's own page in Settings, which is all an ordinary app can offer.
-        switchView.setVisibility(permitted ? View.VISIBLE : View.GONE);
+        switchView.setVisibility(View.VISIBLE);
+        String state = getString(on ? R.string.switch_state_on : R.string.switch_state_off);
+        try {
+            switchView.setStateDescription(state);
+        } catch (Throwable ignored) {}
         if (switchNote != null) {
-            switchNote.setVisibility(permitted ? View.VISIBLE : View.GONE);
+            switchNote.setText(getString(AccessibilityToggle.hasPermission(this)
+                    ? R.string.switch_explainer : R.string.switch_unavailable));
+            switchNote.setVisibility(View.VISIBLE);
         }
     }
 
@@ -1086,6 +1092,44 @@ public class MainActivity extends AppCompatActivity implements TextToSpeech.OnIn
         } catch (Throwable t) {
             Toast.makeText(this, R.string.cannot_open_settings, Toast.LENGTH_LONG).show();
         }
+    }
+
+    /**
+     * What the switch does. Turning on goes straight to Bayan's own page in Settings, the exact
+     * screen for this service, because only Android can switch an accessibility service on.
+     * Turning off is done from inside the app.
+     */
+    private void onSwitchToggled(boolean wanted) {
+        boolean now = AccessibilityToggle.isEnabled(this);
+        if (wanted == now) {
+            refreshSwitch();
+            return;
+        }
+        if (wanted) {
+            boolean done = AccessibilityToggle.setEnabled(this, true);
+            refreshSwitch();
+            refreshStatus();
+            if (done) {
+                announceState(true);
+                return;
+            }
+            speakAloud(getString(R.string.switch_open_page));
+            Toast.makeText(this, R.string.switch_open_page, Toast.LENGTH_LONG).show();
+            openAccessibilitySettings();
+            return;
+        }
+        boolean asked = BayanService.turnOff();
+        if (!asked) AccessibilityToggle.setEnabled(this, false);
+        refreshSwitch();
+        refreshStatus();
+        announceState(false);
+    }
+
+    /** Says the state out loud and to the screen reader, the same words both ways. */
+    private void announceState(boolean on) {
+        String text = getString(on ? R.string.switch_state_on : R.string.switch_state_off);
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+        speakAloud(text);
     }
 
     private String touchLockLabel() {
