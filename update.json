@@ -1,11 +1,11 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "changelog": "Touch now reads what is under the finger. Every touch resolves to an item: the app records the item's class, its text or description and its bounds, and what was spoken, or says plainly that nothing was under the finger at those coordinates. A tap reads the item under it. Item text and the choice of which item takes focus follow SandFly's AccessibilityNodeInfoUtils, which follows TalkBack, with the attribution in NOTICE and on the About tab. Gestures: the double tap, double tap and hold and the hold variants now have entries, and any gesture id without a stored action runs a default and records its raw id and the shape detected, instead of being consumed in silence; the double tap, which arrives as id 17, now activates. Touch lock: off unless asked for, only set by holding both volume keys for 600 ms, announced with its own falling and rising sounds and Touch locked or Touch unlocked, visible as the Lock touch button, and it releases itself after 20 seconds. While the chord is held the volume keys are swallowed so the system's own accessibility shortcut cannot switch the service off at the same time. The diagnostic now records who asked for the off, the destroy, and the system accessibility shortcut state and target.",
+  "versionCode": 13,
+  "versionName": "2.2",
+  "changelog": "SandFly's gesture detector and its gesture-to-action table now decide every touch on Android 13 and later: the reader hands the raw motion events to their GestureManifold, and each gesture runs the action their table assigns by default, so a double tap activates, a two finger swipe scrolls, three finger swipes change the reading granularity, four finger swipes move between windows and containers, and the two part swipes do what SandFly does with them (left then right scrolls back, right then left scrolls forward, up then left is Home, down then left is Back, up then right opens the menu). Every gesture that runs is written to the event log with its raw id and the shape detected. Speech gained SandFly's queue modes, interruption rule and repeat dedupe: the lock announcement can no longer be cut off, and the same phrase is no longer said twice in a row. Focus remembers the item he was on in each window and returns to it when that window comes back. What an item is comes from SandFly's Role rather than its class name, so the button, field and list jumps work on web views and Compose screens. Touch lock is off unless both volume keys are held for 600 ms, announces itself with its own sounds, shows on the General tab, and releases itself after 20 seconds. Apache 2.0 attribution for SandFly, Backtalk and TalkBack is in NOTICE and on the About tab.",
   "apk": {
-    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.1/Bayan-2.1.apk",
-    "sha256": "a3138c0bd09b6e12a93106a1c7166440d069dff6df63378427507b5ab144229c",
-    "size": 4810869
+    "url": "https://github.com/ahmedouaddi/bayan/releases/download/v2.2/Bayan-2.2.apk",
+    "sha256": "7c86ab8c169933bc19b0195e01e6db5bd875830df109313cbc9dfd951cc05b96",
+    "size": 4854493
   },
   "patches": []
 }
